@@ -1,0 +1,57 @@
+{% comment %} <script src="{{ 'matching-pair-step-3.js' | asset_url }}" defer="defer"></script> {% endcomment %}
+<div id="final-step-summary">
+  <div class="mp-summary-men-wrapper"></div>
+  <div class="mp-color-product">
+    <div class="mp-selected-info">
+      <span class="mp-selected-label">Choose your colour: </span>
+      <span class="mp-selected-title"></span>
+    </div>
+    <div class="color-preview" id="matching-colors-preview"></div>
+  </div>
+
+  <div class="mp-product-varianit-wapper">
+  <div class="mp-product-variant-img-men">
+    <img src="https://cdn.shopify.com/s/files/1/0231/1448/1744/files/Frame_1.png?v=1699247014" alt="" js-product-img-variant>
+  </div>
+  <div class="mp-product-variant-img-women">
+    <img src="https://cdn.shopify.com/s/files/1/0231/1448/1744/files/Frame_1.png?v=1699247014" alt="" js-product-img-variant>
+  </div>
+  </div>
+
+  <div id="final-selected-color-preview" class="color-preview"></div>
+  <button class="back-button" data-back-to="women-content">← Back</button>
+   <button class="cta-button continue-btn" data-step-final>Review your pairs</button>
+  {% comment %} <button class="cta-button continue-btn" id="add-to-cart-btn">ADD TO BAG</button> {% endcomment %}
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const wrapper = document.querySelector('.wapper-selector');
+  if (!wrapper) return;
+
+  const steps = wrapper.querySelectorAll('.step');
+  const lastStep = steps[steps.length - 1];
+  const originalBtn = document.querySelector('.cta-button.continue-btn[data-step-final]');
+  if (!lastStep || !originalBtn) return;
+  const outerDiv = document.createElement('div');
+  outerDiv.classList.add('data-step-final', 'fix-bottom-btn');
+  const clonedBtn = originalBtn.cloneNode(true);
+  outerDiv.appendChild(clonedBtn);
+  lastStep.insertAdjacentElement('afterend', outerDiv);
+  const observer = new MutationObserver(() => {
+    clonedBtn.textContent = originalBtn.textContent;
+    clonedBtn.disabled = originalBtn.disabled;
+  });
+
+  observer.observe(originalBtn, {
+    attributes: true,
+    characterData: true,
+    subtree: true,
+    childList: true,
+  });
+  clonedBtn.addEventListener('click', function () {
+    originalBtn.click();
+  });
+});
+</script>

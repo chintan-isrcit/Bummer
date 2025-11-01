@@ -1,0 +1,55 @@
+
+<div class="bundle-type-content" bundle-type="{{ block.settings.bundle_category_type }}">
+    <div class="bundle-type-media">
+        <img  src="{{ block.settings.bundle-type-image | img_url: 'master' }}" alt="{{ collection.title }}">
+        <span>{{  block.settings.bundle-type-heading }}</span>
+    </div>
+
+    {% content_for "block", type: "bundle-type", id: "bundle-type", bundle_type: block.settings.bundle_category_type %}
+    
+</div>
+
+{% schema %}
+    { 
+      "name": "Bundle Types",
+      "tag": null,
+      "settings": [
+        {
+            "type": "image_picker",
+            "id": "bundle-type-image",
+            "label": "Bundle Type Image"  
+        },
+        {
+            "type": "text",
+            "id": "bundle-type-heading",
+            "label": "Bundle Type Heading"
+        },
+        {
+            "type": "radio",
+            "label": "Bundle Category Type",
+            "id": "bundle_category_type",
+            "default": "undies",
+            "options": [
+              {
+                "label": "Unides",
+                "value": "undies"
+              },
+              {
+                "label": "Socks",
+                "value": "socks"
+              }
+            ]
+        }
+      ],
+     "blocks": [
+        {
+            "type": "bundle-type"
+        }
+    ],
+      "presets": [
+        {
+          "name": "Bundle Types"
+        }
+      ]
+    }
+{% endschema %}

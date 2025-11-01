@@ -1,0 +1,94 @@
+{%- if product_why_choose_bummer_item_selections.main_why_choose_bummer_lists.value != blank -%}
+  <div class="Product_why_choose_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="Product_why_choose_inner_new">
+      {%- if product_why_choose_bummer_item_selections.main_common_top_heading_text.value != blank -%}
+        <div class="Product_why_choose_maintitle_new">
+          <div class="page-width">
+            <div class="Common_large_title_new Product_why_choose_innertitle_new">
+              <{{ section.settings.main_heading_size }}>
+                 {{ product_why_choose_bummer_item_selections.main_common_top_heading_text.value }}
+              </{{ section.settings.main_heading_size }}>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if product_why_choose_bummer_item_selections.main_why_choose_bummer_lists.value != blank -%}
+        <div class="Product_why_choose_loops_new">
+          <div class="page-width">
+            <div class="swiper Product_object_why_choose_slider">
+              <div class="swiper-wrapper">
+                {%- for main_why_choose_bummer_lists in product_why_choose_bummer_item_selections.main_why_choose_bummer_lists.value -%}
+                  {%- if main_why_choose_bummer_lists.main_desktop_image_or_video_block.value != blank or main_why_choose_bummer_lists.main_mobile_image_or_video_block.value != blank or main_why_choose_bummer_lists.main_common_custom_heading_text.value != blank or main_why_choose_bummer_lists.main_common_custom_details_text.value != blank or main_why_choose_bummer_lists.main_common_custom_information_text.value != blank -%}
+                    <div class="swiper-slide Product_why_choose_loops_boxs_new">
+                      {%- if main_why_choose_bummer_lists.main_desktop_image_or_video_block.value != blank and main_why_choose_bummer_lists.main_mobile_image_or_video_block.value != blank -%}
+                        {%- if main_why_choose_bummer_lists.main_desktop_image_or_video_block.value != blank -%}
+                          {%- if main_why_choose_bummer_lists.main_desktop_image_or_video_block.value contains "files" -%}
+                            <div class="Product_why_choose_loops_boxs_media_new Desktop_only_new">
+                              {{
+                                main_why_choose_bummer_lists.main_desktop_image_or_video_block.value | 
+                                image_url: width: img.width | 
+                                image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                fetchpriority: 'low', 
+                                class: 'Static_image_new'
+                              }}
+                            </div>
+                          {%- else -%}
+                            <div class="Product_why_choose_loops_boxs_media_new Desktop_only_new">
+                              {{ main_why_choose_bummer_lists.main_desktop_image_or_video_block.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                            </div>
+                          {%- endif -%}
+                        {%- endif -%}
+                        {%- if main_why_choose_bummer_lists.main_mobile_image_or_video_block.value != blank -%}
+                          {%- if main_why_choose_bummer_lists.main_mobile_image_or_video_block.value contains "files" -%}
+                            <div class="Product_why_choose_loops_boxs_media_new Mobile_only_new">
+                              {{
+                                main_why_choose_bummer_lists.main_mobile_image_or_video_block.value | 
+                                image_url: width: img.width | 
+                                image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                fetchpriority: 'low', 
+                                class: 'Static_image_new'
+                              }}
+                            </div>
+                          {%- else -%}
+                            <div class="Product_why_choose_loops_boxs_media_new Mobile_only_new">
+                              {{ main_why_choose_bummer_lists.main_mobile_image_or_video_block.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                            </div>
+                          {%- endif -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                      {%- if main_why_choose_bummer_lists.main_common_custom_heading_text.value != blank or main_why_choose_bummer_lists.main_common_custom_details_text.value != blank or main_why_choose_bummer_lists.main_common_custom_information_text.value != blank -%}
+                        <div class="Product_why_choose_loops_boxs_content_new">
+                          {%- if main_why_choose_bummer_lists.main_common_custom_heading_text.value != blank or main_why_choose_bummer_lists.main_common_custom_details_text.value != blank -%}
+                            <div class="Product_why_choose_loops_boxs_content_boths_new">
+                              {%- if main_why_choose_bummer_lists.main_common_custom_heading_text.value != blank -%}
+                                <div class="Product_why_choose_loops_boxs_content_boths_title_new">
+                                  {% comment %} {{ main_why_choose_bummer_lists.main_common_custom_heading_text.value }} {% endcomment %}
+                                  <h3>{{ main_why_choose_bummer_lists.main_common_custom_heading_text.value }}</h3>
+                                </div>
+                              {%- endif -%}
+                              {%- if main_why_choose_bummer_lists.main_common_custom_details_text.value != blank -%}
+                                <div class="Product_why_choose_loops_boxs_content_boths_texts_new">
+                                  {{ main_why_choose_bummer_lists.main_common_custom_details_text.value }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                          {%- endif -%}
+                          {%- if main_why_choose_bummer_lists.main_common_custom_information_text.value != blank -%}
+                            <div class="Product_why_choose_loops_boxs_content_infos_new">
+                              {{ main_why_choose_bummer_lists.main_common_custom_information_text | metafield_tag }}
+                            </div>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}  

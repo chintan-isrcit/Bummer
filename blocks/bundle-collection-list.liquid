@@ -1,0 +1,232 @@
+<div bundle-category class="bundle-category">
+  <div class="collection-style collection-main-title">
+    {% if bundle_type == "socks"  %}
+      Choose your category
+      {% else %}
+      Choose your style: <span data-role="selected-collection"></span>  
+    {% endif %}
+  </div>
+
+  <!-- A. Collection tiles (no selectors inside tiles anymore) -->
+  <div class="bundle-collection-list {% if bundle_type == "socks" %}bundle-collection-item-type-socks{% endif %} hidden">  
+    {% for collection in block.settings.collection_list %}
+      <div class="bundle-collection-item"
+           data-collection-handle="{{ collection.handle }}"
+           data-collection-title="{{ collection.title }}"
+           data-collection-price="{{ collection.metafields.custom.bundle_collection_price.value | default: 0 }}"
+           data-bundle-collection-price-buy3="{{ collection.metafields.custom.bundle_collection_price_buy_3.value | default: 0 }}"
+           data-bundle-collection-price-buy5="{{ collection.metafields.custom.bundle_collection_price_buy_5.value | default: 0 }}">
+        {% if bundle_type != "socks" %}
+        {% assign custom_image = collection.metafields.custom.bundle_collection_image.value %}
+        {% if custom_image != blank %}
+          <div class="collection-images">
+            <img src="{{ custom_image | img_url: 'medium' }}" alt="{{ collection.title }}">
+          </div>
+        {% elsif collection.image != blank %}
+          <div class="collection-images">
+            <img src="{{ collection.image | img_url: 'medium' }}" alt="{{ collection.title }}">
+          </div>
+        {% endif %}
+      {% endif %}
+        <div class="collection-title">
+            <h4>{{ collection.title }}</h4>
+        </div>
+        {% if collection.metafields.custom.bundle_collection_price_buy_3.value != blank %}
+          <div class="collection-price">
+            <span class="price-text">From {{ collection.metafields.custom.bundle_collection_price_buy_3.value |  times: 100 |  money_without_trailing_zeros }}/- <span> ({{ collection.metafields.custom.bundle_collection_price_buy_3.value |  divided_by: 3 |  times: 100  |  money_without_trailing_zeros }} / pc)</span> </span>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  
+  <div class="bundle-style-note hidden" data-role="style-note">
+    <span class="bundle-style-note__text" data-role="style-note-text"></span>
+    <button type="button" class="bundle-style-note__continue" data-role="style-note-continue">Continue</button>
+  </div>
+
+  <!-- B. Global selectors under the grid -->
+  <div class="selection-controls">
+
+    <div class="collection-size collection-main-title" bis_skin_checked="1">
+      <div class="size-container">
+        <div class="size-text">
+          Choose your size:  <span data-role="selected-size"></span>
+        </div>
+        <div class="bundle-size-chart hidden">
+          <span>Size Chart</span>
+        </div>
+      </div>
+
+      {% comment %} {% for collection in block.settings.collection_list %}
+      <div class="size-chart-wrapper hidden" data-collection="{{ collection.handle }}">
+        {% assign size_chart_found = false %}
+        {% for product in collection.products limit: 50 %}
+          {% if size_chart_found == false and product.tags contains "bundle size chart" %}
+            {%- render 'size-chart-bundle', collection: collection, product: product -%}
+            {% assign size_chart_found = true %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endfor %} {% endcomment %}
+
+
+    {% for collection in block.settings.collection_list %}
+    <div class="size-chart-wrapper" data-collection="{{ collection.handle }}">
+      {% assign size_chart_found = false %}
+      {% for prod in collection.products limit: 50 %}
+        {% if size_chart_found == false and prod.tags contains "bundle size chart" %}
+          {%- render 'size-chart-bundle', product: prod, collection: collection -%}
+          {% assign size_chart_found = true %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+
+
+ 
+      {% comment %} {% for collection in block.settings.collection_list %}
+       -- {{ collection.title }}
+        {% for product in collection.products limit: 50 %}
+          {%- render 'size-chart-bundle',collection:collection, product:product -%}
+        {% endfor %}
+      {% endfor %} {% endcomment %}
+    
+    </div>
+
+    <div class="size-selector hidden">
+        <div class="size-lists"><!-- JS will inject buttons here --></div>
+    </div>
+
+    <div>
+      <div class="collection-color collection-main-title" bis_skin_checked="1">
+        Choose your colour: <span data-role="selected-color"></span>
+      </div>
+      <div class="color-selector hidden"></div>
+    </div>
+  </div>
+
+
+  
+
+
+  <!-- C. Products groups (one hidden block per collection) -->
+  <div class="bundle-products-wrap">
+    {% for collection in block.settings.collection_list %}
+      <div class="bundle-products hidden"
+           data-collection="{{ collection.handle }}"
+           data-collection-title="{{ collection.title }}">
+        {% for product in collection.products limit: 200 %}
+          {% comment %} {%- render 'size-chart',collection:collection, product:product -%} {% endcomment %}
+
+          {% for option in product.options_with_values %}
+            {% assign option_name = option.name | downcase %}
+            {% if option_name == "color" %}
+              {% for value in option.values %}
+                {%- liquid
+                  assign swatch_focal_point = null
+                  if value.swatch.image
+                    assign image_url = value.swatch.image | image_url: width: 50
+                    assign swatch_value = 'url(' | append: image_url | append: ')'
+                    assign swatch_focal_point = value.swatch.image.presentation.focal_point
+                  elsif value.swatch.color
+                    assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+                  else
+                    assign swatch_value = null
+                  endif
+                -%}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+
+          {% assign first_option = product.options[0] | strip | downcase %}
+          {% assign second_option = product.options[1] | strip | downcase %}
+
+          {% for variant in product.variants %}
+            {% if variant.available  == true%}
+
+                {% assign color = '' %}
+                {% assign size = '' %}
+                {% if first_option == 'color' %}
+                  {% assign color = variant.option1 %}
+                {% elsif second_option == 'color' %}
+                  {% assign color = variant.option2 %}
+                {% endif %}
+
+                {% if first_option == 'size' %}
+                  {% assign size = variant.option1 %}
+                {% elsif second_option == 'size' %}
+                  {% assign size = variant.option2 %}
+                {% endif %}
+
+                {% assign swatch_value = '' %}
+                {% for option in product.options_with_values %}
+                  {% assign option_name = option.name | downcase %}
+                  {% if option_name == "color" %}
+                    {% for value in option.values %}
+                      {% assign value_key = value | downcase | strip %}
+                      {% assign variant_color_key = color | downcase | strip %}
+                      {% if value_key == variant_color_key %}
+                        {% if value.swatch.image %}
+                          {% assign image_url = value.swatch.image | image_url: width: 200 %}
+                          {% assign swatch_value = 'url(' | append: image_url | append: ')' %}
+                        {% elsif value.swatch.color %}
+                          {% assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')' %}
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                {% endfor %}
+
+
+              <div class="bundle-product hidden"
+                  data-product="{{ product.id }}"
+                  data-variant="{{ variant.id }}"
+                  {% for option in product.options_with_values %}
+                  {% assign index = forloop.index0 %}
+                    data-{{ option.name | handleize }}="{{ variant.options[index] }}"
+                  {% endfor %}
+                  data-price="{{ variant.price | divided_by: 100 }}"
+                  data-swatch-image="{{ swatch_value }}"
+                  data-color-tag="{{ product.metafields.custom.color_tag | metafield_text | escape }}"
+                  data-collection="{{ collection.title }}">
+                <div class="bundle-product-images">
+                  {% for image in product.images limit: 2 %}
+                    <img src="{{ image.src | product_img_url: 'master' }}" alt="{{ product.title }}">
+                  {% endfor %}
+                </div>
+                <h5 class="hidden">{{ product.title }} - {{ variant.option1 }} / {{ variant.option2 }}</h5>
+                <button class="bundle-product-btn">Add to bundle - {{ variant.price }}
+                  <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.375 10.5H16.625M16.625 10.5L10.5 16.625M16.625 10.5L10.5 4.375" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+    { 
+      "name": "Bundle Collection List",
+      "tag":null,
+      "settings": [
+        {
+            "type":"collection_list",
+            "id":"collection_list",
+            "label":"Collection List",
+            "info": "The collection list and the collection heading must be in same order"
+        }
+      ],
+      "presets": [
+        {
+          "name": "Bundle Collection List"
+        }
+      ]
+    }
+{% endschema %}

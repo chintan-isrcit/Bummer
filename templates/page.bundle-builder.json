@@ -1,0 +1,355 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "custom_class": "",
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "bundle_builder_a6cXR9": {
+      "type": "bundle-builder",
+      "blocks": {
+        "bundle_types_Nzpzi3": {
+          "type": "bundle-types",
+          "name": "Bundle Types",
+          "settings": {
+            "bundle-type-image": "shopify://shop_images/image_20_-min.jpg",
+            "bundle-type-heading": "Undies",
+            "bundle_category_type": "undies"
+          },
+          "blocks": {
+            "bundle-type": {
+              "type": "bundle-type",
+              "static": true,
+              "settings": {
+                "heading": "Build A Bundle Pack",
+                "sub_heading": "Pick Your Faves: Any style, any print!",
+                "mobile_heading": "Select Packs",
+                "bundle_option_3": 3,
+                "bundle_price_3": 0,
+                "bundle_option_5": 5,
+                "bundle_price_5": 0
+              },
+              "blocks": {
+                "bundle-collection-headings": {
+                  "type": "bundle-collection-headings",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {
+                    "bundle_collection_heading_kcxVFQ": {
+                      "type": "bundle-collection-heading",
+                      "name": "Bundle Heading",
+                      "settings": {
+                        "colelction_heading": "Mens"
+                      },
+                      "blocks": {}
+                    },
+                    "bundle_collection_heading_EDPqMa": {
+                      "type": "bundle-collection-heading",
+                      "name": "Bundle Heading",
+                      "settings": {
+                        "colelction_heading": "Womens"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "bundle_collection_heading_kcxVFQ",
+                    "bundle_collection_heading_EDPqMa"
+                  ]
+                },
+                "bundle-collection-lists": {
+                  "type": "bundle-collection-lists",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {
+                    "bundle_collection_list_m7Xqqk": {
+                      "type": "bundle-collection-list",
+                      "name": "Bundle Collection List",
+                      "settings": {
+                        "collection_list": [
+                          "brief",
+                          "trunks",
+                          "boxers"
+                        ]
+                      },
+                      "blocks": {}
+                    },
+                    "bundle_collection_list_d8NaE8": {
+                      "type": "bundle-collection-list",
+                      "name": "Bundle Collection List",
+                      "settings": {
+                        "collection_list": [
+                          "bikini",
+                          "hipster",
+                          "boy-shorts"
+                        ]
+                      },
+                      "blocks": {}
+                    },
+                    "bundle-collection-list": {
+                      "type": "bundle-collection-list",
+                      "static": true,
+                      "settings": {
+                        "collection_list": [
+                          "brief",
+                          "trunks",
+                          "boxers"
+                        ]
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "bundle_collection_list_m7Xqqk",
+                    "bundle_collection_list_d8NaE8"
+                  ]
+                },
+                "offer-texts": {
+                  "type": "offer-texts",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {
+                    "offer_text_TDpDmw": {
+                      "type": "offer-text",
+                      "name": "Offer Text",
+                      "settings": {
+                        "icon": "shopify://shop_images/Frame.svg",
+                        "text": "Free Delivery by",
+                        "show_date": true
+                      },
+                      "blocks": {}
+                    },
+                    "offer_text_mHedxR": {
+                      "type": "offer-text",
+                      "name": "Offer Text",
+                      "settings": {
+                        "icon": "shopify://shop_images/Frame.svg",
+                        "text": "14-Day Easy Returns",
+                        "show_date": false
+                      },
+                      "blocks": {}
+                    },
+                    "offer_text_GQbPpK": {
+                      "type": "offer-text",
+                      "name": "Offer Text",
+                      "settings": {
+                        "icon": "shopify://shop_images/Frame.svg",
+                        "text": "",
+                        "show_date": false
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "offer_text_TDpDmw",
+                    "offer_text_mHedxR",
+                    "offer_text_GQbPpK"
+                  ]
+                }
+              },
+              "block_order": []
+            }
+          },
+          "block_order": []
+        },
+        "bundle_types_FKgXDe": {
+          "type": "bundle-types",
+          "name": "Bundle Types",
+          "disabled": true,
+          "settings": {
+            "bundle-type-image": "shopify://shop_images/BEACH-11039_1_400X_6ca6802a-326e-4e88-875d-32b0580167c1.jpg",
+            "bundle-type-heading": "Socks",
+            "bundle_category_type": "socks"
+          },
+          "blocks": {
+            "bundle-type": {
+              "type": "bundle-type",
+              "static": true,
+              "settings": {
+                "heading": "build a bundle pack",
+                "sub_heading": "Pick Your Faves: Any style, any print!",
+                "mobile_heading": "Select  packs"
+              },
+              "blocks": {
+                "bundle-collection-headings": {
+                  "type": "bundle-collection-headings",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {
+                    "bundle_collection_heading_CAtgKJ": {
+                      "type": "bundle-collection-heading",
+                      "name": "Bundle Heading",
+                      "settings": {
+                        "colelction_heading": "Socks"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "bundle_collection_heading_CAtgKJ"
+                  ]
+                },
+                "bundle-collection-lists": {
+                  "type": "bundle-collection-lists",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {
+                    "bundle-collection-list": {
+                      "type": "bundle-collection-list",
+                      "static": true,
+                      "settings": {
+                        "collection_list": [
+                          "ankle-socks",
+                          "quarter-socks"
+                        ]
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": []
+                },
+                "offer-texts": {
+                  "type": "offer-texts",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {
+                    "offer_text_KDdDph": {
+                      "type": "offer-text",
+                      "name": "Offer Text",
+                      "settings": {
+                        "icon": "shopify://shop_images/Frame.svg",
+                        "text": "Free Delivery by",
+                        "show_date": true
+                      },
+                      "blocks": {}
+                    },
+                    "offer_text_BWzcyB": {
+                      "type": "offer-text",
+                      "name": "Offer Text",
+                      "settings": {
+                        "icon": "shopify://shop_images/Frame.svg",
+                        "text": "14-Day Easy Returns",
+                        "show_date": false
+                      },
+                      "blocks": {}
+                    },
+                    "offer_text_ndQCmp": {
+                      "type": "offer-text",
+                      "name": "Offer Text",
+                      "settings": {
+                        "icon": "shopify://shop_images/Frame.svg",
+                        "text": "",
+                        "show_date": false
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "offer_text_KDdDph",
+                    "offer_text_BWzcyB",
+                    "offer_text_ndQCmp"
+                  ]
+                }
+              },
+              "block_order": []
+            }
+          },
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "bundle_types_Nzpzi3",
+        "bundle_types_FKgXDe"
+      ],
+      "name": "Bundle Builder",
+      "settings": {
+        "heading": "What type of Pack would you like?",
+        "rating_text": "4.7/5 • 300,000+ Happy Customers",
+        "main_heading_size": "h1",
+        "landing_heading": "Build Your Bundle",
+        "landing_subheading": "Pick your favorites and save — tap continue to start.",
+        "landing_button_label": "Continue",
+        "offer_left_text": "3-Pack from ₹299/pc",
+        "offer_right_text": "5-Pack from ₹259/pc",
+        "feature1_icon": "shopify://shop_images/Product-Icon-Image-New-1.svg",
+        "feature1_l1": "Feels Soft & Cozy",
+        "feature1_l2": "",
+        "feature2_icon": "shopify://shop_images/Product-Icon-Image-New-2.svg",
+        "feature2_l1": "Ultra Soft",
+        "feature2_l2": "MicroModal®",
+        "feature3_icon": "shopify://shop_images/Product-Icon-Image-New-3.svg",
+        "feature3_l1": "Body Adaptive Fit",
+        "feature3_l2": "",
+        "landing_image": "shopify://shop_images/Bundle_Builder_2.png",
+        "show_whatsapp": false,
+        "whatsapp_link": ""
+      }
+    },
+    "index_object_testimonials_new_YLTwWq": {
+      "type": "Index-object-testimonials-new",
+      "name": "Index Object Testimonials",
+      "settings": {
+        "main_background_color": "#23c060",
+        "main_heading_size": "h2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bundle_builder_a6cXR9",
+    "index_object_testimonials_new_YLTwWq"
+  ]
+}

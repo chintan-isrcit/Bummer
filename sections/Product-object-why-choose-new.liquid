@@ -1,0 +1,77 @@
+{%- if page.metafields.custom.product_why_choose_bummer_item_selections.value != blank -%}
+  {%- assign product_why_choose_bummer_item_selections = page.metafields.custom.product_why_choose_bummer_item_selections.value -%}
+  {%- if product_why_choose_bummer_item_selections.main_common_product_page_section.value == false -%}
+    {%- include 'Product-object-why-choose-new' -%}
+  {%- endif -%}
+{%- elsif product.metafields.custom.product_why_choose_bummer_item_selections.value != blank -%}
+  {%- assign product_why_choose_bummer_item_selections = product.metafields.custom.product_why_choose_bummer_item_selections.value -%}
+  {%- if product_why_choose_bummer_item_selections.main_common_product_page_section.value == false -%}
+    {%- include 'Product-object-why-choose-new' -%}
+  {%- endif -%}
+{%- elsif collection.metafields.custom.product_why_choose_bummer_item_selections.value != blank -%}
+  {%- assign product_why_choose_bummer_item_selections = collection.metafields.custom.product_why_choose_bummer_item_selections.value -%}
+  {%- if product_why_choose_bummer_item_selections.main_common_product_page_section.value == false -%}
+    {%- include 'Product-object-why-choose-new' -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign product_why_choose_bummer_item_selections = shop.metaobjects.product_why_choose_bummer_item_selections -%}
+  {%- paginate shop.metaobjects.product_why_choose_bummer_item_selections.values by 1000 -%}
+    {%- for product_why_choose_bummer_item_selections in product_why_choose_bummer_item_selections.values -%}
+      {%- if product_why_choose_bummer_item_selections.main_common_product_page_section.value == true -%}
+        {%- include 'Product-object-why-choose-new' -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endpaginate -%}  
+{%- endif -%} 
+
+{% schema %}
+  {
+    "name": "Product Object Why Choose",
+    "class": "Product_object_why_choose_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FDF2E9"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Object Why Choose"
+      }
+    ]
+  }
+{% endschema %}

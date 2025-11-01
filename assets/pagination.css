@@ -1,0 +1,9 @@
+.pagination__list { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pagination__list li { line-height: 0; font-size: 18px; letter-spacing: 0px; font-weight: 500; color: currentcolor; }
+.pagination__item--current { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 2px; }
+.pagination__item-arrow, .pagination__item-arrow * { display: block; width: 18px; height: 18px; }
+.pagination__item--prev { rotate: 180deg; }
+
+@media (max-width: 749px){
+  .pagination__list li { font-size: 14px; }
+}

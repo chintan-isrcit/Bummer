@@ -1,0 +1,87 @@
+{%- if section.settings.main_desktop_video != blank or section.settings.main_mobile_video != blank or section.settings.main_desktop_image != blank or section.settings.main_mobile_image != blank -%}
+  <div class="Index_video_main_new" style="background: {{ section.settings.main_background_color }};">
+      <div class="Index_video_inner_new">
+        <div class="Index_video_block_new">
+          {%- if section.settings.main_desktop_video != blank or section.settings.main_mobile_video != blank or section.settings.main_desktop_image != blank or section.settings.main_mobile_image != blank -%}
+            <div class="Index_video_block_mainstatic_new">
+              <div class="Index_video_block_innerstatic_new">
+                {%- if section.settings.main_desktop_video != blank and section.settings.main_mobile_video != blank -%}
+                  <div class="Index_video_block_innerstatic_videoimage_new">
+                    {%- if section.settings.main_desktop_video != blank -%}
+                      {{ section.settings.main_desktop_video | video_tag: class:'Desktop_image_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    {%- endif -%}
+                    {%- if section.settings.main_mobile_video != blank -%}
+                      {{ section.settings.main_mobile_video | video_tag: class:'Mobile_image_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    {%- endif -%}
+                  </div>
+                {%- else -%}  
+                  {%- if section.settings.main_desktop_image != blank and section.settings.main_mobile_image != blank -%}
+                    <div class="Index_video_block_innerstatic_videoimage_new">
+                      {%- if section.settings.main_desktop_image != blank -%}
+                        {{
+                          section.settings.main_desktop_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Desktop_image_new'
+                        }}
+                      {%- endif -%}
+                      {%- if section.settings.main_mobile_image != blank -%}
+                        {{
+                          section.settings.main_mobile_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Mobile_image_new'
+                        }}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Video",
+    "class": "Index_video_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "video",
+        "id": "main_desktop_video",
+        "label": "Add Main Desktop Video"
+      },
+      {
+        "type": "video",
+        "id": "main_mobile_video",
+        "label": "Add Main Mobile Video"
+      },
+      {
+        "type": "image_picker",
+        "id": "main_desktop_image",
+        "label": "Add Main Desktop Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "main_mobile_image",
+        "label": "Add Main Mobile Image"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Video"
+      }
+    ]
+  }
+{% endschema %}

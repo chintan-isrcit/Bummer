@@ -1,0 +1,105 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="Index_shop_logo_text_list_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Index_shop_logo_text_list_inner_new">
+        <div class="Index_shop_logo_text_list_loops_new">
+          <div class="swiper Index_shop_logo_text_list_slider">
+            <div class="swiper-wrapper">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.main_custom_image != blank or block.settings.main_redirect_text != blank -%}
+                  <div class="swiper-slide Index_shop_logo_text_list_loops_mainboxs_new">
+                    {%- if block.settings.main_redirect_link != blank -%}
+                      <a href="{{ block.settings.main_redirect_link }}">
+                    {%- endif -%}
+                        <div class="Index_shop_logo_text_list_loops_innerboxs_new">
+                          {%- if block.settings.main_custom_image != blank -%}
+                            <div class="Index_shop_logo_text_list_loops_innerboxs_mainimage_new">
+                              <div class="Index_shop_logo_text_list_loops_innerboxs_innerimage_new">
+                                {{
+                                  block.settings.main_custom_image | 
+                                  image_url: width: img.width | 
+                                  image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                  fetchpriority: 'high', 
+                                  class:'Custom_image_new'
+                                }}
+                              </div>
+                            </div>  
+                          {%- endif -%}
+                          {%- if block.settings.main_redirect_text != blank -%}
+                            <div class="Index_shop_logo_text_list_loops_innerboxs_maintexts_new">
+                              <div class="Index_shop_logo_text_list_loops_innerboxs_innertexts_new">
+                                {{ block.settings.main_redirect_text }}
+                              </div>
+                            </div>  
+                          {%- endif -%}
+                        </div>
+                    {%- if block.settings.main_redirect_link != blank -%}
+                      </a>
+                    {%- endif -%}
+                  </div>  
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <div class="swiper-scrollbar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Shop Logo Text List",
+    "class": "Index_shop_logo_text_list_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "main_custom_image",
+            "label": "Add Main Custom Image"
+          },
+          {
+            "type": "textarea",
+            "id": "main_redirect_text",
+            "label": "Add Main Redirect Text",
+            "default": "Shop On Site"
+          },
+          {
+            "type": "url",
+            "id": "main_redirect_link",
+            "label": "Add Main Redirect Link",
+            "default": "/"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Shop Logo Text List",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

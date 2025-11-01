@@ -1,0 +1,276 @@
+{%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank or section.blocks.size > 0 -%}
+  <div class="Index_icons_texts_images_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Index_icons_texts_images_inner_new">
+        {%- if section.blocks.size > 0 -%}
+          <div class="Index_icons_texts_images_mainloops_new">
+            <div class="Index_icons_texts_images_innerloops_new">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'Custom_image_block' -%}
+                  {%- if block.settings.main_desktop_video != blank or block.settings.main_mobile_video != blank or block.settings.main_desktop_image != blank or block.settings.main_mobile_image != blank -%}
+                    <div class="Index_icons_texts_images_innerloops_mainboxs_new{% cycle ' Index_icons_texts_images_block_1_new', ' Index_icons_texts_images_block_2_new', ' Index_icons_texts_images_block_3_new' %}">
+                      <div class="Index_icons_texts_images_innerloops_innerboxs_new">
+                        {%- if block.settings.main_desktop_video != blank and block.settings.main_mobile_video != blank -%}
+                          <div class="Index_icons_texts_images_innerloops_innerboxs_videoimage_new">
+                            {%- if block.settings.main_desktop_video != blank -%}
+                              {{ block.settings.main_desktop_video | video_tag: class:'Desktop_image_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                            {%- endif -%}
+                            {%- if block.settings.main_mobile_video != blank -%}
+                              {{ block.settings.main_mobile_video | video_tag: class:'Mobile_image_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                            {%- endif -%}
+                          </div>
+                        {%- else -%}  
+                          {%- if block.settings.main_desktop_image != blank and block.settings.main_mobile_image != blank -%}
+                            <div class="Index_icons_texts_images_innerloops_innerboxs_videoimage_new">
+                              {%- if block.settings.main_desktop_image != blank -%}
+                                {{
+                                  block.settings.main_desktop_image | 
+                                  image_url: width: img.width | 
+                                  image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                  fetchpriority: 'high', 
+                                  class:'Desktop_image_new'
+                                }}
+                              {%- endif -%}
+                              {%- if block.settings.main_mobile_image != blank -%}
+                                {{
+                                  block.settings.main_mobile_image | 
+                                  image_url: width: img.width | 
+                                  image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                  fetchpriority: 'high', 
+                                  class:'Mobile_image_new'
+                                }}
+                              {%- endif -%}
+                            </div>
+                          {%- endif -%}
+                        {%- endif -%}
+                        {%- if block.settings.main_icons_image != blank -%}
+                          <div class="Index_icons_texts_images_innerloops_innerboxs_customicon_new">
+                            {{
+                              block.settings.main_icons_image | 
+                              image_url: width: img.width | 
+                              image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                              fetchpriority: 'high', 
+                              class:'Custom_image_new'
+                            }}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </div>  
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank or section.blocks.size > 0 -%}
+          <div class="Index_icons_texts_images_mainblock_new">
+            <div class="Index_icons_texts_images_innerblock_new">
+              {%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank -%}
+                <div class="Index_icons_texts_images_innerblock_mainboths_new">
+                  <div class="Index_icons_texts_images_innerblock_innerboths_new">
+                    {%- if section.settings.main_heading_text != blank -%}
+                      <div class="Index_icons_texts_images_innerblock_innerboths_maintitle_new">
+                        <div class="Common_large_title_new Index_icons_texts_images_innerblock_innerboths_innertitle_new">
+                          <{{ section.settings.main_heading_size }}>
+                             {{ section.settings.main_heading_text }}
+                          </{{ section.settings.main_heading_size }}>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                    {%- if section.settings.main_details_text != blank -%}
+                      <div class="Index_icons_texts_images_innerblock_innerboths_maininfos_new">
+                        <div class="Index_icons_texts_images_innerblock_innerboths_innerinfos_new">
+                          {{ section.settings.main_details_text }}
+                        </div>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if section.blocks.size > 0 -%}
+                <div class="Index_icons_texts_images_innerblock_mainloops_new">
+                  <div class="Index_icons_texts_images_innerblock_innerloops_new">
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'Icon_with_text_block' -%}
+                        {%- if block.settings.main_custom_image != blank and block.settings.title != blank -%}
+                          <div class="Index_icons_texts_images_innerblock_innerloops_mainboxs_new">
+                            <div class="Index_icons_texts_images_innerblock_innerloops_innerboxs_new">
+                              {%- if block.settings.main_custom_image != blank -%}
+                                <div class="Index_icons_texts_images_innerblock_innerloops_innerboxs_icons_new">
+                                  {{
+                                    block.settings.main_custom_image | 
+                                    image_url: width: img.width | 
+                                    image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                    fetchpriority: 'high', 
+                                    class:'Custom_image_new'
+                                  }}
+                                </div>
+                              {%- endif -%}
+                              {%- if block.settings.title != blank -%}
+                                <div class="Index_icons_texts_images_innerblock_innerloops_innerboxs_title_new">
+                                  {{ block.settings.title }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                          </div>  
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Icons Texts Images",
+    "class": "Index_icons_texts_images_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FDF2E9"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "P",
+            "value": "p"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "main_heading_text",
+        "label": "Add Main Heading Text",
+        "default": "A great day starts with a great pair of (fun) undies."
+      },
+      {
+        "type": "richtext",
+        "id": "main_details_text",
+        "label": "Add Main Details Text",
+        "default": "<p>At Bummer, we design products that match your personality & keep you feelin' like a million bucks 24/7.</p>"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "Custom_image_block",
+        "name": "Custom Image Block",
+        "limit": 3,
+        "settings": [
+          {
+            "type": "video",
+            "id": "main_desktop_video",
+            "label": "Add Main Desktop Video"
+          },
+          {
+            "type": "video",
+            "id": "main_mobile_video",
+            "label": "Add Main Mobile Video"
+          },
+          {
+            "type": "image_picker",
+            "id": "main_desktop_image",
+            "label": "Add Main Desktop Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "main_mobile_image",
+            "label": "Add Main Mobile Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "main_icons_image",
+            "label": "Add Main Icons Image",
+            "info": "For EX: If You Need Custom Icon Overlay Image Block ETC..."
+          }
+        ]
+      },
+      {
+        "type": "Icon_with_text_block",
+        "name": "Icon With Text Block",
+        "limit": 4,
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "main_custom_image",
+            "label": "Add Main Custom Image"
+          },
+          {
+            "type": "textarea",
+            "id": "title",
+            "label": "Add Main Custom Text",
+            "default": "Heading"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Icons Texts Images",
+        "blocks": [
+          {
+            "type": "Custom_image_block"
+          },
+          {
+            "type": "Custom_image_block"
+          },
+          {
+            "type": "Custom_image_block"
+          },
+          {
+            "type": "Icon_with_text_block"
+          },
+          {
+            "type": "Icon_with_text_block"
+          },
+          {
+            "type": "Icon_with_text_block"
+          },
+          {
+            "type": "Icon_with_text_block"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

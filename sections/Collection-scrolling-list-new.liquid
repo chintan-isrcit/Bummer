@@ -1,0 +1,67 @@
+{%- if collection.metafields.custom.collection_custom_list_item_selections_list.value != blank -%}
+  {%- assign collection_custom_list_item_selections_list = collection.metafields.custom.collection_custom_list_item_selections_list.value -%}
+  <div class="Collection_redirect_list_main_new Collection_scrolling_list_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="Collection_redirect_list_inner_new Collection_scrolling_list_inner_new">
+      <div class="page-width">
+        <div class="Collection_redirect_list_loops_new">
+          <div class="swiper Collection_redirect_list_slider">
+            <div class="swiper-wrapper">
+              {%- for main_collection_item_list in collection_custom_list_item_selections_list.main_collection_item_list.value -%}
+                {%- if main_collection_item_list.main_custom_icon_image.value != blank and main_collection_item_list.main_custom_heading_text.value != blank -%}
+                  <div class="swiper-slide Collection_redirect_list_loops_mainboxs_new">
+                    {%- if main_collection_item_list.main_custom_scrolling_text.value != blank -%}
+                      <a href="{{ main_collection_item_list.main_custom_scrolling_text.value }}" class="{% if forloop.first %}active{% endif %}">
+                    {%- endif -%}
+                        <div class="Collection_redirect_list_loops_innerboxs_new">
+                          {%- if main_collection_item_list.main_custom_icon_image.value != blank -%}
+                            {%- if main_collection_item_list.main_custom_icon_image.value contains "files" -%}
+                              <div class="Collection_redirect_list_loops_innerboxs_image_new">
+                                {{
+                                  main_collection_item_list.main_custom_icon_image.value | 
+                                  image_url: width: img.width | 
+                                  image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                  fetchpriority: 'high', 
+                                  class:'Static_image_new'
+                                }}
+                              </div>
+                            {%- endif -%}
+                          {%- endif -%}
+                          {%- if main_collection_item_list.main_custom_heading_text.value != blank -%}
+                            <div class="Collection_redirect_list_loops_innerboxs_title_new">
+                              {{ main_collection_item_list.main_custom_heading_text.value }}
+                            </div>
+                          {%- endif -%}
+                        </div>
+                    {%- if main_collection_item_list.main_custom_scrolling_text.value != blank -%}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Collection Scrolling List",
+    "class": "Collection_scrolling_list_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection Scrolling List"
+      }
+    ]
+  }
+{% endschema %}

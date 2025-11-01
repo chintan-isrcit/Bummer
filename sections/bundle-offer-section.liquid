@@ -1,0 +1,83 @@
+{{ 'bundle-offer-section.css' | asset_url | stylesheet_tag }}
+<section class="bundle-offer" style="background:{{ section.settings.background_color }};">
+    <div class="bundle-offer-top-img">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1442" height="87" viewBox="0 0 1442 87" fill="none">
+            <path d="M1441.29 3.05176e-05C1201.08 65.2778 576.517 156.667 0 3.05176e-05H1441.29Z" fill="white"/>
+        </svg>
+    </div>
+    <div class="bundle-offer-bg">
+  <div class="bundle-container page-width">
+    {% if section.settings.heading != blank %}
+        <div class="bundle-container-title">
+            <div class="bundle-heading">{{ section.settings.heading }}</div>
+        </div>
+    {% endif %}
+    {% if section.settings.option1_text != blank or section.settings.option2_text != blank %}
+        <div class="bundle-options">
+            {% if section.settings.option1_text != blank %}
+                <a href="{{ section.settings.option1_link }}" class="bundle-box" target="_blank">
+                    <div class="hand left-hand"><img src="https://cdn.shopify.com/s/files/1/0468/6692/3682/files/Group_1000005455.png?v=1755850585" alt="" /></div>
+                    <div class="box-content">{{ section.settings.option1_text }}</div>
+                </a>
+            {% endif %}
+            {% if section.settings.option1_text != blank and section.settings.option2_text != blank %}
+                <div class="or-text">OR</div>
+            {% endif %}
+        {% if section.settings.option2_text != blank %}
+                <a href="{{ section.settings.option2_link }}" class="bundle-box" target="_blank">
+                    <div class="hand right-hand"><img src="https://cdn.shopify.com/s/files/1/0468/6692/3682/files/Group_1000005454.png?v=1755850584" alt="" /></div>
+                    <div class="box-content">{{ section.settings.option2_text }}</div>
+                </a>
+        {% endif %}
+        </div>
+    {% endif %}
+  </div>
+  </div>
+  <div class="bundle-offer-bottom-img">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1442" height="87" viewBox="0 0 1442 87" fill="none">
+        <path d="M1441.29 86.5038C1201.08 21.226 576.517 -70.1629 0 86.5038H1441.29Z" fill="white"/>
+        </svg>
+    </div>
+</section>
+{% schema %}
+{
+  "name": "Bundle Offer Section",
+  "settings": [
+    {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+    },
+    {
+      "type": "richtext",
+      "id": "option1_text",
+      "label": "Option 1 Text",
+    },
+    {
+      "type": "url",
+      "id": "option1_link",
+      "label": "Option 1 Link"
+    },
+    {
+      "type": "richtext",
+      "id": "option2_text",
+      "label": "Option 2 Text",
+    },
+    {
+      "type": "url",
+      "id": "option2_link",
+      "label": "Option 2 Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Offer Section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{{ "sticky-addtocart-new.css" | asset_url | stylesheet_tag }}
+<div class="sticky_addtocart_new">
+  <div class="page-width">
+    <div class="sticky_addtocart_inner_new">
+      <div class="sticky_addtocart_left_new">
+        <div class="sticky_addtocart_img_new">
+          <img src="{{ product.featured_image | img_url:'200x' }}" alt="" width="" height="" />
+        </div>
+        <div class="sticky_addtocart_title_new">
+          {% comment %} <h2>{{ product.metafields.custom.product_sticky_title | default: product.title }}</h2> {% endcomment %}
+          <p>{{ product.metafields.custom.product_sticky_title | default: product.title }}</p>
+        </div>
+      </div>
+      <div class="sticky_addtocart_right_new">
+        <div class="sticky_addtocart_shop_new">
+          <a href="#product" class="button common_button_new button_black_new">
+            Select a size
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

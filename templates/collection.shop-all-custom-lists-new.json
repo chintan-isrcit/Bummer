@@ -1,0 +1,316 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "Collection-template-new",
+      "settings": {
+        "main_background_color": "#fdf2e9",
+        "main_heading_size": "h1"
+      }
+    },
+    "collection_scrolling_list_new_jhTPNY": {
+      "type": "Collection-scrolling-list-new",
+      "name": "Collection Scrolling List",
+      "settings": {
+        "main_background_color": "#ffffff"
+      }
+    },
+    "collection_products_lists_new_HHihgx": {
+      "type": "Collection-products-lists-new",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 16,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Collection Products Lists",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_scroll_id_text": "briefs",
+        "main_heading_size": "h2",
+        "main_heading_text": "Briefs",
+        "main_button_text": "View All",
+        "main_button_style": "button common_button_new",
+        "collection": "brief",
+        "max_products": 10,
+        "padding-block-start": 56,
+        "padding-block-end": 0
+      }
+    },
+    "collection_products_lists_new_DXyJhV": {
+      "type": "Collection-products-lists-new",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 16,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Collection Products Lists",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_scroll_id_text": "trunks",
+        "main_heading_size": "h2",
+        "main_heading_text": "Trunks",
+        "main_button_text": "View All",
+        "main_button_style": "button common_button_new",
+        "collection": "trunks",
+        "max_products": 10,
+        "padding-block-start": 56,
+        "padding-block-end": 0
+      }
+    },
+    "collection_products_lists_new_xKqkLJ": {
+      "type": "Collection-products-lists-new",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 16,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Collection Products Lists",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_scroll_id_text": "boxers",
+        "main_heading_size": "h2",
+        "main_heading_text": "Boxers",
+        "main_button_text": "View All",
+        "main_button_style": "button common_button_new",
+        "collection": "boxers",
+        "max_products": 10,
+        "padding-block-start": 56,
+        "padding-block-end": 0
+      }
+    },
+    "collection_products_lists_new_JJQYEP": {
+      "type": "Collection-products-lists-new",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 16,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Collection Products Lists",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_scroll_id_text": "shorts",
+        "main_heading_size": "h2",
+        "main_heading_text": "Shorts",
+        "main_button_text": "View All",
+        "main_button_style": "button common_button_new",
+        "collection": "purebreeze-shorts-men",
+        "max_products": 10,
+        "padding-block-start": 56,
+        "padding-block-end": 0
+      }
+    },
+    "collection_products_lists_new_ABaDcb": {
+      "type": "Collection-products-lists-new",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 16,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Collection Products Lists",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_scroll_id_text": "tshirt",
+        "main_heading_size": "h2",
+        "main_heading_text": "T-Shirts",
+        "main_button_text": "View All",
+        "main_button_style": "button common_button_new",
+        "collection": "purebreeze-t-shirts-men",
+        "max_products": 10,
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "collection_products_lists_new_VHKJ7t": {
+      "type": "Collection-products-lists-new",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 16,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Collection Products Lists",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_scroll_id_text": "multipacks",
+        "main_heading_size": "h2",
+        "main_heading_text": "Shorts",
+        "main_button_text": "View All",
+        "main_button_style": "button common_button_new",
+        "collection": "multi-pack",
+        "max_products": 10,
+        "padding-block-start": 56,
+        "padding-block-end": 0
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "filter_style": "horizontal",
+            "filter_width": "centered",
+            "text_label_case": "default",
+            "show_swatch_label": false,
+            "show_filter_label": false,
+            "enable_sorting": true,
+            "enable_grid_density": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "facets_margin_bottom": 8,
+            "facets_margin_right": 20
+          },
+          "blocks": {}
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 16,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "disabled": true,
+      "settings": {
+        "main_heading_size": "span",
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "product_grid_width": "centered",
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 16,
+        "columns_gap_vertical": 16,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "collection_scrolling_list_new_jhTPNY",
+    "collection_products_lists_new_HHihgx",
+    "collection_products_lists_new_DXyJhV",
+    "collection_products_lists_new_xKqkLJ",
+    "collection_products_lists_new_JJQYEP",
+    "collection_products_lists_new_ABaDcb",
+    "collection_products_lists_new_VHKJ7t",
+    "main"
+  ]
+}

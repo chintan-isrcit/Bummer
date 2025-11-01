@@ -1,0 +1,538 @@
+{%- if section.blocks.size > 0 or section.settings.main_heading_text != blank or section.settings.main_button_link != blank or section.settings.main_custom_image != blank or section.settings.main_bottom_image != blank or section.settings.main_copyright_text == true or section.settings.main_bottom_menu != blank -%}
+  
+  <div class="section-background color-{{ section.settings.color_scheme }}"></div>
+  <div
+    class="
+      section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }}
+      {% if section.settings.section_height != "" %} {{ section.settings.section_height | prepend: "section--height-" }}{% endif %} Footer_latest_main_new
+    "
+  >
+    {% render 'background-media',
+      background_media: section.settings.background_media,
+      background_video: section.settings.video,
+      background_video_position: section.settings.video_position,
+      background_image: section.settings.background_image,
+      background_image_position: section.settings.background_image_position
+    %}
+  
+    <div class="Footer_latest_inner_new">
+      {%- if section.blocks.size > 0 or section.settings.main_heading_text != blank or section.settings.main_button_link != blank or section.settings.main_custom_image != blank -%}
+        <div class="Footer_latest_detail_new page-width">
+          {%- if section.blocks.size > 0 -%}
+            <div class="Footer_latest_detail_leftmain_new">
+              <div
+                class="
+                  spacing-style
+                  layout-panel-flex
+                  layout-panel-flex--{{ section.settings.content_direction }}
+                  section-content-wrapper
+                  {% if section.settings.vertical_on_mobile %} mobile-column{% endif %} Footer_latest_detail_leftside_new"
+                style="
+                  {% render 'layout-panel-style', settings: section.settings %}
+                  {%  render 'spacing-style', settings: section.settings %}
+                "
+              >
+                {% content_for 'blocks' %}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.main_heading_text != blank or section.settings.main_button_link != blank or section.settings.main_custom_image != blank -%}
+            <div class="Footer_latest_detail_rightside_new">
+              {%- if section.settings.main_heading_text != blank or section.settings.main_button_link != blank -%}
+                <div class="Footer_latest_detail_rightside_boths_new">
+                  {%- if section.settings.main_heading_text != blank -%}
+                    <div class="Common_small_title_new Footer_latest_detail_rightside_boths_title_new">
+                      <{{ section.settings.main_heading_size }}>
+                         {{ section.settings.main_heading_text }}
+                      </{{ section.settings.main_heading_size }}>
+                    </div>
+                  {%- endif -%}
+                  {%- if section.settings.main_button_text != blank and section.settings.main_button_link != blank -%}
+                    <div class="Footer_latest_detail_rightside_boths_button_new">
+                      <a href="{{ section.settings.main_button_link }}" class="button" target="_blank">
+                        {{ section.settings.main_button_text }}<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_106_323)"><path d="M24.4929 11.3881C24.3741 8.36295 23.0959 5.49955 20.9231 3.39137C18.7503 1.28319 15.8497 0.0919045 12.8224 0.0644501C9.79506 0.0369957 6.87327 1.17547 4.66262 3.2439C2.45198 5.31233 1.12201 8.15208 0.948399 11.1745C0.948399 11.3453 0.948399 11.5162 0.948399 11.687C0.946148 13.8178 1.52969 15.9082 2.63523 17.7297L0.5 24.0002L7.02669 21.929C8.81501 22.9118 10.8277 23.4138 12.8682 23.3859C14.9086 23.3579 16.9068 22.8011 18.6676 21.7697C20.4283 20.7384 21.8914 19.2678 22.9137 17.5018C23.936 15.7357 24.4826 13.7346 24.5 11.6941C24.5 11.5945 24.5 11.4948 24.4929 11.3881ZM12.7135 21.5233C10.7816 21.5365 8.88836 20.9821 7.26868 19.929L3.46085 21.1105L4.69929 17.4592C3.47185 15.7878 2.81097 13.7678 2.81317 11.6941C2.81182 11.3755 2.82846 11.0571 2.86299 10.7404C3.14653 8.31219 4.31781 6.07457 6.15157 4.45785C7.98533 2.84113 10.3521 1.95947 12.7967 1.98243C15.2412 2.0054 17.591 2.93136 19.3941 4.58224C21.1971 6.23312 22.3262 8.49234 22.5641 10.9254C22.5784 11.1814 22.5784 11.4381 22.5641 11.6941C22.5528 14.3012 21.5107 16.798 19.6652 18.6395C17.8197 20.481 15.3206 21.5177 12.7135 21.5233Z" fill="white"/><path d="M18.1151 14.0501C17.8233 13.9077 16.4069 13.2173 16.1436 13.1177C15.8802 13.018 15.6809 12.9753 15.4888 13.2671C15.2966 13.559 14.7343 14.2351 14.5777 14.3846C14.4211 14.534 14.2361 14.5981 13.9443 14.4557C13.0937 14.1204 12.3084 13.6386 11.624 13.0323C10.9947 12.4542 10.4529 11.7877 10.0154 11.0536C9.85175 10.7689 10.0154 10.6123 10.1436 10.47C10.2717 10.3276 10.4354 10.1283 10.5848 9.96465L10.6845 9.82942C10.7548 9.72043 10.8167 9.60621 10.8695 9.48778C10.9119 9.4103 10.9341 9.32341 10.9341 9.23511C10.9341 9.14681 10.9119 9.05992 10.8695 8.98244C10.7984 8.84009 10.2147 7.43084 9.97274 6.84721C9.73075 6.26358 9.47452 6.40593 9.3037 6.40593C9.13289 6.40593 8.94072 6.40593 8.74855 6.40593C8.60292 6.40966 8.45959 6.44316 8.3274 6.50437C8.1952 6.56557 8.07693 6.65318 7.97986 6.7618C7.65415 7.06805 7.396 7.43897 7.22196 7.85079C7.04792 8.26261 6.96182 8.70624 6.96919 9.15326C6.97598 9.48578 7.02623 9.81598 7.11865 10.1355C7.34865 10.8441 7.69765 11.5084 8.15068 12.0999C8.29303 12.2849 10.1436 15.2743 13.0831 16.4273C16.0226 17.5803 16.0226 17.1888 16.5493 17.139C16.9524 17.0646 17.3348 16.9039 17.6701 16.6681C18.0055 16.4322 18.2859 16.1267 18.4923 15.7725C18.6864 15.3474 18.7483 14.8738 18.6703 14.413C18.592 14.2707 18.3998 14.2351 18.1151 14.0501Z" fill="white"/></g><defs><clipPath id="clip0_106_323"><rect width="24" height="24" fill="white" transform="translate(0.5)"/></clipPath></defs></svg>
+                      </a>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              {%- if section.settings.main_custom_image != blank -%}
+                <div class="Footer_latest_detail_rightside_image_new Desktop_only_new">
+                  {{
+                    section.settings.main_custom_image | 
+                    image_url: width: img.width | 
+                    image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                    fetchpriority: 'high', 
+                    class:'Custom_image_new'
+                  }}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.main_bottom_image != blank or section.settings.main_copyright_text == true or section.settings.main_bottom_menu != blank -%}
+        <div class="Footer_latest_mainbottom_new">
+          <div class="page-width">
+            <div class="Footer_latest_innerbottom_new">
+              {%- if section.settings.main_bottom_image != blank -%}
+                <div class="Footer_latest_innerbottom_logos_new">
+                  <a href="/">
+                    {{
+                      section.settings.main_bottom_image | 
+                      image_url: width: img.width | 
+                      image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                      fetchpriority: 'high', 
+                      class:'Custom_image_new'
+                    }}
+                  </a>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.main_copyright_text != blank or section.settings.main_bottom_menu != blank -%}
+                <div class="Footer_latest_innerbottom_boths_new">
+                  {%- if section.settings.main_copyright_text -%}
+                    <div class="Footer_latest_innerbottom_boths_texts_new">
+                      &copy; {{ 'now' | date: '%Y' }} {{ section.settings.main_copyright_text }}
+                    </div>
+                  {%- endif -%}
+                  {%- if section.settings.main_bottom_menu != blank -%}
+                    <div class="Footer_latest_innerbottom_boths_menus_new">
+                      <ul class="menu">
+                        {%- for link in section.settings.main_bottom_menu.links -%}
+                          <li class="menu-link">
+                            <a href="{{ link.url }}">{{ link.title }}</a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.footer",
+  "class": "section-wrapper footer-custom-class",
+  "tag": "footer",
+  "blocks": [
+    {
+      "type": "_divider"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "email-signup"
+    },
+    {
+      "type": "follow-on-shop"
+    },
+    {
+      "type": "footer-utilities"
+    },
+    {
+      "type": "group"
+    },
+    {
+      "type": "icon"
+    },
+    {
+      "type": "image"
+    },
+    {
+      "type": "menu"
+    },
+    {
+      "type": "payment-icons"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "logo"
+    },
+    {
+      "type": "jumbo-text"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "==== Footer Top Detail ===="
+    },
+    {
+      "type": "select",
+      "id": "main_heading_size",
+      "label": "Select Main Heading Size",
+      "default": "h2",
+      "options": [
+        {
+          "label": "H1",
+          "value": "h1"
+        },
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        },
+        {
+          "label": "H5",
+          "value": "h5"
+        },
+        {
+          "label": "H6",
+          "value": "h6"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "main_heading_text",
+      "label": "Add Main Heading Text",
+      "default": "Offers, New Arrivals, Restocks and More."
+    },
+    {
+      "type": "text",
+      "id": "main_button_text",
+      "label": "Add Main Button Text",
+      "default": "Stay Updated"
+    },
+    {
+      "type": "url",
+      "id": "main_button_link",
+      "label": "Add Main Button Link",
+      "default": "/"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_custom_image",
+      "label": "Add Main Custom Image"
+    },
+    {
+      "type": "header",
+      "content": "==== Footer Bottom Detail ===="
+    },
+    {
+      "type": "image_picker",
+      "id": "main_bottom_image",
+      "label": "Add Main Bottom Image"
+    },
+    {
+      "type": "text",
+      "id": "main_copyright_text",
+      "label": "Add Main Copyright Text",
+      "default": "Ballr Apparels Pvt. Ltd."
+    },
+    {
+      "type": "link_list",
+      "id": "main_bottom_menu",
+      "label": "Add Main Bottom Menu"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "content_direction",
+      "label": "t:settings.direction",
+      "options": [
+        {
+          "value": "column",
+          "label": "t:options.vertical"
+        },
+        {
+          "value": "row",
+          "label": "t:options.horizontal"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "checkbox",
+      "id": "vertical_on_mobile",
+      "label": "t:settings.vertical_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "space-between",
+          "label": "t:options.space_between"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "t:settings.position",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.top"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.bottom"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "align_baseline",
+      "label": "t:settings.align_baseline",
+      "default": false,
+      "visible_if": "{{ section.settings.vertical_alignment == 'flex-end' }}"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment_flex_direction_column",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.content_direction != 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment_flex_direction_column",
+      "label": "t:settings.position",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.top"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.bottom"
+        },
+        {
+          "value": "space-between",
+          "label": "t:options.space_between"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.content_direction == 'column' }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "t:content.size"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "t:settings.height",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.auto"
+        },
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "background_media",
+      "label": "t:settings.background_media",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "image",
+          "label": "t:options.image"
+        },
+        {
+          "value": "video",
+          "label": "t:options.video"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:settings.video",
+      "visible_if": "{{ section.settings.background_media == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "video_position",
+      "label": "t:settings.video_position",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:options.cover"
+        },
+        {
+          "value": "contain",
+          "label": "t:options.contain"
+        }
+      ],
+      "default": "cover",
+      "visible_if": "{{ section.settings.background_media == 'video' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:settings.image",
+      "visible_if": "{{ section.settings.background_media == 'image' }}"
+    },
+    {
+      "type": "select",
+      "id": "background_image_position",
+      "label": "t:settings.image_position",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:options.cover"
+        },
+        {
+          "value": "fit",
+          "label": "t:options.fit"
+        }
+      ],
+      "default": "cover",
+      "visible_if": "{{ section.settings.background_media == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

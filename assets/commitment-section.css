@@ -1,0 +1,342 @@
+.commitment-section {
+    /* border-bottom: 2px solid #000; */
+    background-color: #FDF2E9;
+    padding: 111px 0 94px;
+}
+.commitment-section .title {
+    margin: 0 0 12px 0;
+    text-align: center;
+    color: #000;
+    text-align: center;
+    font-family: 'paralucent';
+    letter-spacing: 0;
+    line-height: 1.1;
+}
+.commitment-section .text {
+    color: #000;
+    text-align: center;
+    font-family: var(--font-paralucent-text-family);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+.commitment-section .icon {
+    max-width: fit-content;
+    margin: 0 auto;
+    margin-bottom: 16px;
+}
+.commitment-section .icon img {
+    object-fit: contain;
+    width:100%;
+    height:100%;
+}
+.commitment-section .info-text {
+    color: #000;
+    text-align: center;
+    font-family: 'paralucent';
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+.commitment-section .info-item {
+    max-width: 128px;
+    padding: 0 10px;
+}
+.commitment-section .contents {
+    padding: 0 20px;
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+.commitment-section .image-wrap {
+    position: relative;
+}
+.commitment-section .left-image {
+    border: 2px solid #000;
+    max-width:238px ;
+    border-radius: 6px;
+}
+.commitment-section .overlay-image {
+    max-width: 54px;
+    position: absolute;
+    top: -15px;
+    left: 12px;
+}
+
+.commitment-section .left-image img{
+   display: block;
+}
+.commitment-section .info-grid {
+    margin: 0 -10px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+.commitment-section .right-top-image {
+    max-width: 126px;
+    border: 2px solid #000;
+    border-radius: 6px;
+}
+.commitment-section img {
+    display: block;
+    border-radius: 4px;
+    width:100%;
+    height:100%;
+    object-fit: cover; 
+}
+.commitment-section .right-bottom-image {
+    max-width: 202px;
+    border: 2px solid #000;
+    border-radius: 6px; 
+}
+.commitment-section .right-media-grid,
+.commitment-section .image-wrap {
+    max-width: 274px;
+    flex: 274px;
+}
+.commitment-section .contents-wrap {
+    max-width: 540px;
+    margin: 0 auto;
+}
+.commitment-section.secondary_style .contents-wrap {
+    max-width: 100%;
+}
+.commitment-section.secondary_style .text,
+.commitment-section.secondary_style .info-grid {
+    max-width: 544px;
+}
+.commitment-section.secondary_style .left-image {
+    height: 100%;
+}
+.commitment-section.secondary_style .text{
+    margin: 0 auto 0;
+}
+.commitment-section.secondary_style .info-grid {
+    margin: 32px auto 0;
+}
+.commitment-section .right-bottom-image-wrap {
+    display: flex;
+    justify-content: flex-end;
+    padding-left: 20px;
+    margin-top: 50px;
+}
+.commitment-section .wrapper {
+    max-width: 1234px;
+    margin: 0 auto;
+    align-items: unset;
+}
+.template-index .commitment-section .text {
+    font-size: 20px;
+}
+.template-index .commitment-section .contents-wrap {
+    max-width: 530px;
+    margin: 0 auto;
+}
+@media screen and (max-width:1279px) {
+    .commitment-section {
+        padding: 70px 0;
+    }
+    .commitment-section .right-media-grid, .commitment-section .image-wrap {
+        max-width: 200px;
+        flex: 200px;
+    }
+    .commitment-section .title {
+        font-size: 40px;
+    }
+    .commitment-section .text {
+        font-size: 14px;
+    }
+    .commitment-section .info-text {
+        font-size: 12px;
+    }
+    .commitment-section .info-grid {
+        margin-top: 20px;
+    }
+    .commitment-section .info-item {
+        max-width: 110px;
+    }
+}
+
+@media screen and (max-width:990px) {
+    .commitment-section.secondary_style .left-image {
+        height: unset;
+    }
+    .commitment-section.secondary_style .title {
+        font-size: 36px;
+    }
+    .commitment-section .right-media-grid, .commitment-section .image-wrap {
+        max-width: 145px;
+        flex: 145px;
+    }
+    .commitment-section .left-image {
+        max-width: 100%;
+    }
+    .commitment-section .info-item {
+        max-width: 100px;
+    }
+    .commitment-section .right-top-image {
+        max-width: 110px;
+    }
+    .commitment-section .right-bottom-image-wrap {
+        padding-left: 25px;
+        margin-top: 35px;
+    }
+    .commitment-section .contents-wrap {
+        max-width: 440px;
+    }
+    .commitment-section {
+        padding: 56px 0;
+    }
+}
+
+@media screen and (max-width:767px) {
+.our-image-text-space.commitment-section {
+    padding: 350px 0 40px;
+}
+    .commitment-section .title {
+        margin: 0 auto 12px;
+    }
+    .commitment-section .title, 
+    .commitment-section .text {
+        max-width: 342px;
+    }
+    .commitment-section .text {
+        margin: 0 auto ;
+    }
+    .commitment-section.secondary_style .title {
+        font-size: 24px;
+    }
+    .commitment-section.secondary_style .info-item {
+        max-width: 50%;
+        flex: 50%;
+        padding-bottom: 24px;
+    }
+    .template-index .commitment-section .info-item {
+        max-width: 50%;
+        flex: 50%;
+        padding-bottom: 24px;
+    }
+    .template-index   .commitment-section .icon ,
+    .commitment-section.secondary_style .icon {
+        height: 56px !important;
+        margin-bottom: 8px;
+    }
+    .commitment-section .wrapper {
+        max-width: 100%;
+       display: block;
+    }    
+    .commitment-section .right-media-grid {
+        max-width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 16px;
+    }
+    .commitment-section .image-wrap {
+        max-width: 256px;
+        margin: 0 auto;
+    }
+    .commitment-section .overlay-image {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .commitment-section {
+        padding:307px 0 56px 0;
+        position: relative;
+    }
+    .commitment-section .image-wrap {
+        max-width: 256px;
+        margin: 0 auto;
+        position: absolute;
+        top: -32px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+    }
+    .commitment-section .contents {
+        padding: 0 ;
+    }
+    .commitment-section .wrapper {
+        padding: 24px 0 0;
+    }
+    .commitment-section .text {
+        font-size: 14px!important;
+    }
+  .commitment-section .title {
+    font-size: 24px;
+}
+    .commitment-section .info-grid {
+        margin: 26px 0 24px;
+    }
+    .template-index .commitment-section .info-grid {
+        margin: 26px 0 8px;
+    }
+    .commitment-section .info-text {
+        font-size: 14px;
+    }
+    .commitment-section .info-item {
+        max-width: 33.33%;
+    }
+   
+    .commitment-section .icon {
+        margin-bottom: 18px;
+        height: 32px !important;
+    }
+    
+    .commitment-section .right-top-image, 
+    .commitment-section .right-bottom-image-wrap {
+        max-width: 160px;
+        flex: 160px;
+        height: 160px;
+        padding: 0 ;
+    }
+    .commitment-section .right-bottom-image-wrap {
+        padding-left: 0;
+        margin-top: 0;
+        display: block;
+    }
+    .commitment-section .right-bottom-image {
+        max-width: 100%;
+        height: 100%;
+    }
+    .commitment-section .right-top-image {
+        padding-right: 0;
+        border: unset;
+    }
+    .commitment-section .right-top-image img{
+        border: 2px solid #000;
+    }
+}
+
+@media (max-width: 480px){
+  .commitment-section .image-wrap {
+    max-width: 238px;
+}
+  .commitment-section .wrapper {
+    padding: 0;
+}
+  .commitment-section {
+    padding: 299px 0 54px;
+}
+  .pdp-commitment-section.commitment-section .left-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+  .pdp-commitment-section.commitment-section .left-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding-bottom: 303px;
+}
+  .pdp-commitment-section.commitment-section .right-media-grid {
+    max-width: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 16px;
+}
+}

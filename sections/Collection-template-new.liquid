@@ -1,0 +1,139 @@
+{%- if collection.metafields.custom.collection_custom_top_heading_text != blank or collection.title != blank or collection.metafields.custom.collection_custom_top_details_text != blank or collection.description != blank or collection.metafields.custom.collection_left_image_or_video_block.value != blank or collection.metafields.custom.collection_right_image_or_video_block.value != blank -%}
+  <div class="Collection_template_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="Collection_template_inner_new">
+      {%- if collection.metafields.custom.collection_custom_top_heading_text != blank or collection.title != blank or collection.metafields.custom.collection_custom_top_details_text != blank or collection.description != blank -%}
+        <div class="Collection_template_mainleft_new">
+          <div class="Collection_template_innerleft_new">
+            {%- if collection.metafields.custom.collection_custom_top_heading_text != blank or collection.title != blank -%}
+              <div class="Collection_template_innerleft_maintitle_new">
+                <div class="Common_large_title_new Collection_template_innerleft_innertitle_new">
+                  <{{ section.settings.main_heading_size }}>
+                    {%- if collection.metafields.custom.collection_custom_top_heading_text != blank -%}
+                      {{ collection.metafields.custom.collection_custom_top_heading_text }}
+                    {%- elsif collection.title != blank -%}
+                      {{ collection.title }}
+                    {%- endif -%}
+                  </{{ section.settings.main_heading_size }}>
+                </div>
+              </div>
+            {%- endif -%}
+            {%- if collection.metafields.custom.collection_custom_top_details_text != blank or collection.description != blank -%}
+              <div class="Collection_template_innerleft_maininfos_new">
+                <div class="Collection_template_innerleft_innerinfos_new">
+                  {%- if collection.metafields.custom.collection_custom_top_details_text != blank -%}
+                    {{ collection.metafields.custom.collection_custom_top_details_text | metafield_tag }}
+                  {%- elsif collection.description != blank -%}
+                    {{ collection.description }}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if collection.metafields.custom.collection_left_image_or_video_block.value != blank or collection.metafields.custom.collection_right_image_or_video_block.value != blank -%}
+        <div class="Collection_template_mainright_new">
+          <div class="Collection_template_innerright_new">
+            {%- if collection.metafields.custom.collection_left_image_or_video_block.value != blank -%}
+              <div class="Collection_template_innerright_mainmedia_new">
+                <div class="Collection_template_innerright_innermedia_new">
+                  {%- if collection.metafields.custom.collection_left_image_or_video_block.value contains "files" -%}
+                    <div class="Collection_template_innerright_innermedia_imagevideo_new">
+                      {{
+                        collection.metafields.custom.collection_left_image_or_video_block.value | 
+                        image_url: width: img.width | 
+                        image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                        fetchpriority: 'high', 
+                        class: 'Static_image_new'
+                      }}
+                    </div>
+                  {%- else -%}
+                    <div class="Collection_template_innerright_innermedia_imagevideo_new">
+                      {{ collection.metafields.custom.collection_left_image_or_video_block.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+            {%- if collection.metafields.custom.collection_right_image_or_video_block.value != blank -%}
+              <div class="Collection_template_innerright_mainmedia_new">
+                <div class="Collection_template_innerright_innermedia_new">
+                  {%- if collection.metafields.custom.collection_right_image_or_video_block.value contains "files" -%}
+                    <div class="Collection_template_innerright_innermedia_imagevideo_new">
+                      {{
+                        collection.metafields.custom.collection_right_image_or_video_block.value | 
+                        image_url: width: img.width | 
+                        image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                        fetchpriority: 'high', 
+                        class: 'Static_image_new'
+                      }}
+                    </div>
+                  {%- else -%}
+                    <div class="Collection_template_innerright_innermedia_imagevideo_new">
+                      {{ collection.metafields.custom.collection_right_image_or_video_block.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Collection Template New",
+    "class": "Collection_template_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FDF2E9"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h1",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "P",
+            "value": "p"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

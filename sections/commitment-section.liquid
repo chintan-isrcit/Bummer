@@ -1,0 +1,152 @@
+{{ "commitment-section.css" | asset_url | stylesheet_tag }}
+
+<div class="commitment-section {{ section.settings.section_style }} {{ section.settings.class-name }}">
+    <div class="page-width">
+        <div class="wrapper align-center">
+            {% if section.settings.left_image != blank %}
+                <div class="image-wrap">
+                    <div class="left-image">
+                        <img src="{{ section.settings.left_image | img_url: '400X' }}" alt="Image" title="Image">
+                    </div>
+                    {%- if section.settings.overlay != blank -%}
+                        <div class="overlay-image">
+                            <img src="{{ section.settings.overlay | img_url: '150X' }}" alt="Image" title="Image">
+                        </div>
+                    {%- endif -%} 
+                </div>
+            {% endif %}
+            <div class="contents">
+                <div class="contents-wrap">
+                    {%- if section.settings.title != blank -%}
+                        <h2 class="title heading--l" >{{ section.settings.title }}</h2>
+                    {%- endif -%}
+                    {%- if section.settings.text != blank -%}
+                        <div class="text">{{ section.settings.text }}</div>
+                    {%- endif -%}
+                    <div class="info-grid justify-between">
+                        {%- for block in section.blocks -%}
+                            <div class="info-item">
+                                <div class="info-item-wrap">
+                                    {%- if block.settings.icon != blank -%}
+                                        <div class="icon" style="height:{{ block.settings.icon_size }}px;">
+                                            <img src="{{ block.settings.icon | img_url: '150X' }}" alt="{{ block.settings.info_text}}" title="{{ block.settings.info_text}}">
+                                        </div>
+                                    {%- endif -%}
+                                    {%- if block.settings.info_text != blank -%}
+                                        <div class="info-text">{{ block.settings.info_text }}</div>
+                                    {%- endif -%}
+                                </div>
+                            </div>
+                        {%- endfor -%}
+                    </div>
+                </div>
+            </div>
+            <div class="right-media-grid">
+                {%- if  section.settings.top_image != blank -%}
+                    <div class="right-top-image">
+                        <img src="{{ section.settings.top_image | img_url: '350X' }}" alt="{{ section.settings.title }}" title="{{ section.settings.title }}">
+                    </div>
+                {%- endif -%}
+                {%- if  section.settings.bottom_image != blank -%}
+                    <div class="right-bottom-image-wrap">
+                        <div class="right-bottom-image">
+                            <img src="{{ section.settings.bottom_image | img_url: '400X' }}" alt="{{ section.settings.title }}" title="{{ section.settings.title }}">
+                        </div>
+                    </div>
+                {%- endif -%}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Commitment Section",
+    "settings": [
+       {
+        "type": "text",
+        "id": "class-name",
+        "label": "Class Name"
+      },
+      {
+        "type": "select",
+        "id": "section_style",
+        "label": "Section Style",
+        "options": [
+          {
+            "value": "primary_style",
+            "label": "Primary Style"
+          },
+          {
+            "value": "secondary_style",
+            "label": "Secondary Style"
+          }
+        ],
+        "default": "primary_style"
+      },
+      {
+        "type": "image_picker",
+        "id": "left_image",
+        "label": "Image (Left)"
+      },
+      {
+        "type": "image_picker",
+        "id": "overlay",
+        "label": "Overlay Image (Left)"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "image_picker",
+        "id": "top_image",
+        "label": "Image (Top Right)"
+      },
+      {
+        "type": "image_picker",
+        "id": "bottom_image",
+        "label": "Image (Bottom Right)"
+      }
+    ],
+    "blocks": [
+        {
+            "type": "info",
+            "name": "Info",
+            "settings": [
+                {
+                  "type": "image_picker",
+                  "id": "icon",
+                  "label": "Icon"
+                },
+                {
+                  "type": "range",
+                  "id": "icon_size",
+                  "min": 1,
+                  "max": 56,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Icon Size",
+                  "default": 24
+                },
+                {
+                  "type": "text",
+                  "id": "info_text",
+                  "label": "Text"
+                }
+            ]
+        }
+    ],
+    "presets": [
+      {
+        "name": "Commitment Section"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,90 @@
+{%- if collection.metafields.custom.collection_custom_information_block_item_selections.value != blank -%}
+  <div class="Collection_object_details_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Collection_object_details_inner_new">
+        <div class="Collection_object_details_loops_new">
+          {%- for collection_custom_information_block_item_selections in collection.metafields.custom.collection_custom_information_block_item_selections.value -%}
+            {%- if collection_custom_information_block_item_selections.main_custom_heading_text.value != blank and collection_custom_information_block_item_selections.main_custom_information_text.value != blank -%}
+              <div class="Collection_object_details_loops_mainboxs_new">
+                <div class="Collection_object_details_loops_innerboxs_new">
+                  {%- if collection_custom_information_block_item_selections.main_custom_heading_text.value != blank -%}
+                    <div class="Collection_object_details_loops_innerboxs_maintitle_new">
+                      <div class="Common_small_title_new Collection_object_details_loops_innerboxs_innertitle_new">
+                        <{{ section.settings.main_heading_size }}>
+                           {{ collection_custom_information_block_item_selections.main_custom_heading_text.value }}
+                        </{{ section.settings.main_heading_size }}>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                  {%- if collection_custom_information_block_item_selections.main_custom_information_text.value != blank -%}
+                    <div class="Collection_object_details_loops_innerboxs_maininfos_new">
+                      <div class="Collection_object_details_loops_innerboxs_innerinfos_new">
+                        {{ collection_custom_information_block_item_selections.main_custom_information_text | metafield_tag }}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Collection Object Details",
+    "class": "Collection_object_details_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "span",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection Object Details"
+      }
+    ]
+  }
+{% endschema %}

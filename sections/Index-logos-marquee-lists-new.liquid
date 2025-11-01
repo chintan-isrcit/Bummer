@@ -1,0 +1,160 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="Index_logos_marquee_lists_main_new" style="background: {{ section.settings.main_back_color }};">
+    <div class="Index_logos_marquee_lists_inner_new">
+      {%- if section.settings.main_heading_text != blank -%}
+        <div class="Index_logos_marquee_lists_maintitle_new">
+          <div class="page-width">
+            <div class="Common_small_title_new Index_logos_marquee_lists_innertitle_new">
+              <{{ section.settings.main_heading_size }}>
+                 {{ section.settings.main_heading_text }}
+              </{{ section.settings.main_heading_size }}>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="Index_logos_marquee_lists_mainloops_new">
+          <div class="Index_logos_marquee_lists_innerloops_new">
+            <div class="Index_logos_marquee_lists_marquee">
+              <span>
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.main_logo_image != blank -%}
+                    <div class="Index_logos_marquee_lists_innerloops_mainboxs_new">
+                      <div class="Index_logos_marquee_lists_innerloops_innerboxs_new">
+                        {{
+                          block.settings.main_logo_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Custom_image_new'
+                        }}
+                      </div>
+                    </div>  
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.main_logo_image != blank -%}
+                    <div class="Index_logos_marquee_lists_innerloops_mainboxs_new">
+                      <div class="Index_logos_marquee_lists_innerloops_innerboxs_new">
+                        {{
+                          block.settings.main_logo_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Custom_image_new'
+                        }}
+                      </div>
+                    </div>  
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.main_logo_image != blank -%}
+                    <div class="Index_logos_marquee_lists_innerloops_mainboxs_new">
+                      <div class="Index_logos_marquee_lists_innerloops_innerboxs_new">
+                        {{
+                          block.settings.main_logo_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Custom_image_new'
+                        }}
+                      </div>
+                    </div>  
+                  {%- endif -%}
+                {%- endfor -%}
+              </span>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}  
+
+{% schema %}
+  {
+    "name": "Index Logos Marquee Lists",
+    "class": "Index_logos_marquee_lists_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_back_color",
+        "label": "Add Main Background Color",
+        "default": "#FDF2E9"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "main_heading_text",
+        "label": "Add Main Heading Text",
+        "default": "Featured on"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "main_logo_image",
+            "label": "Add Main Logo Image"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Logos Marquee Lists",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

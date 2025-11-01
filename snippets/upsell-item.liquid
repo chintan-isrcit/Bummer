@@ -1,0 +1,132 @@
+{% if upsell_product.available %}
+    {%- assign upsell_cr_variant = upsell_product.selected_or_first_available_variant -%}
+
+    {% assign available_size_counts = 0 %}
+    {% unless upsell_product.has_only_default_variant %}
+        {% for option in upsell_product.options_with_values %}
+            {% assign option_name = option.name | downcase %}
+            
+            {% if option_name == 'size' %}
+                {% assign selected_value = option.selected_value %}
+                {% for value in option.values %}
+                    {% assign variant = value.variant %}
+                    
+                    {% if variant.available %}
+                        {% assign available_size_counts = available_size_counts | plus: 1 %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endfor %}
+    {% endunless %}
+
+    <cart-product-card class="cart-upsell__item swiper-slide">
+        <div class="cart-upsell__detail">
+            <div class="cart-upsell__image">
+                <img src="{{ upsell_product.featured_image | image_url:width: '600x' }}" alt="{{ upsell_product.featured_image.alt }}">
+            </div>
+            <div class="cart-upsell__content">
+                <div class="cart-upsell__left">
+                    {% comment %} <h4 class="cart-upsell__sub--title">{{ upsell_product.title }}</h4> {% endcomment %}
+                    <p class="cart-upsell__sub--title">{{ upsell_product.title }}</p>
+                    {% unless upsell_product.has_only_default_variant %}
+                        <div class="cart-upsell__option" js-card-product-variant-label>
+                            {{ selected_value }}
+                        </div>
+                    {% endunless %}
+                    <div class="cart-upsell__price--wrap">
+                        <div class="cart-upsell__original--price" js-card-product-price>{{ upsell_cr_variant.price | money }}</div>
+                        {% comment %} {% if upsell_cr_variant.compare_at_price > upsell_cr_variant.price %}
+                            <div class="cart-upsell__compare--price">{{ upsell_cr_variant.compare_at_price }}</div>
+                        {% endif %} {% endcomment %}
+                    </div>
+                </div>
+                <div class="cart-upsell__right">
+                     {%- assign product_form_id = 'BuyButtons-ProductForm-' | append: upsell_product.id -%}
+                    <product-form-component
+                    data-section-id="cart-drawer"
+                    data-product-id="{{ upsell_product.id }}"
+                    data-product-url="{{ upsell_product.url }}"
+                    on:submit="/handleSubmit"
+                    >
+                        <div
+                            class="visually-hidden"
+                            aria-live="assertive"
+                            role="status"
+                            aria-atomic="true"
+                            ref="liveRegion"
+                        ></div>
+                        {%- form 'product',
+                            upsell_product,
+                            id: product_form_id,
+                            novalidate: 'novalidate',
+                            data-type: 'add-to-cart-form'
+                        -%}
+                            <input
+                                type="hidden"
+                                name="id"
+                                ref="variantId"
+                                value="{{ upsell_product.selected_or_first_available_variant.id }}"
+                               js-card-product-variant-id
+                            >
+                            <div
+                            class="product-form-buttons spacing-style"
+                            >
+
+                            <add-to-cart-component
+                                ref="addToCartButtonContainer"
+                                data-product-variant-media="{{ product_variant_media }}"
+                            >
+                                <button
+                                id="{{ id }}"
+                                type="submit"
+                                name="add"
+                                ref="addToCartButton"
+                                on:click="/handleClick"
+                                class="button"
+                                >
+                                <span
+                                    class="add-to-cart-text"
+                                >
+                                    <span class="add-to-cart-text__content">
+                                        Add
+                                    </span>
+                                </span>
+                                </button>
+                            </add-to-cart-component>
+                            </div>
+                        {%- endform -%}
+                    </product-form-component>
+                </div>
+            </div>
+        </div>
+        {% unless upsell_product.has_only_default_variant or available_size_counts < 2 %}
+            <details class="cart-gift-product__variants">
+                <summary class="variant-option-header">
+                    <span class="selected-option" js-selected-variant-label>{{ selected_value }}</span>
+                    <span class="right-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M12.5 6.5L8 11L3.5 6.5" stroke="black" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </summary>
+                <ul class="variant-option-list">
+                    {% for option in upsell_product.options_with_values %}
+                        {% assign option_name = option.name | downcase %}
+                        
+                        {% if option_name == 'size' %}
+                            {% assign index = 0 %}
+                            {% for value in option.values %}
+                                {% assign variant = value.variant %}
+                                {% if variant.available %}
+                                    <li class="variant-option{% if index == 0 %} is-selected{% endif %}" on:click="/updateMasterId/{{ variant.id }}-{{ value | replace: "-", "!" | replace: " / ", "_" }}-{{ variant.price | money }}" js-option-value>{{ value }}</li>
+
+                                    {% assign index = index | plus: 1 %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </details>
+        {% endunless %}
+    </cart-product-card>
+{% endif %}

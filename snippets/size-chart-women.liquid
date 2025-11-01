@@ -1,0 +1,139 @@
+
+{% assign product = product %}
+{% assign sizeChart = product.metafields.custom.size_guide.value %}
+
+
+{% assign sizes = sizeChart.sizes.value %}
+{% assign waist = sizeChart.waist.value %}
+{% assign hips = sizeChart.hips.value %}
+{% assign underbust = sizeChart.underbust.value %}
+{% assign overbust = sizeChart.overbust.value %}
+{% assign length = sizeChart.length.value %}
+{% assign chest = sizeChart.chest.value %}
+
+
+{{ "size-chart.css" | asset_url | stylesheet_tag }}
+<div class="size-chart-wrapper {{ template.suffix }}" data-collection-handle="{{ collection.handle }}"  js-size-chart-popup >
+<div class="size-chart-overlay"></div>
+<div data-new-product="{{ prodcut.id }}" class="size-chart-modal size-chart-bundle-modal" js-size-chart-inner>
+  <div class="size-chart-header">
+    {%- if sizeChart.title.value != blank -%}
+      <h2 class="size-chart-header_title">{{ sizeChart.title.value }}</h2>
+    {%- endif -%} 
+    <div class="size-chart-header_icon " bundle-size-chart-close-btn>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none">
+        <path
+          d="M19.0713 4.92889L4.92915 19.071"
+          stroke="black"
+          stroke-width="2"
+          stroke-linecap="square"
+          stroke-linejoin="round" />
+        <path
+          d="M19.0708 19.071L4.92871 4.92889"
+          stroke="black"
+          stroke-width="2"
+          stroke-linecap="square"
+          stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+ {%- if sizeChart.image.value != blank -%}
+  <div class="size-chart-banner-image">
+    <img src="{{ sizeChart.image.value | img_url: 'master' }}" alt="">
+  </div>
+  {%- endif -%} 
+
+ {%- if sizeChart.title.value != blank -%}         
+  <div class="size-chart_tabs">
+    <span class="size-chart_tabs-text active" data-unit="in">INCHES</span>
+    <span class="size-chart_tabs-text"  data-unit="cm">CENTIMETRES</span>
+  </div>
+{%- endif -%}
+          
+  <div class="size-chart_product-size">
+    
+    {%- if sizes != blank -%}
+      <div class="size_block parameter-block">
+        <span class="size">size</span>
+        {%- for size1 in sizes -%}
+          <span class="size">{{size1}}</span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%} 
+
+    {%- if waist != blank -%}
+    <div class="waist-block parameter-block">
+      <span class="size">waist</span>
+      {%- for value in waist -%}
+        <span class="size size-chart-values" data-inch="{{ value }}">{{ value }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if hips != blank -%}
+    <div class="hips-block parameter-block">
+      <span class="size">HIPS</span>
+      {%- for value in hips -%}
+        <span class="size size-chart-values">{{ value }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if underbust != blank -%}
+    <div class="underbust-block parameter-block">
+      <span class="size">Under bust</span>
+      {%- for value in underbust -%}
+        <span class="size size-chart-values">{{ value }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if overbust != blank -%}
+    <div class="overbust-block parameter-block">
+      <span class="size">Over bust</span>
+      {%- for value in overbust -%}
+        <span class="size size-chart-values">{{ value }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if length != blank -%}
+    <div class="length-block parameter-block">
+      <span class="size">length</span>
+      {%- for value in length -%}
+        <span class="size size-chart-values">{{ value }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if chest != blank -%}
+    <div class="chest-block parameter-block">
+      <span class="size">chest</span>
+      {%- for value in chest -%}
+        <span class="size size-chart-values">{{ value }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+    
+  </div>
+
+  {%- if sizeChart.bottom_text_1 != blank -%}
+  <div class="size-chart_content-text active">
+    <div class="text">{{ sizeChart.bottom_text_1 | metafield_tag }}</div>
+  </div>
+ {%- endif -%}
+  
+ {%- if sizeChart.bottom_text_2 != blank -%}  
+  <div class="size-chart_content-text">
+    <div class="text">{{ sizeChart.bottom_text_2 | metafield_tag }}</div>
+  </div>
+{%- endif -%}
+          
+</div>
+
+</div>

@@ -1,0 +1,84 @@
+/* Common css */
+.Common_large_info * { font-family: var(--font-paralucent-text-family); font-size: 20px; line-height: 140%; letter-spacing: 0px; }
+.Common_info * { font-family: var(--font-paralucent-text-family); font-size: 18px; line-height: 140%; letter-spacing: 0px; }
+.max_width_1030 { max-width: 1030px; }
+.max_width_815 { max-width: 815px; }
+.max_width_335 { max-width: 335px; }
+.custom-section-content.border_solid.border_width_4 .overlay { top: 4px; left: 4px; width: calc(100% - 8px); height: calc(100% - 8px); }
+.custom-section-content.border_solid.border_width_3 .overlay { top: 3px; left: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+.custom-section-content.border_solid.border_width_2 .overlay { top: 2px; left: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
+.custom-section-content.border_solid.border_width_1 .overlay { top: 1px; left: 1px; width: calc(100% - 2px); height: calc(100% - 2px); }
+
+/* Sustainability page css */
+.sustainability_text_banner .text-block { text-wrap: auto !important; } 
+.sustainability_icon_with_text_section .icon_text_title * { font-size: 24px; font-weight: 700; line-height: 100%; letter-spacing: 0px; text-transform: capitalize; }
+.sustainability_2_col_image_text .custom-section-content.border-style { border-left: 0; border-right: 0; }
+.sustainability_2_col_image_text .custom-section-content.border_width_2 .overlay { left: 0; width: 100%; }
+.sustainability_2_col_image_text .sustainability_2_col_image_container { border-left: 0 !important; border-top: 0 !important; border-bottom: 0 !important; }
+.sustainability_2_col_image_text .custom-section-content > .layout-panel-flex--row { align-items: unset !important; }
+
+/* Blog page css */
+.blogs_banner .blogs_banner_image_container { border-left: 0; border-top: 0; border-bottom: 0; }
+.blogs_banner .section-content-wrapper { align-items: unset; }
+
+@media (max-width: 1439px){
+
+  /* Sustainability page css */
+  .sustainability_2_col_image_text .Common_large_title_new * { font-size: 50px; }
+}
+
+@media (max-width: 1280px){
+
+  /* Sustainability page css */
+  .sustainability_icon_with_text_section .custom-section-content > .layout-panel-flex { gap: 57px; }
+  .sustainability_icon_with_text_section .icon_text_block { max-width: 260px; }
+  .sustainability_icon_with_text_section .icon_text_title * { font-size: 22px; }
+  .sustainability_icon_with_text_section .Common_info * { font-size: 14px; }
+  .sustainability_icon_with_text_section .icon-block img { width: 70px !important; }
+  .sustainability_2_col_image_text .sustainability_2_col_text_container { padding: 40px 35px 50px; }
+  .sustainability_2_col_image_text .Common_large_title_new { padding-top: 0; }
+  .sustainability_2_col_image_text .Common_large_title_new * { font-size: 35px; }
+  .sustainability_2_col_image_text .Common_info { padding-bottom: 0; }
+  .sustainability_2_col_image_text .Common_info * { font-size: 15px; }
+}
+
+@media (max-width: 989px){
+  
+  /* Common css */
+  .Common_info * { font-size: 14px; }
+
+  /* Sustainability page css */
+  .sustainability_icon_with_text_section .custom-section-content > .layout-panel-flex { gap: 38px; }
+  .sustainability_icon_with_text_section .icon_text_block { max-width: 231px; }
+  .sustainability_icon_with_text_section .Common_info * { font-size: 12px; }
+  .sustainability_icon_with_text_section .icon-block img { width: 45px !important; }
+  .sustainability_2_col_image_text .Common_large_title_new * { font-size: 30px; }
+  .sustainability_2_col_image_text .Common_info * { font-size: 13px; }
+}
+
+@media (max-width: 749px){
+
+  /* Common css */
+  .Common_large_info * { font-size: 14px; } 
+
+  /* Sustainability page css */
+  .sustainability_text_banner .layout-panel-flex { gap: 12px !important; }
+  .sustainability_text_banner .section-content-wrapper { padding: 40px 0; }
+  .sustainability_text_banner .Common_large_title_new * { font-size: 24px; }
+  .sustainability_icon_with_text_section .section-content-wrapper { padding: 40px 0 !important; }
+  .sustainability_icon_with_text_section .custom-section-content > .layout-panel-flex { gap: 24px; } 
+  .sustainability_icon_with_text_section .icon_text_block { max-width: 100%; }
+  .sustainability_icon_with_text_section .icon_text_block > .layout-panel-flex--column { flex-direction: row; gap: 20px; align-items: start; }
+  .sustainability_icon_with_text_section .icon-block img { width: 64px !important; }
+  .sustainability_icon_with_text_section .icon_text_title * { font-size: 20px; text-align: left; }
+  .sustainability_icon_with_text_section .Common_info * { font-size: 14px; text-align: left; }
+  .sustainability_image_banner { --full-page-grid-with-margins: 0; }
+  .sustainability_image_banner .image-block__image { aspect-ratio: 0.975; }
+  .sustainability_2_col_image_text .sustainability_2_col_image_container { border-right: 0 !important; }
+  .sustainability_2_col_text_container { display: none; }
+  
+  /* Blog page css */
+  .blogs_banner .blogs_banner_image_container { border-right: 0; }
+  .blogs_banner .blogs_banner_content_container { display: none; }
+}
+

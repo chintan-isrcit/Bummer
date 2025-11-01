@@ -1,0 +1,183 @@
+{%- if index_author_meets_item_selections.main_author_meets_item_lists.value != blank -%}
+  <div class="Index_object_author_lists_main_new video_play_list_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Index_object_author_lists_inner_new">
+        {%- if index_author_meets_item_selections.main_custom_heading_text.value != blank or index_author_meets_item_selections.main_custom_information_text.value != blank -%}
+          <div class="Index_object_author_lists_mainboths_new">
+            <div class="page-width">
+              <div class="Index_object_author_lists_innerboths_new">
+                {%- if index_author_meets_item_selections.main_custom_heading_text.value != blank -%}
+                  <div class="Index_object_author_lists_innerboths_maintitle_new">
+                    <div class="Common_small_title_new Index_object_author_lists_innerboths_innertitle_new">
+                      <{{ section.settings.main_heading_size }}>
+                        {{ index_author_meets_item_selections.main_custom_heading_text.value }}
+                      </{{ section.settings.main_heading_size }}>
+                    </div>
+                  </div>
+                {%- endif -%}
+                {%- if index_author_meets_item_selections.main_custom_information_text.value != blank -%}
+                  <div class="Index_object_author_lists_innerboths_maininfos_new">
+                    <div class="Index_object_author_lists_innerboths_innerinfos_new">
+                      {{ index_author_meets_item_selections.main_custom_information_text | metafield_tag }}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if index_author_meets_item_selections.main_author_meets_item_lists.value != blank -%}
+          <div class="Index_object_author_lists_mainloops_new">
+            <div class="Index_object_author_lists_innerloops_new">
+              <div class="swiper Index_object_author_lists_slider">
+                <div class="swiper-wrapper">
+                  {%- for main_author_meets_item_lists in index_author_meets_item_selections.main_author_meets_item_lists.value -%}
+                    {%- if main_author_meets_item_lists.main_author_profile_image.value != blank or main_author_meets_item_lists.main_author_name_text.value != blank -%}
+                      <div class="swiper-slide Index_object_author_lists_innerloops_mainboxs_new">
+                        {%- if main_author_meets_item_lists.main_author_redirect_link.value != blank -%}
+                          <a href="{{ main_author_meets_item_lists.main_author_redirect_link.value }}">
+                        {%- endif -%}
+                            <div class="Index_object_author_lists_innerloops_innerboxs_new">
+                              {%- if main_author_meets_item_lists.main_author_profile_image.value != blank -%}
+                                {%- if main_author_meets_item_lists.main_author_profile_image.value contains "files" -%}
+                                  <div class="Index_object_author_lists_innerloops_innerboxs_mainimage_new">
+                                    <div class="Index_object_author_lists_innerloops_innerboxs_innerimage_new {% if main_author_meets_item_lists.main_author_full_video_or_image.value != blank %}Index_object_author_open{% endif %}" {% if main_author_meets_item_lists.main_author_full_video_or_image.value != blank %}video_id="popup_video_{{ forloop.index }}"{% endif %}>
+                                      {{
+                                        main_author_meets_item_lists.main_author_profile_image.value | 
+                                        image_url: width: img.width | 
+                                        image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                        fetchpriority: 'auto', 
+                                        class:'Static_image_new'
+                                      }}
+                                    </div>
+                                  </div>
+                                {%- endif -%}
+                              {%- endif -%}
+                              {%- if main_author_meets_item_lists.main_author_name_text.value != blank -%}
+                                <div class="Index_object_author_lists_innerloops_innerboxs_maintitle_new">
+                                  <div class="Index_object_author_lists_innerloops_innerboxs_innertitle_new">
+                                    {% comment %} {{ main_author_meets_item_lists.main_author_name_text.value }} {% endcomment %}
+                                    <h3>{{ main_author_meets_item_lists.main_author_name_text.value }}</h3>
+                                  </div>
+                                </div>
+                              {%- endif -%}
+                            </div>
+                        {%- if main_author_meets_item_lists.main_author_redirect_link.value != blank -%}
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- popup --> 
+          <div class="Index_object_author_overlay_new"></div>
+          {%- for main_author_meets_item_lists in index_author_meets_item_selections.main_author_meets_item_lists.value -%}
+            {%- if main_author_meets_item_lists.main_author_full_video_or_image.value != blank -%}
+              <div class="Index_object_author_mainpopup_new popup_video_{{ forloop.index }}_open">
+                <div class="Index_object_author_innerpopup_new">
+                  {%- if main_author_meets_item_lists.main_author_full_video_or_image.value != blank -%}
+                    <div class="Index_object_author_mainpopup_innerboxs_new">
+                      {%- if main_author_meets_item_lists.main_author_profile_image.value != blank -%}
+                        {%- if main_author_meets_item_lists.main_author_profile_image.value contains "files" -%}
+                          <div class="Index_object_author_mainpopup_innerboxs_mainimage_new">
+                            <div class="Index_object_author_mainpopup_innerboxs_innerimage_new {% if main_author_meets_item_lists.main_author_full_video_or_image.value != blank %}Index_object_author_open{% endif %}" {% if main_author_meets_item_lists.main_author_full_video_or_image.value != blank %}video_id="popup_video_{{ forloop.index }}"{% endif %}>
+                              {{
+                                main_author_meets_item_lists.main_author_profile_image.value | 
+                                image_url: width: img.width | 
+                                image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                fetchpriority: 'auto', 
+                                class:'Static_image_new'
+                              }}
+                            </div>
+                          </div>
+                        {%- endif -%}
+                      {%- endif -%}
+                      {%- if main_author_meets_item_lists.main_author_name_text.value != blank -%}
+                        <div class="Index_object_author_mainpopup_innerboxs_maintitle_new">
+                          <div class="Index_object_author_mainpopup_innerboxs_innertitle_new">
+                            {{ main_author_meets_item_lists.main_author_name_text.value }}
+                          </div>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                    <div class="Index_object_author_mainclose_new">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_0_2115)">
+                        <path d="M19.0703 4.9292L4.92818 19.0713" stroke="white" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                        <path d="M19.0718 19.0713L4.92969 4.9292" stroke="white" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_0_2115">
+                        <rect width="24" height="24" fill="white"/>
+                        </clipPath>
+                        </defs>
+                      </svg>
+                    </div> 
+                    {%- if main_author_meets_item_lists.main_author_full_video_or_image.value contains "files" -%}
+                      <div class="Index_object_author_innerimage_new">
+                        {{
+                          main_author_meets_item_lists.main_author_full_video_or_image.value | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'auto', 
+                          class:'Static_image_new'
+                        }}
+                      </div>
+                    {%- else -%}
+                      <div class="mute_video_popup_main_new">
+                        <div class="mute_video_popup active">
+                          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="36" height="36" rx="18" fill="white"/>
+                            <g clip-path="url(#clip0_0_2111)">
+                            <path d="M19.5 26V10L12.5 15H9.5V21H12.5L19.5 26Z" fill="black"/>
+                            <path d="M21.4415 16.3889C21.2262 16.1665 20.8769 16.1665 20.6615 16.3889C20.4462 16.6114 20.4462 16.972 20.6615 17.1945C21.0923 17.6393 21.0923 18.3606 20.6615 18.8055C20.4462 19.028 20.4462 19.3886 20.6615 19.6111C20.8769 19.8335 21.2262 19.8335 21.4415 19.6111C22.3031 18.7213 22.3031 17.2787 21.4415 16.3889ZM23.0015 14.7779C22.7862 14.5555 22.4369 14.5555 22.2215 14.7779C22.0062 15.0003 22.0062 15.361 22.2215 15.5834C23.5139 16.9181 23.5139 19.0819 22.2215 20.4166C22.0062 20.639 22.0062 20.9997 22.2215 21.2221C22.4369 21.4446 22.7862 21.4446 23.0015 21.2221C24.7246 19.4426 24.7246 16.5574 23.0015 14.7779ZM24.5615 13.1668C24.3461 12.9444 23.9969 12.9444 23.7815 13.1668C23.5661 13.3893 23.5661 13.7499 23.7815 13.9724C25.9354 16.1968 25.9354 19.8032 23.7815 22.0276C23.5661 22.2501 23.5661 22.6107 23.7815 22.8332C23.9969 23.0556 24.3461 23.0556 24.5615 22.8332C27.1462 20.1639 27.1462 15.8361 24.5615 13.1668Z" fill="black"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_0_2111">
+                            <rect width="17" height="16" fill="white" transform="translate(9.5 10)"/>
+                            </clipPath>
+                            </defs>
+                          </svg>
+                        </div>
+                        <div class="unmute_video_popup">
+                          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="36" height="36" rx="18" fill="white"/>
+                            <g clip-path="url(#clip0_0_2127)">
+                            <path d="M20 26V10L13 15H10V21H13L20 26Z" fill="black"/>
+                            <path d="M24.6465 15.646L23.0005 17.293L21.3545 15.646L20.6465 16.354L22.2935 18L20.6465 19.646L21.3545 20.354L23.0005 18.707L24.6465 20.354L25.3545 19.646L23.7075 18L25.3545 16.354L24.6465 15.646Z" fill="black"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_0_2127">
+                            <rect width="16" height="16" fill="white" transform="translate(10 10)"/>
+                            </clipPath>
+                            </defs>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="Index_object_author_innerimage_new video_play_icon_new active">
+                        {% if main_author_meets_item_lists.main_author_full_video_or_image.value.sources[1].url != blank %}
+                          {% assign video_url =  main_author_meets_item_lists.main_author_full_video_or_image.value.sources[1].url  %}
+                        {% elsif  main_author_meets_item_lists.main_author_full_video_or_image.value.sources[0].url != blank %}
+                          {% assign video_url =  main_author_meets_item_lists.main_author_full_video_or_image.value.sources[0].url  %}
+                        {% elsif  main_author_meets_item_lists.main_author_full_video_or_image.value.sources[2].url != blank %}
+                          {% assign video_url =  main_author_meets_item_lists.main_author_full_video_or_image.value.sources[2].url  %}
+                        {% endif %}
+                        <video playsinline="playsinline" loop="loop" preload="metadata" poster="{{ main_author_meets_item_lists.main_author_full_video_or_image.value.preview_image | image_url}}" video_url="{{ video_url }}"></video>
+                      </div>
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+          <!-- popup --> 
+
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

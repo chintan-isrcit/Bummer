@@ -1,0 +1,41 @@
+
+{% if settings.rebuy_widget_id != blank %}
+    <div data-rebuy-id="{{ settings.rebuy_widget_id }}"></div>
+{% else %}
+    {% assign upsell_collection = settings.upsell_collection %}
+    {% assign upsell_index = 0 %}
+
+    {% for upsell_product in upsell_collection.products %}
+    {%- for line_item in cart.items -%}
+        {% if line_item.product_id == upsell_product.id %}
+        {% assign upsell_index = upsell_index | plus: 1 %}
+        {% endif %}
+    {%- endfor -%}
+    {% endfor %}
+
+    {% if settings.upsell_collection != blank and upsell_index < upsell_collection.products.size %}
+        <div class="cart-upsell">
+            <div class="cart-upsell__wrapper">
+                {% if settings.upsell_title != blank %}
+                    {% comment %} <h3 class="cart-upsell__title">{{ settings.upsell_title }}</h3> {% endcomment %}
+                    <p class="cart-upsell__title">{{ settings.upsell_title }}</p>
+                {% endif %}
+                <div class="cart-upsell__row swiper-container" js-cart-upsell-slider>
+                    <div class="cart-upsell__list swiper-wrapper">
+                        {% for upsell_product in upsell_collection.products %}
+                            {% assign isExist = false %}
+                            {%- for line_item in cart.items -%}
+                            {% if line_item.product_id == upsell_product.id %}
+                                {% assign isExist = true %}
+                            {% endif %}
+                            {%- endfor -%}
+                            {% unless isExist %}
+                            {%- render 'upsell-item', upsell_product: upsell_product -%}
+                            {% endunless %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endif %}

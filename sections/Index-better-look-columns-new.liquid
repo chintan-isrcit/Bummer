@@ -1,0 +1,220 @@
+{%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank or section.blocks.size > 0 -%}
+  <div class="Index_better_look_columns_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Index_better_look_columns_inner_new">
+        {%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank -%}
+          <div class="Index_better_look_columns_mainboths_new">
+            <div class="Index_better_look_columns_innerboths_new">
+              {%- if section.settings.main_heading_text != blank -%}
+                <div class="Index_better_look_columns_innerboths_maintitle_new">
+                  <div class="Common_small_title_new Index_better_look_columns_innerboths_innertitle_new">
+                    <{{ section.settings.main_heading_size }}>
+                       {{ section.settings.main_heading_text }}
+                    </{{ section.settings.main_heading_size }}>
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.main_details_text != blank -%}
+                <div class="Index_better_look_columns_innerboths_maininfos_new">
+                  <div class="Index_better_look_columns_innerboths_innerinfos_new">
+                    {{ section.settings.main_details_text }}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="Index_better_look_columns_mainloops_new">
+            <div class="Index_better_look_columns_innerloops_new">
+              <div class="swiper Index_better_look_columns_slider">
+                <div class="swiper-wrapper">
+                  {%- for block in section.blocks -%}
+                    {%- if block.settings.main_common_video != blank or block.settings.main_desktop_image != blank or block.settings.main_mobile_image != blank or block.settings.title != blank -%}
+                      <div class="swiper-slide Index_better_look_columns_innerloops_mainboxs_new">
+                        {%- if block.settings.main_redirect_link != blank -%}
+                          <a href="{{ block.settings.main_redirect_link }}">
+                        {%- endif -%}
+                            <div class="Index_better_look_columns_innerloops_innerboxs_new">
+                              {%- if block.settings.main_common_video != blank or block.settings.main_desktop_image != blank or block.settings.main_mobile_image != blank -%}
+                                <div class="Index_better_look_columns_innerloops_innerboxs_mainstatic_new">
+                                  <div class="Index_better_look_columns_innerloops_innerboxs_innerstatic_new">
+                                    {%- if block.settings.main_common_video != blank -%}
+                                      <div class="Index_better_look_columns_innerloops_innerboxs_innerstatic_videoimage_new">
+                                        {{ block.settings.main_common_video | video_tag: class:'Common_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                                      </div>
+                                    {%- else -%}  
+                                      {%- if block.settings.main_desktop_image != blank and block.settings.main_mobile_image != blank -%}
+                                        <div class="Index_better_look_columns_innerloops_innerboxs_innerstatic_videoimage_new">
+                                          {%- if block.settings.main_desktop_image != blank -%}
+                                            {{
+                                              block.settings.main_desktop_image | 
+                                              image_url: width: img.width | 
+                                              image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                              fetchpriority: 'high', 
+                                              class:'Desktop_image_new'
+                                            }}
+                                          {%- endif -%}
+                                          {%- if block.settings.main_mobile_image != blank -%}
+                                            {{
+                                              block.settings.main_mobile_image | 
+                                              image_url: width: img.width | 
+                                              image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                              fetchpriority: 'high', 
+                                              class:'Mobile_image_new'
+                                            }}
+                                          {%- endif -%}
+                                        </div>
+                                      {%- endif -%}
+                                    {%- endif -%}
+                                  </div>
+                                </div>
+                              {%- endif -%}
+                              {%- if block.settings.title != blank -%}
+                                <div class="Index_better_look_columns_innerloops_innerboxs_mainoverlay_new">
+                                  <div class="Index_better_look_columns_innerloops_innerboxs_inneroverlay_new">
+                                    {% comment %} {{ block.settings.title }} {% endcomment %}
+                                    <h3>{{ block.settings.title }}</h3>
+                                  </div>
+                                </div>
+                              {%- endif -%}
+                            </div>
+                        {%- if block.settings.main_redirect_link != blank -%}
+                          </a>
+                        {%- endif -%}
+                      </div>  
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Better Look Columns",
+    "class": "Index_better_look_columns_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "P",
+            "value": "p"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "main_heading_text",
+        "label": "Add Main Heading Text",
+        "default": "Get to know us better"
+      },
+      {
+        "type": "richtext",
+        "id": "main_details_text",
+        "label": "Add Main Details Text",
+        "default": "<p>A closer look at who we are.</p>"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+          {
+            "type": "video",
+            "id": "main_common_video",
+            "label": "Add Main Common Video"
+          },
+          {
+            "type": "image_picker",
+            "id": "main_desktop_image",
+            "label": "Add Main Desktop Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "main_mobile_image",
+            "label": "Add Main Mobile Image"
+          },
+          {
+            "type": "textarea",
+            "id": "title",
+            "label": "Add Main Heading Text",
+            "default": "Heading"
+          },
+          {
+            "type": "url",
+            "id": "main_redirect_link",
+            "label": "Add Main Redirect Link",
+            "default": "/"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Better Look Columns",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

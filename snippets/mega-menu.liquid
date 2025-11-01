@@ -1,0 +1,189 @@
+{%- doc -%}
+  Renders a mega menu list and optional "more" menu links.
+  When more menu links are present a duplicate instance of each submenu is also rendered.
+
+  @param {object} [section] - The section object.
+  @param {linklist} [parent_link] - The linklist to render
+  @param {string} [id] - Unique ID to assign ul in markup
+  @param {string} [menu_content_type] - The type of content to render, options: ['featured_products', 'featured_collections', 'collection_images', 'text'] (default: 'text')
+  @param {number} [content_aspect_ratio] - The aspect ratio to display the content if applicable
+  @param {number} [image_border_radius] - The border radius used for the content images
+{%- enddoc -%}
+
+<div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
+  <div
+    class="mega-menu__grid"
+    data-menu-grid-id="{{ id }}"
+  >
+    {% if custom_megamenu %}
+      <div class="page-width Header_mega_menu_sides_new">
+        {%- if link.links != blank -%}
+          <div class="Header_mega_menu_sides_mainleft_new">
+            <div class="Header_mega_menu_sides_innerleft_new">
+              {%- if shop.metaobjects.megamenu_selection.values -%}                          
+                <div class="Header_mega_menu_sides_innerleft_title_new">
+                  {{ link.title }}
+                </div>                        
+                <div class="Header_mega_menu_sides_innerleft_loops_new">                          
+                  {%- assign megamenu_selection = shop.metaobjects.megamenu_selection.values -%}
+                  {%- paginate shop.metaobjects.megamenu_selection.values by 1000 -%}
+                    {%- for megamenu_selection in megamenu_selection -%}
+                      {% assign link_title = link.title | handleize %}
+                      {% assign main_menu_title = megamenu_selection.main_menu_title.value | handleize %}
+                      
+                      {%- if main_menu_title == link_title -%}
+                        {%- for childlink in link.links -%}  
+                          {% assign childlink_title = childlink.title | handleize %}
+                          {% assign inner_menu_title = megamenu_selection.inner_menu_title.value | handleize %}
+                          
+                          {%- if inner_menu_title == childlink_title -%}
+                            <div class="Header_mega_menu_sides_innerleft_loops_mainbox_new">
+                              <div class="Header_mega_menu_sides_innerleft_loops_innerbox_new">
+                                <div class="Header_mega_menu_sides_innerleft_loops_innerbox_title_new">
+                                  {{ childlink.title  }}
+                                </div>
+                                {%- if megamenu_selection.megamenu_item_selection.value != blank -%}
+                                  <div class="Header_mega_menu_sides_innerleft_loops_innerbox_lists_new">
+                                    {%- for megamenu_item_selection in megamenu_selection.megamenu_item_selection.value -%}
+                                      {%- if megamenu_item_selection.image_or_video.value != blank and megamenu_item_selection.title.value != blank -%}
+                                        <div class="Header_mega_menu_sides_innerleft_loops_innerbox_lists_mainboths_new">
+                                          {%- if megamenu_item_selection.url.value != blank -%}
+                                            <a href="{{ megamenu_item_selection.url.value }}">
+                                          {%- endif -%}  
+                                              <div class="Header_mega_menu_sides_innerleft_loops_innerbox_lists_innerboths_new">
+                                                {%- if megamenu_item_selection.image_or_video.value != blank -%}
+                                                  {%- if megamenu_item_selection.image_or_video.value contains "files" -%}
+                                                    <div class="Header_mega_menu_sides_innerleft_loops_innerbox_lists_innerboths_media_new">
+                                                      {{
+                                                        megamenu_item_selection.image_or_video.value | 
+                                                        image_url: width: img.width | 
+                                                        image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                                        fetchpriority: 'high', 
+                                                        class: 'Static_image_new'
+                                                      }}
+                                                    </div>
+                                                  {%- else -%}
+                                                    <div class="Header_mega_menu_sides_innerleft_loops_innerbox_lists_innerboths_media_new">
+                                                      {{ megamenu_item_selection.image_or_video.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                                                    </div>
+                                                  {%- endif -%}
+                                                {%- endif -%}
+                                                {%- if megamenu_item_selection.title.value != blank -%}
+                                                  <div class="Header_mega_menu_sides_innerleft_loops_innerbox_lists_innerboths_title_new">
+                                                    {{ megamenu_item_selection.title.value }}
+                                                  </div>
+                                                {%- endif -%}
+                                              </div>
+                                          {%- if megamenu_item_selection.url.value != blank -%}
+                                            </a>
+                                          {%- endif -%}
+                                        </div>
+                                      {%- endif -%}
+                                    {%- endfor -%}
+                                  </div>
+                                {%- endif -%}
+                              </div>
+                            </div>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endpaginate -%}                              
+                </div>
+                <div class="Header_mega_menu_sides_innerleft_links_new">
+                  <a href="{{ link.url }}" class="button common_button_new">
+                    Shop All {{ link.title }}
+                  </a>
+                </div>                            
+              {%- endif -%}
+            </div>
+          </div>
+          {%- if shop.metaobjects.megamenu_selection.values -%}
+            {%- assign megamenu_selection = shop.metaobjects.megamenu_selection.values -%}
+            {%- paginate shop.metaobjects.megamenu_selection.values by 1000 -%}
+              {%- for megamenu_selection in megamenu_selection -%}
+                {% assign link_title = link.title | handleize %}
+                {% assign main_menu_title = megamenu_selection.main_menu_title.value | handleize %}                            
+                {%- if main_menu_title == link_title -%}
+                  {%- if megamenu_selection.megamenu_custom_item_lists.value != blank -%}
+                    <div class="Header_mega_menu_sides_mainright_new">
+                      <div class="Header_mega_menu_sides_innerright_new">
+                        {%- for megamenu_custom_item_lists in megamenu_selection.megamenu_custom_item_lists.value -%}
+                          {%- if megamenu_custom_item_lists.main_image_or_video_block.value != blank or megamenu_custom_item_lists.main_custom_heading_text.value != blank or megamenu_custom_item_lists.main_custom_information_text.value != blank -%}
+                            <div class="Header_mega_menu_sides_innerright_mainblock_new">
+                              {%- if megamenu_custom_item_lists.main_custom_redirection_link.value != blank -%}
+                                <a href="{{ megamenu_custom_item_lists.main_custom_redirection_link.value }}">
+                              {%- endif -%}  
+                                  <div class="Header_mega_menu_sides_innerright_innerblock_new">
+                                    {%- if megamenu_custom_item_lists.main_image_or_video_block.value != blank -%}
+                                      <div class="Header_mega_menu_sides_innerright_innerblock_mainboths_new">
+                                        <div class="Header_mega_menu_sides_innerright_innerblock_innerboths_new">
+                                          {%- if megamenu_custom_item_lists.main_image_or_video_block.value contains "files" -%}
+                                            <div class="Header_mega_menu_sides_innerright_innerblock_innerboths_imagevideo_new">
+                                              {{
+                                                megamenu_custom_item_lists.main_image_or_video_block.value | 
+                                                image_url: width: img.width | 
+                                                image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                                fetchpriority: 'high', 
+                                                class: 'Static_image_new'
+                                              }}
+                                            </div>
+                                          {%- else -%}
+                                            <div class="Header_mega_menu_sides_innerright_innerblock_innerboths_imagevideo_new">
+                                              {{ megamenu_custom_item_lists.main_image_or_video_block.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                                            </div>
+                                          {%- endif -%}
+                                          {%- if megamenu_custom_item_lists.main_custom_discounted_text.value != blank -%}
+                                            <div class="Header_mega_menu_sides_innerright_innerblock_innerboths_tagstext_new">
+                                              {{ megamenu_custom_item_lists.main_custom_discounted_text.value }}
+                                            </div>
+                                          {%- endif -%}
+                                        </div>
+                                      </div>
+                                    {%- endif -%}
+                                    {%- if megamenu_custom_item_lists.main_custom_heading_text.value != blank or megamenu_custom_item_lists.main_custom_information_text.value != blank -%}
+                                      <div class="Header_mega_menu_sides_innerright_innerblock_maintexts_new">
+                                        <div class="Header_mega_menu_sides_innerright_innerblock_innertexts_new">
+                                          {%- if megamenu_custom_item_lists.main_custom_heading_text.value != blank -%}
+                                            <div class="Header_mega_menu_sides_innerright_innerblock_innertexts_title_new">
+                                              {{ megamenu_custom_item_lists.main_custom_heading_text.value }}
+                                            </div>
+                                          {%- endif -%}
+                                          {%- if megamenu_custom_item_lists.main_custom_information_text.value != blank -%}
+                                            <div class="Header_mega_menu_sides_innerright_innerblock_innertexts_infos_new">
+                                              {{ megamenu_custom_item_lists.main_custom_information_text | metafield_tag }}
+                                            </div>
+                                          {%- endif -%}
+                                        </div>
+                                      </div>
+                                    {%- endif -%} 
+                                  </div>
+                              {%- if megamenu_custom_item_lists.main_custom_redirection_link.value != blank -%}
+                                </a>
+                              {%- endif -%}
+                            </div>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endpaginate -%}
+          {%- endif -%}
+        {%- endif -%}                                        
+      </div>
+    {% else %}
+      {% render 'mega-menu-list',
+        parent_link: parent_link,
+        id: id,
+        grid_columns_count: 6,
+        grid_columns_count_tablet: 4,
+        grid_columns_count_collection_images: 8,
+        menu_content_type: menu_content_type,
+        content_aspect_ratio: content_aspect_ratio,
+        image_border_radius: image_border_radius
+      %}
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,285 @@
+<script id="rebuy-widget-{{ widget_id }}" type="text/template">
+<rebuy-recommendations>
+    <div class="Product_recommendations_main_new">
+        <div class="Product_recommendations_mainboths_new" v-if="config.language.title != ''">
+            <div class="page-width">
+                <div class="Product_recommendations_innerboths_new">
+                {%- if section.settings.main_heading_text != blank -%}
+                    <div class="Product_recommendations_innerboths_maintitle_new">
+                    <div class="Common_small_title_new Product_recommendations_innerboths_innertitle_new">
+                        <h2 v-html="config.language.title"></h2>
+                    </div>
+                    </div>
+                {%- endif -%}
+                </div>
+            </div>
+        </div>
+
+        <div class="Index_featured_collection_mainloops_new page-width">
+            <div class="">
+                <div class="">
+                    <div
+                        class="resource-list Product_recommendations_innerloops_new"
+                    >
+                        <div class="swiper Product_recommendations_slider">
+                            <div class="swiper-wrapper">
+                                <div class="resource-list__item swiper-slide Product_grid_item_main_new" v-for="(product, product_index) in products">
+                                    <product-card
+                                        class="product-card"
+                                        :data-product-id="product.id"
+                                        :data-product-variants-size="product.variants.length"
+                                        :id="'product-card-' + product.id"
+                                        data-product-transition="false"
+                                    >
+                                        <a :id="'product-card-link-' + product.id" :href="product.link" on:click="/navigateToProduct" class="product-card__link" ref="productCardLink" js-product-link>
+                                            <span class="visually-hidden" v-html="product.title"> </span>
+                                        </a>
+                                        <div class="
+                                            product-card__content
+                                            layout-panel-flex
+                                            layout-panel-flex--column
+                                            product-grid__card
+                                            spacing-style
+                                            border-style
+                                            gap-style"
+                                        style="
+                                            --border-width: 1px;
+                                            --border-style: none;
+                                            --border-color: rgba(from
+                                            var(--color-border) r g b / 1.0);
+                                                --border-radius:
+                                            0px;
+                                            --flex-direction: column;
+                                            --flex-wrap: nowrap;
+                                            --horizontal-alignment: ;
+                                            --vertical-alignment: ;
+                                            --vertical-alignment-mobile: ;
+                                            --padding-block-start: 0px;
+                                            --padding-block-end: 0px;
+                                            --padding-inline-start: 0px;
+                                            --padding-inline-end: 0px;
+                                            --product-card-gap: 0px;
+                                            --quick-add-display: none;
+                                            --quick-add-mobile-display: none;"
+                                        >
+                                            <div ref="cardGallery" class="
+                                                card-gallery spacing-style border-style"
+                                                style="
+                                                --border-width: 1px; 
+                                                --border-style: none; 
+                                                --border-color: rgba(from
+                                                var(--color-border) r g b / 1.0); 
+                                                --border-radius: 0px; 
+                                                --padding-block-start: 0px;--padding-block-end: 0px;--padding-inline-start: 0px;--padding-inline-end: 0px;
+                                                --gallery-aspect-ratio: 1;
+                                                "
+                                                :data-product-id="product.id"
+                                                on:pointerenter="/previewImage"
+                                                on:pointerleave="/resetImage"
+                                                js-card-gallery
+                                            >
+                                                <slideshow-component
+                                                    ref="slideshow"
+                                                    style="--slideshow-timeline: --slide-1, --slide-2, --slide-3, --slide-4, --slide-5, --slide-6;"
+                                                    initial-slide="0"
+                                                    infinite=""
+                                                    disabled="false"
+                                                    paused=""
+                                                    actioned=""
+                                                    js-slideshow-component
+                                                >
+                                                    <slideshow-container ref="slideshowContainer" js-slideshow-container>
+                                                        <slideshow-arrows position="center" shape="none">
+                                                            <button
+                                                                class="slideshow-control slideshow-control--previous slideshow-control--shape-none slideshow-control--style-arrow button button-unstyled button-unstyled--transparent flip-x"
+                                                                aria-label="Previous slide"
+                                                                on:click="/previous"
+                                                                ref="previous"
+                                                            >
+                                                                <span class="svg-wrapper icon-arrow">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
+                                                                    <path
+                                                                    stroke="currentColor"
+                                                                    stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    stroke-width="var(--icon-stroke-width)"
+                                                                    vector-effect="non-scaling-stroke"
+                                                                    d="M4.25 10h11.5m0 0-4-4m4 4-4 4"
+                                                                    />
+                                                                </svg>
+                                                                </span>
+                                                            </button>
+                                                            <button
+                                                                class="slideshow-control slideshow-control--next slideshow-control--shape-none slideshow-control--style-arrow button button-unstyled button-unstyled--transparent"
+                                                                aria-label="Next slide"
+                                                                on:click="/next"
+                                                                ref="next"
+                                                            >
+                                                                <span class="svg-wrapper icon-arrow">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
+                                                                    <path
+                                                                    stroke="currentColor"
+                                                                    stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    stroke-width="var(--icon-stroke-width)"
+                                                                    vector-effect="non-scaling-stroke"
+                                                                    d="M4.25 10h11.5m0 0-4-4m4 4-4 4"
+                                                                    />
+                                                                </svg>
+                                                                </span>
+                                                            </button>
+                                                        </slideshow-arrows>
+
+                                                        <slideshow-slides tabindex="-1" ref="scroller" js-slideshow-slides>
+                                                            <slideshow-slide
+                                                                v-for="(media, product_index) in product.images"
+                                                                ref="slides[]"
+                                                                aria-hidden="false"
+                                                                style="view-timeline-name: --slide-1; --product-media-fit: cover;"
+                                                                class="product-media-container media-fit product-media-container--image"
+                                                                :slide-id="media.id"
+                                                                js-slideshow-slide
+                                                            >
+                                                                <div class="product-media" style="--ratio: 1.0" :data-media-id="media.id">
+                                                                <img
+                                                                    :src="media.src"
+                                                                    :srcset="media.src"
+                                                                    :width="media.width"
+                                                                    :height="media.height"
+                                                                    loading="eager"
+                                                                    sizes="(min-width: 750px) 50vw, 100vw"
+                                                                    class="product-media__image"
+                                                                    transitiontoproduct="false"
+                                                                />
+                                                                </div>
+                                                            </slideshow-slide>
+                                                        </slideshow-slides>
+                                                    </slideshow-container>
+                                                </slideshow-component>
+                                               <div
+                                                    class="product_discount_new"
+                                                    v-if="product.selected_variant.compare_at_price > product.selected_variant.price"
+                                                    v-html="Math.round(((product.selected_variant.compare_at_price - product.selected_variant.price) / product.selected_variant.compare_at_price) * 100) + '% OFF'"
+                                                ></div>
+
+                                                <quick-size-selector
+                                                class="quick-size-container"
+                                                v-if="product.options && product.options.find(opt => opt.name === 'Size')"
+                                                >
+                                                    <ul class="quick-size-list hidden">
+                                                        <li
+                                                        v-for="(size, index) in product.options.find(opt => opt.name === 'Size').values"
+                                                        :key="index"
+                                                        >
+                                                        <button
+                                                            type="button"
+                                                            class="size-btn"
+                                                            :data-size="size"
+                                                            @click="selectedSize = size"
+                                                            v-html="size"
+                                                            :data-variant-id="product.variants.find(variant => {
+                                                                const parts = variant.title.split(' / ');
+                                                                return parts.at(0) === size || parts.at(1) === size;
+                                                            })?.id"
+                                                            :disabled="product.variants.find(variant => {
+                                                                const parts = variant.title.split(' / ');
+                                                                return parts.at(0) === size || parts.at(1) === size;
+                                                            })?.inventory_quantity <= 0"
+                                                        ></button>
+                                                        </li>
+                                                    </ul>
+
+                                                    <button class="quick-add-size-btn">
+                                                        <div>
+                                                        <svg
+                                                            width="30"
+                                                            height="30"
+                                                            viewBox="0 0 30 30"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                        >
+                                                            <rect
+                                                            x="1.125"
+                                                            y="1.125"
+                                                            width="27.75"
+                                                            height="27.75"
+                                                            rx="13.875"
+                                                            fill="white"
+                                                            />
+                                                            <rect
+                                                            x="1.125"
+                                                            y="1.125"
+                                                            width="27.75"
+                                                            height="27.75"
+                                                            rx="13.875"
+                                                            stroke="black"
+                                                            stroke-width="2.25"
+                                                            />
+                                                            <path
+                                                            fill-rule="evenodd"
+                                                            clip-rule="evenodd"
+                                                            d="M16.0182 9V21H13.9805V9H16.0182Z"
+                                                            fill="black"
+                                                            />
+                                                            <path
+                                                            fill-rule="evenodd"
+                                                            clip-rule="evenodd"
+                                                            d="M9 13.9797H21V16.0191H9V13.9797Z"
+                                                            fill="black"
+                                                            />
+                                                        </svg>
+                                                        </div>
+                                                    </button>
+                                                </quick-size-selector>
+                                            </div>
+                                            <div class="Product_card_mainbottom_new">
+                                                <div class="Product_card_innerbottom_new">
+                                                    <div
+                                                    class="product_title_new spacing-style text-block"
+                                                    style="
+                                                        --padding-block-start: 0px;
+                                                        --padding-block-end: 0px;
+                                                        --padding-inline-start: 0px;
+                                                        --padding-inline-end: 0px;
+                                                        --color: ;
+                                                        --width: ;
+                                                        --max-width: var(--max-width--body-);
+                                                    "
+                                                    >
+                                                        <p v-html="product.title"></p>
+                                                    </div>
+    
+                                                    <div v-if="product.metafields?.custom?.product_grid_type" v-html="product.metafields?.custom?.product_grid_type" class="product_grid_type_new product_grid_type_back_new"></div>
+    
+                                                    <div class="Product_card_innerbottom_price_new">
+                                                        <div ref="priceContainer" v-if="product.selected_variant.compare_at_price > product.selected_variant.price" js-price-container>
+                                                            <span role="group">
+                                                                <span class="visually-hidden">Sale price</span>
+                                                                <span class="price" v-html="formatMoney(product.selected_variant.compare_at_price)"></span>
+                                                            </span>
+    
+                                                            <span role="group">
+                                                                <span class="visually-hidden">Regular price</span>
+                                                                <span class="compare-at-price" v-html='formatMoney(product.selected_variant.price)'></span>
+                                                            </span>
+    
+                                                            <span class="price_off_new" v-html="'(' + formatMoney(product.selected_variant.compare_at_price - product.selected_variant.price)+ 'OFF)'"></span>
+                                                        </div>
+                                                        <div ref="priceContainer" v-if="!product.selected_variant.compare_at_price" js-price-container>
+                                                            <span class="price" v-html="formatMoney(product.selected_variant.price)"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </product-card>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</rebuy-recommendations>
+</script>

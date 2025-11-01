@@ -1,0 +1,71 @@
+{% assign product_group = product.metafields.custom.select_group_product.value %}
+{% assign list_data = product_group.products.value %}
+
+{% if product_group %}
+  {% capture group %}
+    <div class="variant-option_list_new" {{ product_group }}>
+    {% for g_product in list_data %}
+      {% for option in g_product.options_with_values %}
+        {% assign option_name = option.name | handleize %}
+        {% if option_name == "color" %}
+          {% for value in option.values %}
+            {%- liquid
+              assign swatch_focal_point = null
+              if value.swatch.image
+                assign image_url = value.swatch.image | image_url: width: 300
+                assign swatch_value = 'url(' | append: image_url | append: ')'
+                assign swatch_focal_point = value.swatch.image.presentation.focal_point
+              elsif value.swatch.color
+                assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+              else
+                assign swatch_value = null
+              endif
+            -%}
+            <div class="variant_color_swatch_item_new">
+              <a href="{{ g_product.url }}">
+                {% if g_product.metafields.custom.group_product_tag_text != blank %}
+                  <div class="product_new_tag_new">{{ g_product.metafields.custom.group_product_tag_text }}</div>
+                {% endif %}
+                <label 
+                  class="swatch {% if g_product.handle == product.handle %}swatch_active{% endif %}"
+                  style="
+                    {% if value.swatch contains '#' %} background-color: {{ swatch_value }};
+                    {% elsif value.swatch contains 'http' %} background-image: url('{{ swatch_value }}'); background-size: cover;
+                    {% else %} background: {{ swatch_value }} ; background-size: cover {% endif %}
+                  "
+                  title="{{ value }}"
+                >
+                </label>
+              </a>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+  {% endcapture %}
+
+  {% assign selected_color = "" %}
+  {% for g_product in list_data %}
+    {% for option in g_product.options_with_values %}
+      {% if option.name == "Select Colour" or option.name == "Color" %}
+        {% for value in option.values %}
+          {% if g_product.handle == product.handle %}
+            {% assign selected_color = value %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+
+  {% if selected_color %}
+  <fieldset class="variant-option variant-option--buttons size_variant_new  variant-option--equal-width-buttons variant_color_swatch_new">
+    <div class="legend_main_new">
+      <legend>
+        Color: <span class="variant-option__swatch-value">{{ selected_color }}</span>
+      </legend>
+    </div>
+    {{ group }}
+  </fieldset>
+  {% endif %}
+{% endif %}

@@ -1,0 +1,175 @@
+<div id="matching-pair-modal" class="matching-pair-modal hidden">
+    <div class="header-logo">
+      {% if settings.logo != blank %}
+        <a href="{{ routes.root_url }}">
+          <img 
+            src="{{ settings.logo | image_url: width: 200 }}" 
+            alt="{{ shop.name }}" 
+            loading="lazy">
+        </a>
+      {% else %}
+        <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+      {% endif %}
+    </div>
+
+  <div class="modal-inner">
+    <button class="modal-close" aria-label="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <path d="M22.5 7.5L7.5 22.5M7.5 7.5L22.5 22.5" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <matching-pair>
+      <div class="modal-content-grid">
+        <div class="product-image-item">
+          {% if section.settings.left_side_img %}
+            <div class="product-media step-one-two">
+              <img 
+                src="{{ section.settings.left_side_img | image_url: width: 800 }}" 
+                alt="Matching Pair Image" 
+                js-preview-image 
+              />
+            </div>
+          {% endif %}
+          <div class="product-media step-three hidden">
+            <img src="//bummer.in/cdn/shop/files/SAR_BUMMER0881-min_500x.jpg?v=1744115073" alt="" js-user-preview-img="">
+            <img src="//bummer.in/cdn/shop/files/SAR_BUMMER0073_500x.jpg?v=1744115542" alt="" js-partner-preview-img="">
+          </div>
+        </div>
+        <div class="wapper-selector">
+          {% comment %} <h2 class="modal-title">Build Your Perfect Pair</h2> {% endcomment %}
+           <p class="modal-title">Build Your Perfect Pair</p>
+
+          <div class="step" data-step="1">
+            {% comment %} <h4 class="step-title" data-step-title="1"><span>1</span> {{ section.settings.step1_title }}</h4> {% endcomment %}
+            <p class="step-title" data-step-title="1"><span>1</span> {{ section.settings.step1_title }}</p>
+            <div class="step-content">
+              {% render "matching-pair-men",
+                men_title: section.settings.men_title,
+                men_sub_title: section.settings.men_sub_title,
+                stepCount: 1,
+                button_text:"Select your partner pair"
+              %}
+              {% render "matching-pair-women",
+                women_title: section.settings.women_title,
+                women_sub_title: section.settings.women_sub_title,
+                stepCount: 1,
+                button_text:"Select your partner pair"
+              %}
+            </div>
+          </div>
+          
+          <div class="step" data-step="2">
+            {% comment %} <h4 class="step-title" data-step-title="2" data-back-to="men-content"><span>2</span> {{ section.settings.step2_title }}</h4> {% endcomment %}
+            <p class="step-title" data-step-title="2" data-back-to="men-content"><span>2</span> {{ section.settings.step2_title }}</p>
+            <div class="step-content hidden step-content-two ">
+              {% render "matching-pair-men",
+              men_title: section.settings.men_title,
+              men_sub_title: section.settings.men_sub_title,
+              stepCount: 2,
+              button_text:"Select your colors"
+            %}
+            {% render "matching-pair-women",
+              women_title: section.settings.women_title,
+              women_sub_title: section.settings.women_sub_title,
+              stepCount: 2,
+                button_text:"Select your colors"
+            %}
+            </div>
+          </div>
+          
+          <div class="step" data-step="3">
+            {% comment %} <h4 class="step-title" data-step-title="3"><span>3</span> {{ section.settings.step3_title }}</h4> {% endcomment %}
+            <p class="step-title" data-step-title="3"><span>3</span> {{ section.settings.step3_title }}</p>
+            <div class="step-content color-step hidden">
+            {% render "matching-pair-step-3", stepCount: 3 %}
+            </div>
+          </div>
+          
+          <div class="step" data-step="4">
+            {% comment %} <h4 class="step-title" data-step-title="4"><span>4</span> {{ section.settings.step4_title }}</h4> {% endcomment %}
+            <p class="step-title" data-step-title="4"><span>4</span> {{ section.settings.step4_title }}</p>
+            <div class="step-content hidden">
+              {% render "matching-pair-step-4", stepCount: 4 %}
+            </div>
+          </div> 
+
+        </div>
+      </div>
+      <div class="mp-sticky">
+      <button class="mp-sticky-btn" type="button">...</button>
+    </div>
+    </matching-pair>
+  </div>
+</div>
+
+<script type="module" src="{{ 'matching-pair-new.js' | asset_url }}" defer="defer"></script>
+{{ 'matching-pair.css' | asset_url | stylesheet_tag }}
+{{ 'size-chart-mp.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Matching Pair (Popup)",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "left_side_img",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "men_title",
+      "label": "Men title",
+      "default": "I Wear"
+    },
+    {
+      "type": "text",
+      "id": "men_sub_title",
+      "label": "Sub title",
+      "default": "What kind of Undies do you wear?"
+    },
+    {
+      "type": "text",
+      "id": "women_title",
+      "label": "Women title",
+      "default": "Your partner wears"
+    },
+    {
+      "type": "text",
+      "id": "women_sub_title",
+      "label": "Women Sub title",
+      "default": "What kind of Undies do they wear?"
+    },
+    {
+      "type": "text",
+      "id": "step1_title",
+      "label": "Step1 Title",
+      "default": "Select your pair"
+    },
+    {
+      "type": "text",
+      "id": "step2_title",
+      "label": "Step2 Title",
+      "default": "Select your partner pair"
+    },
+    {
+      "type": "text",
+      "id": "step3_title",
+      "label": "Step3 Title",
+      "default": "Select your colors"
+    },
+    {
+      "type": "text",
+      "id": "step4_title",
+      "label": "Step4 Title",
+      "default": "Review your pairs"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Matching Pair Modal",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+

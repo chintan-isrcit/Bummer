@@ -1,0 +1,184 @@
+{% assign cartTotal = cart.total_price %}
+{% assign gift1Threshold = settings.threshold_1 | times: 100 %}
+{% assign gift2Threshold = settings.threshold_2 | times: 100 %}
+{% assign gift3Threshold = settings.threshold_3 | times: 100 %}
+
+{% if settings.threshold_1 > 0 and settings.threshold_2 > 0 and settings.threshold_3 > 0 and settings.gift_product_1 != blank and settings.gift_product_2 != blank %}
+  {% if cartTotal >= gift3Threshold %}
+    {% assign barWidth = 100 %}
+    {% assign progressBarPercentage = 100 %}
+  {% elsif cartTotal < gift3Threshold and cartTotal > gift2Threshold %}
+    {% assign barWidth = 100 %}
+
+    {% assign progressBarPercentage = cartTotal | times: 100 | divided_by: gift3Threshold %}
+  {% elsif cartTotal <= gift2Threshold and cartTotal > gift1Threshold %}
+    {% comment %}
+      {% assign thresholdPercentage = cartTotal | times: 100 | divided_by: gift2Threshold %}
+      {% assign thresholdPercentage = thresholdPercentage | divided_by: 1.5 %}
+  
+      {% assign progressBarPercentage = 40 | plus: thresholdPercentage %}  
+    {% endcomment %} 
+    {% assign progressBarPercentage = cartTotal | times: 100 | divided_by: gift2Threshold %} 
+    {% assign barWidth = 66.66 %}
+  {% elsif cartTotal <= gift1Threshold %}
+    {% assign barWidth = 33.33 %}
+    {% assign progressBarPercentage = cartTotal | times: 100 | divided_by: gift1Threshold %}  
+  {% endif %}
+
+  {% if cartTotal < gift1Threshold %}
+    {% assign threshold_price = gift1Threshold | minus: cartTotal | money %}
+    {% capture progress_label %}{{ settings.threshold_1_progress_text | replace: "[money]", threshold_price }}{% endcapture %}
+  
+  {% elsif cartTotal == gift1Threshold %}
+    {% capture progress_label %}{{ settings.threshold_1_congratulation_text }}{% endcapture %}
+
+  {% elsif cartTotal > gift1Threshold and cartTotal < gift2Threshold %}
+    {% assign threshold_price = gift2Threshold | minus: cartTotal | money %}
+    {% capture progress_label %}{{ settings.threshold_2_progress_text | replace: "[money]", threshold_price }}{% endcapture %}
+
+  {% elsif cartTotal == gift2Threshold %}
+    {% capture progress_label %}{{ settings.threshold_2_congratulation_text }}{% endcapture %}
+
+  {% elsif cartTotal > gift2Threshold and cartTotal < gift3Threshold %}
+    {% assign threshold_price = gift3Threshold | minus: cartTotal | money %}
+    {% capture progress_label %}{{ settings.threshold_3_progress_text | replace: "[money]", threshold_price }}{% endcapture %}
+
+  {% elsif cartTotal >= gift3Threshold %}
+    {% capture progress_label %}{{ settings.threshold_3_congratulation_text }}{% endcapture %}
+  {% endif %}
+  
+  {% assign stepsClass = "is-three-steps" %}
+{% elsif settings.threshold_1 > 0 and settings.threshold_2 > 0 and settings.gift_product_1 != blank %}
+    {% if cartTotal >= gift2Threshold %}
+      {% assign barWidth = 100 %}
+      {% assign progressBarPercentage = 100 %}
+    {% elsif cartTotal < gift2Threshold and cartTotal > gift1Threshold %}
+      {% assign barWidth = 100 %}
+
+      {% assign progressBarPercentage = cartTotal | times: 100 | divided_by: gift2Threshold %}
+    {% elsif cartTotal <= gift1Threshold %}
+      {% assign barWidth = 26 %}
+      {% assign progressBarPercentage = cartTotal | times: 100 | divided_by: gift1Threshold %}  
+    {% endif %}
+
+    {% if cartTotal < gift1Threshold %}
+      {% assign threshold_price = gift1Threshold | minus: cartTotal | money %}
+      {% capture progress_label %}{{ settings.threshold_1_progress_text | replace: "[money]", threshold_price }}{% endcapture %}
+    
+    {% elsif cartTotal == gift1Threshold %}
+      {% capture progress_label %}{{ settings.threshold_1_congratulation_text }}{% endcapture %}
+
+    {% elsif cartTotal > gift1Threshold and cartTotal < gift2Threshold %}
+      {% assign threshold_price = gift2Threshold | minus: cartTotal | money %}
+      {% capture progress_label %}{{ settings.threshold_2_progress_text | replace: "[money]", threshold_price }}{% endcapture %}
+
+    {% elsif cartTotal >= gift2Threshold %}
+      {% capture progress_label %}{{ settings.threshold_2_congratulation_text }}{% endcapture %}
+    {% endif %}
+
+    {% assign stepsClass = "is-two-steps" %}
+{% elsif settings.threshold_1 > 0 %}
+    {% if cartTotal >= gift1Threshold %}
+      {% assign barWidth = 100 %}
+      {% assign progressBarPercentage = 100 %} 
+    {% elsif cartTotal < gift1Threshold %}
+      {% assign barWidth = 100 %}
+      {% assign progressBarPercentage = cartTotal | times: 100 | divided_by: gift1Threshold %}  
+    {% endif %}
+
+    {% if cartTotal < gift1Threshold %}
+      {% assign threshold_price = gift1Threshold | minus: cartTotal | money %}
+      {% capture progress_label %}{{ settings.threshold_1_progress_text | replace: "[money]", threshold_price }}{% endcapture %}
+    
+    {% elsif cartTotal >= gift1Threshold %}
+      {% capture progress_label %}{{ settings.threshold_1_congratulation_text }}{% endcapture %}
+    {% endif %}
+
+    {% assign stepsClass = "is-single-steps" %}
+{% endif %}
+
+{% assign isGift1Exist = false %}
+{% assign isGift2Exist = false %}
+{% for line_item in cart.items %}
+  {% if line_item.properties._freeGift1 != blank %}
+    {% assign isGift1Exist = true %}
+    {% assign gift1LineKey = line_item.key %}
+  {% endif %}
+  {% if line_item.properties._freeGift2 != blank %}
+    {% assign isGift2Exist = true %}
+    {% assign gift2LineKey = line_item.key %}
+  {% endif %}
+{% endfor %}
+
+<cart-progress-bar 
+    class="progress-bar {{ stepsClass }}"
+    data-section-id="{{ sectionId }}"
+    data-gift-1-threshold="{{ settings.threshold_2 }}"
+    data-gift-2-threshold="{{ settings.threshold_3 }}"
+    data-cart-total="{{ cart.total_price | divided_by: 100 }}"
+    {% if settings.threshold_2 > 0 and settings.gift_product_1 != blank %}
+      data-gift-1-exist="{{ isGift1Exist }}"
+      data-gift-1-key="{{ gift1LineKey }}"
+    {% endif %}
+    {% if settings.threshold_3 > 0 and settings.gift_product_2 != blank %}
+      data-gift-2-exist="{{ isGift2Exist }}"
+      data-gift-2-key="{{ gift2LineKey }}"
+    {% endif %}
+  >
+  <div class="shipping-wrap">
+    <div class="shipping-text">{{ progress_label }}</div>
+  </div>
+ 
+  <div class="progress-meter-bar">
+    <div class="progress-bar-inner">
+      <div class="shipping_bar-progress" style="width: {{ barWidth }}%">
+        <div class="progress-meter" style="width: {{ progressBarPercentage }}%"></div>
+      </div> 
+      {% if settings.threshold_1 > 0 %}
+        <div class="progress__free--gift step-1{% if cartTotal >= gift1Threshold %} is-active{% endif %}">
+          {% if settings.threshold_1_label != blank %}
+            <p class="progress__text">{{ settings.threshold_1_label }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if settings.threshold_2 > 0 and settings.gift_product_1 != blank %}
+        <div class="progress__free--gift step-2{% if cartTotal >= gift2Threshold %} is-active{% endif %}">
+          {% if settings.threshold_2_label != blank %}
+            <p class="progress__text">{{ settings.threshold_2_label }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if settings.threshold_3 > 0 and settings.gift_product_2 != blank %}
+        <div class="progress__free--gift step-3{% if cartTotal >= gift3Threshold %} is-active{% endif %}">
+          {% if settings.threshold_3_label != blank %}
+            <p class="progress__text">{{ settings.threshold_3_label }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="progress-bottom-text-wrap">
+      {% if settings.threshold_1 > 0 %}
+        <div class="progress__free--text step-1{% if cartTotal >= gift1Threshold %} is-active{% endif %}">
+          {% if settings.threshold_1_text != blank %}
+            <span class="progress__sub--text">{{ settings.threshold_1_text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if settings.threshold_2 > 0 and settings.gift_product_1 != blank %}
+        <div class="progress__free--text step-2{% if cartTotal >= gift2Threshold %} is-active{% endif %}">
+          {% if settings.threshold_2_text != blank %}
+            <span class="progress__sub--text">{{ settings.threshold_2_text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if settings.threshold_3 > 0 and settings.gift_product_2 != blank %}
+        <div class="progress__free--text step-3{% if cartTotal >= gift3Threshold %} is-active{% endif %}">
+          {% if settings.threshold_3_text != blank %}
+            <span class="progress__sub--text">{{ settings.threshold_3_text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  
+</cart-progress-bar>

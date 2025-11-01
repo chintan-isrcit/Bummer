@@ -1,0 +1,204 @@
+{%- if section.settings.main_desktop_video != blank or section.settings.main_mobile_video != blank or section.settings.main_desktop_image != blank or section.settings.main_mobile_image != blank or section.settings.main_heading_text != blank or section.settings.main_details_text != blank or section.settings.main_button_link != blank -%}
+  <div class="Index_banner_overlay_text_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Index_banner_overlay_text_inner_new">
+        <div class="Index_banner_overlay_text_block_new">
+          {%- if section.settings.main_desktop_video != blank or section.settings.main_mobile_video != blank or section.settings.main_desktop_image != blank or section.settings.main_mobile_image != blank -%}
+            <div class="Index_banner_overlay_text_block_mainstatic_new">
+              <div class="Index_banner_overlay_text_block_innerstatic_new">
+                {%- if section.settings.main_desktop_video != blank and section.settings.main_mobile_video != blank -%}
+                  <div class="Index_banner_overlay_text_block_innerstatic_videoimage_new">
+                    {%- if section.settings.main_desktop_video != blank -%}
+                      {{ section.settings.main_desktop_video | video_tag: class:'Desktop_image_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    {%- endif -%}
+                    {%- if section.settings.main_mobile_video != blank -%}
+                      {{ section.settings.main_mobile_video | video_tag: class:'Mobile_image_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    {%- endif -%}
+                  </div>
+                {%- else -%}  
+                  {%- if section.settings.main_desktop_image != blank and section.settings.main_mobile_image != blank -%}
+                    <div class="Index_banner_overlay_text_block_innerstatic_videoimage_new">
+                      {%- if section.settings.main_desktop_image != blank -%}
+                        {{
+                          section.settings.main_desktop_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Desktop_image_new'
+                        }}
+                      {%- endif -%}
+                      {%- if section.settings.main_mobile_image != blank -%}
+                        {{
+                          section.settings.main_mobile_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Mobile_image_new'
+                        }}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank or section.settings.main_button_link != blank -%}
+            <div class="Index_banner_overlay_text_block_mainoverlay_new">
+              <div class="Index_banner_overlay_text_block_inneroverlay_new">
+                {%- if section.settings.main_heading_text != blank -%}
+                  <div class="Index_banner_overlay_text_block_inneroverlay_maintitle_new Desktop_only_new">
+                    <div class="Common_large_title_new Index_banner_overlay_text_block_inneroverlay_innertitle_new">
+                      <{{ section.settings.main_heading_size }}>
+                         {{ section.settings.main_heading_text }}
+                      </{{ section.settings.main_heading_size }}>
+                    </div>
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.main_details_text != blank -%}
+                  <div class="Index_banner_overlay_text_block_inneroverlay_maininfos_new Desktop_only_new">
+                    <div class="Index_banner_overlay_text_block_inneroverlay_innerinfos_new">
+                      {{ section.settings.main_details_text }}
+                    </div>
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.main_button_text != blank and section.settings.main_button_link != blank -%}
+                  <div class="Index_banner_overlay_text_block_inneroverlay_mainbutton_new">
+                    <div class="Index_banner_overlay_text_block_inneroverlay_innerbutton_new">
+                      <a href="{{ section.settings.main_button_link }}" class="{{ section.settings.main_button_style }}">
+                        {{ section.settings.main_button_text }}
+                      </a>
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Banner Overlay Text",
+    "class": "Index_banner_overlay_text_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "video",
+        "id": "main_desktop_video",
+        "label": "Add Main Desktop Video"
+      },
+      {
+        "type": "video",
+        "id": "main_mobile_video",
+        "label": "Add Main Mobile Video"
+      },
+      {
+        "type": "image_picker",
+        "id": "main_desktop_image",
+        "label": "Add Main Desktop Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "main_mobile_image",
+        "label": "Add Main Mobile Image"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "P",
+            "value": "p"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "main_heading_text",
+        "label": "Add Main Heading Text",
+        "default": "Matching Couple Sets"
+      },
+      {
+        "type": "richtext",
+        "id": "main_details_text",
+        "label": "Add Main Details Text",
+        "default": "<p>Experience comfort together while you match.</p>"
+      },
+      {
+        "type": "text",
+        "id": "main_button_text",
+        "label": "Add Main Button Text",
+        "default": "Shop Matching Pairs"
+      },
+      {
+        "type": "url",
+        "id": "main_button_link",
+        "label": "Add Main Button Link",
+        "default": "/"
+      },
+      {
+        "type": "select",
+        "id": "main_button_style",
+        "label": "Add Main Button Style",
+        "default": "button common_button_new button_white_new",
+        "options": [
+          {
+            "label": "Yellow Button",
+            "value": "button common_button_new"
+          },
+          {
+            "label": "Pink Button",
+            "value": "button common_button_new button_pink_new"
+          },
+          {
+            "label": "White Button",
+            "value": "button common_button_new button_white_new"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Banner Overlay Text"
+      }
+    ]
+  }
+{% endschema %}

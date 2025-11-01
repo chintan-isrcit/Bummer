@@ -1,0 +1,163 @@
+{% assign product = block.settings.product %}
+{%- if product.metafields.custom.product_accordion_answer_text_1.value != blank or product.metafields.custom.product_accordion_answer_text_2 != blank or product.metafields.custom.product_accordion_answer_text_3 != blank or product.metafields.custom.product_accordion_answer_text_4 != blank or product.metafields.custom.product_care_guide_item_selections.value != blank -%}
+  <div class="Product_meta_accordions_main_new">
+    <div class="Product_meta_accordions_inner_new">
+      <div class="accordion">
+        <ul class="list-unstyled">
+          {%- if product.metafields.custom.product_accordion_question_text_1 != blank and product.metafields.custom.product_accordion_answer_text_1.value != blank -%}
+            <li class="open">
+              {%- if product.metafields.custom.product_accordion_question_text_1 != blank -%}
+                <div class="question">
+                  {{ product.metafields.custom.product_accordion_question_text_1 }}
+                </div>
+              {%- endif -%}
+              {%- if product.metafields.custom.product_accordion_answer_text_1.value != blank -%}
+                <div class="answer" style="display: block;">
+                  <div class="Product_meta_accordions_mainloops_new">
+                    <div class="Product_meta_accordions_innerloops_new">
+                      {%- for product_accordion_answer_text_1 in product.metafields.custom.product_accordion_answer_text_1.value -%}
+                        {%- if product_accordion_answer_text_1.main_custom_image.value != blank and product_accordion_answer_text_1.main_custom_text.value != blank -%}
+                          <div class="Product_meta_accordions_innerloops_mainboxs_new">
+                            <div class="Product_meta_accordions_innerloops_innerboxs_new">
+                              {%- if product_accordion_answer_text_1.main_custom_image.value != blank -%}
+                                {%- if product_accordion_answer_text_1.main_custom_image.value contains "files" -%}
+                                  <div class="Product_meta_accordions_innerloops_innerboxs_image_new">
+                                    {{
+                                      product_accordion_answer_text_1.main_custom_image.value | 
+                                      image_url: width: img.width | 
+                                      image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                      fetchpriority: 'high', 
+                                      class:'Static_image_new'
+                                    }}
+                                  </div>
+                                {%- endif -%}
+                              {%- endif -%}
+                              {%- if product_accordion_answer_text_1.main_custom_text.value != blank -%}
+                                <div class="Product_meta_accordions_innerloops_innerboxs_infos_new">
+                                  {{ product_accordion_answer_text_1.main_custom_text | metafield_tag }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                          </div>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+          {%- if product.metafields.custom.product_accordion_question_text_2 != blank and product.metafields.custom.product_accordion_answer_text_2 != blank -%}
+            <li{% if product.metafields.custom.product_accordion_answer_text_1.value == blank %} class="open"{% endif %}>
+              {%- if product.metafields.custom.product_accordion_question_text_2 != blank -%}
+                <div class="question">
+                  {{ product.metafields.custom.product_accordion_question_text_2 }}
+                </div>
+              {%- endif -%}
+              {%- if product.metafields.custom.product_accordion_answer_text_2 != blank -%}
+                <div class="answer"{% if product.metafields.custom.product_accordion_answer_text_1.value == blank %} style="display: block;"{% endif %}>
+                  {{ product.metafields.custom.product_accordion_answer_text_2 | metafield_tag }}
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+          {%- if product.metafields.custom.product_accordion_question_text_3 != blank and product.metafields.custom.product_accordion_answer_text_3 != blank -%}
+            <li{% if product.metafields.custom.product_accordion_answer_text_1.value == blank and product.metafields.custom.product_accordion_answer_text_2 == blank %} class="open"{% endif %}>
+              {%- if product.metafields.custom.product_accordion_question_text_3 != blank -%}
+                <div class="question">
+                  {{ product.metafields.custom.product_accordion_question_text_3 }}
+                </div>
+              {%- endif -%}
+              {%- if product.metafields.custom.product_accordion_answer_text_3 != blank -%}
+                <div class="answer video_play_list"{% if product.metafields.custom.product_accordion_answer_text_1.value == blank and product.metafields.custom.product_accordion_answer_text_2 == blank %} style="display: block;"{% endif %}>
+                  {{ product.metafields.custom.product_accordion_answer_text_3 | metafield_tag }}
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+          {%- if product.metafields.custom.product_accordion_question_text_4 != blank and product.metafields.custom.product_accordion_answer_text_4 != blank -%}
+            <li{% if product.metafields.custom.product_accordion_answer_text_1.value == blank and product.metafields.custom.product_accordion_answer_text_2 == blank and product.metafields.custom.product_accordion_answer_text_3 == blank %} class="open"{% endif %}>
+              {%- if product.metafields.custom.product_accordion_question_text_4 != blank -%}
+                <div class="question">
+                  {{ product.metafields.custom.product_accordion_question_text_4 }}
+                </div>
+              {%- endif -%}
+              {%- if product.metafields.custom.product_accordion_answer_text_4 != blank -%}
+                <div class="answer"{% if product.metafields.custom.product_accordion_answer_text_1.value == blank and product.metafields.custom.product_accordion_answer_text_2 == blank and product.metafields.custom.product_accordion_answer_text_3 == blank %} style="display: block;"{% endif %}>
+                  {{ product.metafields.custom.product_accordion_answer_text_4 | metafield_tag }}
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+          {%- if product.metafields.custom.product_care_guide_item_title_text != blank and product.metafields.custom.product_care_guide_item_selections.value != blank -%}
+            <li{% if product.metafields.custom.product_accordion_answer_text_1.value == blank and product.metafields.custom.product_accordion_answer_text_2 == blank and product.metafields.custom.product_accordion_answer_text_3 == blank and product.metafields.custom.product_accordion_answer_text_4 == blank %} class="open"{% endif %}>
+              {%- if product.metafields.custom.product_care_guide_item_title_text != blank -%}
+                <div class="question">
+                  {{ product.metafields.custom.product_care_guide_item_title_text }}
+                </div>
+              {%- endif -%}
+              {%- if product.metafields.custom.product_care_guide_item_selections.value != blank -%}
+                <div class="answer"{% if product.metafields.custom.product_accordion_answer_text_1.value == blank and product.metafields.custom.product_accordion_answer_text_2 == blank and product.metafields.custom.product_accordion_answer_text_3 == blank and product.metafields.custom.product_accordion_answer_text_4 == blank %} style="display: block;"{% endif %}>
+                  <div class="Product_meta_accordions_mainlists_new">
+                    <div class="Product_meta_accordions_innerlists_new">
+                      {%- for product_care_guide_item_selections in product.metafields.custom.product_care_guide_item_selections.value -%}
+                        {%- if product_care_guide_item_selections.main_custom_image.value != blank and product_care_guide_item_selections.main_custom_texts.value != blank -%}
+                          <div class="Product_meta_accordions_innerlists_mainblock_new">
+                            <div class="Product_meta_accordions_innerlists_innerblock_new">
+                              {%- if product_care_guide_item_selections.main_custom_image.value != blank -%}
+                                {%- if product_care_guide_item_selections.main_custom_image.value contains "files" -%}
+                                  <div class="Product_meta_accordions_innerlists_innerblock_image_new">
+                                    {{
+                                      product_care_guide_item_selections.main_custom_image.value | 
+                                      image_url: width: img.width | 
+                                      image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                      fetchpriority: 'high', 
+                                      class:'Static_image_new'
+                                    }}
+                                  </div>
+                                {%- endif -%}
+                              {%- endif -%}
+                              {%- if product_care_guide_item_selections.main_custom_texts.value != blank -%}
+                                <div class="Product_meta_accordions_innerlists_innerblock_texts_new">
+                                  {{ product_care_guide_item_selections.main_custom_texts.value }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                          </div>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Meta Accordions",
+  "class": "Product_meta_accordions_new",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Meta Accordions",
+      "category": "t:categories.product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
+    }
+  ]
+}
+{% endschema %}

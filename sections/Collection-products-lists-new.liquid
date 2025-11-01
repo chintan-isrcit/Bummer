@@ -1,0 +1,264 @@
+{% liquid
+  assign max_items = section.settings.max_products
+
+  if section.settings.collection != blank and shop.products_count != 0
+    assign section_products = section.settings.collection.products
+    assign max_items = section_products.size | at_most: section.settings.max_products
+  endif
+%}
+{%- if section.settings.collection != blank -%}
+  <div class="scroll_id" {% if section.settings.main_scroll_id_text != blank %} id="{{ section.settings.main_scroll_id_text | handleize }}"{% endif %}></div>
+  <div class="Collection_products_lists_main_new spacing-style" style="
+    --column-count-mobile: {{ section.settings.mobile_columns }};
+    {% render 'spacing-style', settings: section.settings %}
+    {% render 'gap-style', value: section.settings.gap %}
+    {{ styles }}
+    background: {{ section.settings.main_background_color }};
+  ">
+    <div class="Collection_products_lists_inner_new">
+      {%- if section.settings.main_heading_text != blank or section.settings.main_button_text != blank -%}
+        <div class="Collection_products_lists_mainboths_new">
+          <div class="page-width">
+            <div class="Collection_products_lists_innerboths_new">
+              {%- if section.settings.main_heading_text != blank or section.settings.collection.title != blank -%}
+                <div class="Collection_products_lists_innerboths_maintitle_new">
+                  <div class="Common_small_title_new Collection_products_lists_innerboths_innertitle_new">
+                    <{{ section.settings.main_heading_size }}>
+                      {%- if section.settings.main_heading_text != blank -%}
+                        {{ section.settings.main_heading_text }}
+                      {%- else -%}
+                        {{ section.settings.collection.title }}
+                      {%- endif -%}
+                    </{{ section.settings.main_heading_size }}>
+                    {% if section.settings.collection.metafields.custom.collection_offer_text != blank %}
+                      <div class="collection_offer_text_new">
+                        {{ section.settings.collection.metafields.custom.collection_offer_text }}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.main_button_text != blank -%}
+                <div class="Collection_products_lists_innerboths_mainlinks_new">
+                  <a href="{{ section.settings.collection.url }}">
+                    {{ section.settings.main_button_text }}
+                  </a>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {% capture list_items %}
+        {% for i in (1..max_items) %}
+          {% if section_products.size > 0 %}
+            {% assign index = forloop.index0 %}
+            {% assign product = section_products[index] %}
+          {% else %}
+            {% assign product = null %}
+          {% endif %}
+          <div
+            class="resource-list__item swiper-slide Product_grid_item_main_new"
+          >
+            {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product %}
+          </div>
+    
+          {% unless forloop.last %}
+            <!--@list/split-->
+          {% endunless %}
+    
+        {% endfor %}
+      {% endcapture %}
+  
+      {% liquid
+        # Create an array from the list items to be used for different layout types
+        assign list_items_array = list_items | strip | split: '<!--@list/split-->'
+      %}
+      <div class="Collection_products_lists_mainloops_new">
+        <div
+          class="resource-list resource-list--{{ section.id }} {{ classes }} Collection_products_lists_innerloops_new page-width"
+          style="{{ styles }}"
+        >
+          <div class="swiper Collection_products_lists_slider">
+            <div class="swiper-wrapper">
+              {{ list_items_array }}
+            </div>
+          </div>    
+        </div>
+      </div>
+      {% comment %}
+      {%- if section.settings.main_button_text != blank -%}
+        <div class="Collection_products_lists_mainbutton_new Mobile_only_new">
+          <div class="Collection_products_lists_innerbutton_new">
+            <a href="{{ section.settings.collection.url }}" class="{{ section.settings.main_button_style }}">
+              {{ section.settings.main_button_text }}
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+      {% endcomment %}
+       
+      <div
+        class="section-resource-list__content"
+        style="--horizontal-alignment: {{ section.settings.horizontal_alignment }};"
+      >
+        {%- content_for 'blocks' -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection Products Lists",
+  "class": "ui-test-product-list Collection_products_lists_new",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_divider"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "main_background_color",
+      "label": "Add Main Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "textarea",
+      "id": "main_scroll_id_text",
+      "label": "Add Main Scroll Id Text",
+      "default": "Scroll"
+    },
+    {
+      "type": "select",
+      "id": "main_heading_size",
+      "label": "Select Main Heading Size",
+      "default": "h2",
+      "options": [
+        {
+          "label": "H1",
+          "value": "h1"
+        },
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        },
+        {
+          "label": "H5",
+          "value": "h5"
+        },
+        {
+          "label": "H6",
+          "value": "h6"
+        },
+        {
+          "label": "P",
+          "value": "p"
+        },
+        {
+          "label": "Span",
+          "value": "span"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "main_heading_text",
+      "label": "Add Main Heading Text",
+      "default": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "main_button_text",
+      "label": "Add Main Button Text",
+      "default": "View All"
+    },
+    {
+      "type": "select",
+      "id": "main_button_style",
+      "label": "Add Main Button Style",
+      "default": "button common_button_new",
+      "options": [
+        {
+          "label": "Yellow Button",
+          "value": "button common_button_new"
+        },
+        {
+          "label": "Pink Button",
+          "value": "button common_button_new button_pink_new"
+        },
+        {
+          "label": "White Button",
+          "value": "button common_button_new button_white_new"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Add Main Collection Select"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Select Main Products To Show",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Products Lists",
+      "settings": {
+        "collection": "",
+        "max_products": 8
+      },
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,230 @@
+{%- if section.blocks.size > 0 -%}
+    <div class="Index_custom_column_lists_main_new" style="background: {{ section.settings.main_background_color }};">
+        <div class="page-width">
+            <div class="Index_custom_column_lists_inner_new">
+                <div class="Index_custom_column_lists_loops_new">
+                    {%- for block in section.blocks -%}
+                        {%- if block.settings.main_common_video != blank or block.settings.main_desktop_image != blank or block.settings.main_mobile_image != blank or block.settings.title != blank or block.settings.main_details_text != blank or block.settings.main_button_link != blank -%}
+                            <div class="Index_custom_column_lists_loops_mainboxs_new">
+                                <div class="Index_custom_column_lists_loops_innerboxs_new">
+                                    {%- if block.settings.main_common_video != blank or block.settings.main_desktop_image != blank or block.settings.main_mobile_image != blank -%}
+                                        <div class="Index_custom_column_lists_loops_innerboxs_mainstatic_new">
+                                            {%- if block.settings.main_button_link != blank -%}
+                                                <a href="{{ block.settings.main_button_link }}">
+                                            {%- endif -%}
+                                                    <div class="Index_custom_column_lists_loops_innerboxs_innerstatic_new">
+                                                        {%- if block.settings.main_common_video != blank -%}
+                                                            <div class="Index_custom_column_lists_loops_innerboxs_innerstatic_media_new">
+                                                                {{ block.settings.main_common_video | video_tag: class:'Common_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                                                            </div>
+                                                        {%- else -%}  
+                                                            {%- if block.settings.main_desktop_image != blank and block.settings.main_mobile_image != blank -%}
+                                                                <div class="Index_custom_column_lists_loops_innerboxs_innerstatic_media_new">
+                                                                    {%- if block.settings.main_desktop_image != blank -%}
+                                                                        {{
+                                                                            block.settings.main_desktop_image | 
+                                                                            image_url: width: img.width | 
+                                                                            image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                                                            fetchpriority: 'high', 
+                                                                            class:'Desktop_image_new'
+                                                                        }}
+                                                                    {%- endif -%}
+                                                                    {%- if block.settings.main_mobile_image != blank -%}
+                                                                        {{
+                                                                            block.settings.main_mobile_image | 
+                                                                            image_url: width: img.width | 
+                                                                            image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                                                            fetchpriority: 'high', 
+                                                                            class:'Mobile_image_new'
+                                                                        }}
+                                                                    {%- endif -%}
+                                                                </div>
+                                                            {%- endif -%}
+                                                        {%- endif -%}
+                                                    </div>
+                                            {%- if block.settings.main_button_link != blank -%}
+                                                </a>
+                                            {%- endif -%}
+                                        </div>
+                                    {%- endif -%}
+                                    {%- if block.settings.title != blank or block.settings.main_details_text != blank or block.settings.main_button_link != blank -%}
+                                        <div class="Index_custom_column_lists_loops_innerboxs_mainoverlay_new">
+                                            <div class="Index_custom_column_lists_loops_innerboxs_inneroverlay_new">
+                                                {%- if block.settings.title != blank or block.settings.main_details_text != blank -%}
+                                                    <div class="Index_custom_column_lists_loops_innerboxs_inneroverlay_mainboths_new">
+                                                        <div class="Index_custom_column_lists_loops_innerboxs_inneroverlay_innerboths_new">
+                                                            {%- if block.settings.title != blank -%}
+                                                                <div class="Common_small_title_new Index_custom_column_lists_loops_innerboxs_inneroverlay_innerboths_title_new">
+                                                                    {% comment %} <h3><a href="{{ block.settings.main_button_link }}">{{ block.settings.title }}</a></h3> {% endcomment %}
+                                                                    <{{ block.settings.main_heading_size }}>
+                                                                     <a href="{{ block.settings.main_button_link }}">{{ block.settings.title }}</a>
+                                                                    </{{ block.settings.main_heading_size }}>
+                                                                </div>
+                                                            {%- endif -%}
+                                                            {%- if block.settings.main_details_text != blank -%}
+                                                                <div class="Index_custom_column_lists_loops_innerboxs_inneroverlay_innerboths_infos_new">
+                                                                    {{ block.settings.main_details_text }}
+                                                                </div>
+                                                            {%- endif -%}
+                                                        </div>
+                                                    </div>
+                                                {%- endif -%}
+                                                {%- if block.settings.main_button_text != blank and block.settings.main_button_link != blank -%}
+                                                    <div class="Index_custom_column_lists_loops_innerboxs_inneroverlay_mainbutton_new">
+                                                        <div class="Index_custom_column_lists_loops_innerboxs_inneroverlay_innerbutton_new">
+                                                            <a href="{{ block.settings.main_button_link }}" class="{{ block.settings.main_button_style }}">
+                                                                {{ block.settings.main_button_text }}
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                {%- endif -%}
+                                            </div>
+                                        </div>
+                                    {%- endif -%}
+                                </div>
+                            </div>  
+                        {%- endif -%}
+                    {%- endfor -%}
+                </div>
+            </div>
+        </div>
+    </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Custom Column Lists",
+    "class": "Index_custom_column_lists_new",
+    "settings": [
+        {
+            "type": "color",
+            "id": "main_background_color",
+            "label": "Add Main Background Color",
+            "default": "#FFFFFF"
+        }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+            {
+            "type": "select",
+            "id": "main_heading_size",
+            "label": "Select Main Heading Size",
+            "default": "h2",
+            "options": [
+                {
+                "label": "H1",
+                "value": "h1"
+                },
+                {
+                "label": "H2",
+                "value": "h2"
+                },
+                {
+                "label": "H3",
+                "value": "h3"
+                },
+                {
+                "label": "H4",
+                "value": "h4"
+                },
+                {
+                "label": "H5",
+                "value": "h5"
+                },
+                {
+                "label": "H6",
+                "value": "h6"
+                },
+                {
+                "label": "P",
+                "value": "p"
+                },
+                {
+                "label": "Span",
+                "value": "span"
+                }
+            ]
+            },
+            {
+                "type": "video",
+                "id": "main_common_video",
+                "label": "Add Main Common Video"
+            },
+            {
+                "type": "image_picker",
+                "id": "main_desktop_image",
+                "label": "Add Main Desktop Image"
+            },
+            {
+                "type": "image_picker",
+                "id": "main_mobile_image",
+                "label": "Add Main Mobile Image"
+            },
+            {
+                "type": "textarea",
+                "id": "title",
+                "label": "Add Main Heading Text",
+                "default": "Heading"
+            },
+            {
+                "type": "richtext",
+                "id": "main_details_text",
+                "label": "Add Main Details Text",
+                "default": "<p>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>"
+            },
+            {
+                "type": "text",
+                "id": "main_button_text",
+                "label": "Add Main Button Text",
+                "default": "Shop Now"
+            },
+            {
+                "type": "url",
+                "id": "main_button_link",
+                "label": "Add Main Button Link",
+                "default": "/"
+            },
+            {
+                "type": "select",
+                "id": "main_button_style",
+                "label": "Add Main Button Style",
+                "default": "button common_button_new",
+                "options": [
+                    {
+                        "label": "Yellow Button",
+                        "value": "button common_button_new"
+                    },
+                    {
+                        "label": "Pink Button",
+                        "value": "button common_button_new button_pink_new"
+                    },
+                    {
+                        "label": "White Button",
+                        "value": "button common_button_new button_white_new"
+                    }
+                ]
+            }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Custom Column Lists",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

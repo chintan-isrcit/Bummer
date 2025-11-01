@@ -1,0 +1,239 @@
+{% assign all_sizes = "" %}
+
+{% for group in shop.metaobjects.women_collection.values %}
+  {% for variable in group.matching_pair_product.value %}
+    {% assign productlist = variable.product.value %}
+    {% paginate productlist by 1000 %}
+      {% for product in productlist %}
+        {% comment %}
+          First, find which option is Size (could be option1, option2, or option3)
+        {% endcomment %}
+        {% assign size_index = 0 %}
+        {% if product.options contains 'Size' %}
+          {% for option in product.options %}
+            {% if option == 'Size' %}
+              {% assign size_index = forloop.index %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {% for variant in product.variants %}
+          {% if size_index == 1 %}
+            {% assign size = variant.option1 %}
+          {% elsif size_index == 2 %}
+            {% assign size = variant.option2 %}
+          {% elsif size_index == 3 %}
+            {% assign size = variant.option3 %}
+          {% endif %}
+
+          {% if size %}
+            {% assign all_sizes = all_sizes | append: size | append: "," %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% endpaginate %}
+  {% endfor %}
+{% endfor %}
+
+{% assign unique_sizes = all_sizes | split: "," | uniq %}
+
+<div class="mp-content hidden" data-target="women-content-{{stepCount}}" data-step="{{ stepCount }}" id="women-content-{{ stepCount }}">
+  {% if section.settings.women_title != blank or section.settings.women_sub_title != blank %}
+    <div class="women-heading" mp-women-heading>
+      {% comment %} <h3>{{ section.settings.women_title }}</h3> {% endcomment %}
+      <p class="mp-women-title">{{ section.settings.women_title }}</p>
+      <p>{{ section.settings.women_sub_title }}</p>
+    </div>
+  {% endif %}
+
+  <div class="tabs" data-group="women-tabs-{{stepCount}}">
+    <button class="tab-button active" data-step="{{stepCount}}" data-target="men-content-{{stepCount}}" data-group="women-tabs-{{stepCount}}">Men</button>
+    <button class="tab-button" data-step="{{stepCount}}" data-target="women-content-{{stepCount}}" data-group="women-tabs-{{stepCount}}">Women</button>
+  </div>
+
+  <p data-group="women-tabs-{{stepCount}}">Choose your style:<span class="selected-styles-{{ stepCount }}" data-selected-style="{{stepCount}}"></span></p>
+
+  <div class="styles">
+    {% assign all_styles = "" %}
+    {% for group in shop.metaobjects.women_collection.values %}
+      {% for variable in group.matching_pair_product.value %}
+        {% if all_styles == "" %}
+          {% assign all_styles = variable.title %}
+        {% else %}
+          {% assign all_styles = all_styles | append: "," | append: variable.title %}
+        {% endif %}
+
+        {% for product in variable.product.value limit: 1 %}
+          {% assign product_handle = product.handle %}
+          {% assign product_object = product %}
+
+          <button
+            data-style="{{ variable.title | downcase | strip }}"
+            class="style-option"
+            style-selector
+            data-step="{{ stepCount }}" 
+            data-product-image="https:{{ product_object.featured_image | img_url: '700x' }}"
+            data-style-image="https:{{ variable.image | img_url: '700x' }}"
+          >
+            <span class="styels-image">{{ variable.image | media_tag }}</span>
+            <span>{{ variable.title }}</span>
+          </button>
+        {% endfor %}
+      {% endfor %}
+    {% endfor %}
+    {% assign all_selected_styles = all_styles | split: "," %}
+  </div>
+
+  <div class="size-chart-wapper">
+    <div class="scw-size">
+     <p>Choose your size:<span class="selected-size-{{ stepCount }}" data-selected-size="{{stepCount}}"></span></p>
+    </div>
+
+     <div class="scw-size-chart-women" data-selected-style="">
+      {%- comment -%} Pre-render a chart per style using the product tagged "bundle size chart" {%- endcomment -%}
+      {%- for group in shop.metaobjects.women_collection.values -%}
+        {%- for variable in group.matching_pair_product.value -%}
+          {%- assign tagged_product = blank -%}
+          {%- for prod in variable.product.value -%}
+            {%- if prod.tags contains 'bundle size chart' -%}
+              {%- assign tagged_product = prod -%}{%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if tagged_product -%}
+            <div class="bundle-size-chart-holder"
+                data-style-name="{{ variable.title | downcase | strip }}"
+                hidden>
+              {%- render 'size-chart-women', product: tagged_product, collection: collection -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+
+      <button type="button" class="size-guide-btn--shared" data-bundle-sizechart-btn hidden>
+        Size Guide
+      </button>
+    </div>
+  </div>
+
+  <div class="sizes">
+    {% for size in unique_sizes %}
+      {% if size != blank %}
+        <button data-step="{{ stepCount }}" class="size-option-women" data-size="{{ size | downcase }}">
+          {{ size | upcase }}
+        </button>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <button data-step="{{ stepCount }}"  class="cta-button continue-btn" data-step-men disabled>
+    {{button_text}}
+  </button>
+
+  <div data-step="{{stepCount}}" class="men-women-color page-width hidden">
+    <div class="women-color">
+      <p>Women color</p>
+
+      <ul class="women-color-wapper mp-color-swatch" id="all-women-images">
+        {% for group in shop.metaobjects.women_collection.values %}
+          {% for variable in group.matching_pair_product.value %}
+            {%- assign productlist = variable.product.value -%}
+            {% paginate productlist by 1000 %}
+              {% for product in productlist %}
+                {% assign product_handle = product.handle %}
+                {% assign product_object = product %}
+
+                {% for option in product_object.options_with_values %}
+                  {% assign option_name = option.name | downcase %}
+                  {% if option_name == "color" %}
+                    {% for value in option.values %}
+                      {%- liquid
+                        assign swatch_focal_point = null
+                        if value.swatch.image
+                          assign image_url = value.swatch.image | image_url: width: 50
+                          assign swatch_value = 'url(' | append: image_url | append: ')'
+                          assign swatch_focal_point = value.swatch.image.presentation.focal_point
+                        elsif value.swatch.color
+                          assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+                        else
+                          assign swatch_value = null
+                        endif
+                      -%}
+                    {% endfor %}
+                  {% endif %}
+                {% endfor %}
+
+                {% if product_object %}
+                  {% assign first_option = product_object.options[0] | strip | downcase %}
+                  {% assign second_option = product_object.options[1] | strip | downcase %}
+
+                  {% for variant in product_object.variants %}
+                    {% assign color = '' %}
+                    {% assign size = '' %}
+
+                    {% if first_option == 'color' %}
+                      {% assign color = variant.option1 %}
+                    {% elsif second_option == 'color' %}
+                      {% assign color = variant.option2 %}
+                    {% endif %}
+
+                    {% if first_option == 'size' %}
+                      {% assign size = variant.option1 %}
+                    {% elsif second_option == 'size' %}
+                      {% assign size = variant.option2 %}
+                    {% endif %}
+
+                    {% if color != '' and size != '' and variant.available %}
+                      {% assign swatch_value = '' %}
+                      {% for option in product_object.options_with_values %}
+                        {% assign option_name = option.name | downcase %}
+                        {% if option_name == "color" %}
+                          {% for value in option.values %}
+                            {% assign value_key = value | downcase | strip %}
+                            {% assign variant_color_key = color | downcase | strip %}
+
+                            {% if value_key == variant_color_key %}
+                              {% if value.swatch.image %}
+                                {% assign image_url = value.swatch.image | image_url: width: 200 %}
+                                {% assign swatch_value = 'url(' | append: image_url | append: ')' %}
+                              {% elsif value.swatch.color %}
+                                {% assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')' %}
+                              {% endif %}
+                            {% endif %}
+                          {% endfor %}
+                        {% endif %}
+                      {% endfor %}
+
+                      <li
+                        class="all-color-women"
+                        data-color="{{ color | downcase | strip }}"
+                        data-style="{{ variable.title | downcase | strip }}"
+                        product-title="{{ variant.product.title }}"
+                        data-variant-image="{{ swatch_value }}"
+                        data-size="{{ size | downcase | strip }}"
+                        data-image1="{{ variant.product.featured_image | img_url: '400x' }}"
+                        data-image2="{{ variant.product.images[1].src | img_url: '400x' }}"
+                        data-variantid="{{ variant.id }}"
+                        is-color="{{ product_object.options_with_values | json }}"
+                        data-price="{{ variant.price }}"
+                        data-color-tag="{{ product_object.metafields.custom.color_tag | metafield_text | escape }}"
+                      >
+                        <label class="swatch-input__label" title="{{ color }}">
+                          <span
+                            class="swatch"
+                            style="--swatch--background: {{ color | downcase }}"
+                          ></span>
+                          <span class="visually-hidden">{{ color }}</span>
+                        </label>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              {% endfor %}
+            {% endpaginate %}
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

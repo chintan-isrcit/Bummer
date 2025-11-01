@@ -1,0 +1,127 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header_announcement_bar_new_zcmYCc": {
+      "type": "Header-announcement-bar-new",
+      "blocks": {
+        "information_BwniHD": {
+          "type": "information",
+          "settings": {
+            "arrow": true,
+            "title": "Underwear packs from ₹999 | Mix & Match 25% Off | Free Socks on ₹1499+",
+            "links": "shopify://collections/men"
+          }
+        }
+      },
+      "block_order": [
+        "information_BwniHD"
+      ],
+      "name": "Header Announcement Bar",
+      "settings": {
+        "main_back_color": "#f3c500",
+        "main_text_color": "#000000"
+      }
+    },
+    "header_section": {
+      "type": "header",
+      "blocks": {
+        "header-logo": {
+          "type": "_header-logo",
+          "static": true,
+          "settings": {
+            "hide_logo_on_home_page": false,
+            "custom_height": 27,
+            "custom_height_mobile": 25,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "header-menu": {
+          "type": "_header-menu",
+          "static": true,
+          "settings": {
+            "menu": "desktop-main-menu-bummer-new",
+            "mobile_main_menu": "mobile-main-menu-bummer-new",
+            "menu_style": "text",
+            "featured_products_aspect_ratio": "4 / 5",
+            "featured_collections_aspect_ratio": "16 / 9",
+            "image_border_radius": 0,
+            "product_title_case": "default",
+            "collection_title_case": "default",
+            "color_scheme": "",
+            "menu_font_style": "regular",
+            "type_font_primary_link": "body",
+            "type_font_primary_size": "1rem",
+            "type_case_primary_link": "none",
+            "type_font_secondary_link": "body",
+            "type_case_secondary_link": "none",
+            "type_font_tertiary_link": "body",
+            "type_case_tertiary_link": "none",
+            "navigation_bar": false,
+            "color_scheme_navigation_bar": "",
+            "drawer_accordion": true,
+            "drawer_accordion_expand_first": false,
+            "drawer_dividers": false,
+            "main_custom_image_1": "shopify://shop_images/Amazon_logo_1.png",
+            "main_custom_link_1": "/https://www.amazon.in/stores/Bummer/page/B96BA779-A2B4-4303-8DD1-B428561FBACB?is_byline_deeplink=true&deeplink=4DB6B401-79D5-4E07-8CE5-9E11EDDC272B&redirect_store_id=B96BA779-A2B4-4303-8DD1-B428561FBACB&lp_asin=B0B6J43S5B&ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto",
+            "main_custom_image_2": "shopify://shop_images/Flipkart-Logo_1.png",
+            "main_custom_link_2": "/https://www.flipkart.com/search?q=bummer&otracker=search&otracker1=search&marketplace=FLIPKART&as-show=on&as=off&as-pos=1&as-type=HISTORY",
+            "main_custom_image_3": "shopify://shop_images/Myntra-Logo_1.png",
+            "main_custom_link_3": "/https://www.myntra.com/bummer?rawQuery=bummer"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "logo_position": "center",
+        "menu_position": "left",
+        "right_menu_position": "right",
+        "menu_row": "top",
+        "whatsapp_position": "right",
+        "whatsapp_link": "https://wa.me/+916357461992",
+        "show_search": true,
+        "search_position": "right",
+        "search_row": "top",
+        "show_country": false,
+        "country_selector_style": false,
+        "show_language": false,
+        "localization_font": "heading",
+        "localization_font_size": "1rem",
+        "localization_position": "right",
+        "localization_row": "top",
+        "section_width": "full-width",
+        "section_height": "standard",
+        "enable_sticky_header": "scroll-up",
+        "divider_width": 0,
+        "divider_size": "page-width",
+        "border_width": 1,
+        "color_scheme_top": "scheme-1",
+        "color_scheme_bottom": "",
+        "color_scheme_transparent": "scheme-6",
+        "enable_transparent_header_home": false,
+        "home_color_scheme": "inverse",
+        "enable_transparent_header_product": false,
+        "product_color_scheme": "default",
+        "enable_transparent_header_collection": false,
+        "collection_color_scheme": "default"
+      }
+    }
+  },
+  "order": [
+    "header_announcement_bar_new_zcmYCc",
+    "header_section"
+  ]
+}

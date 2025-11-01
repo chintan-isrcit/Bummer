@@ -1,0 +1,257 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="Index_tab_collection_list_main_new Index_tab_collection_info_main_new" style="background: {{ section.settings.main_background_color }};">
+    {% if section.settings.title_1 != blank or section.settings.title_2 != blank or section.settings.title_3 != blank %}
+      <div class="Index_site_details_new">
+        <div class="page-width">
+          <div class="Index_site_details_in_new">
+            {% if section.settings.title_1 != blank %}
+              <div class="Index_site_details_box_new">
+                {% if section.settings.title_1 != blank %}
+                  <div class="Index_site_details_box_title_new">{{ section.settings.title_1 }}</div>
+                {% endif %}
+                {% if section.settings.information_1 != blank %}
+                  <div class="Index_site_details_box_information_new">{{ section.settings.information_1 }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+            {% if section.settings.title_2 != blank %}
+              <div class="Index_site_details_box_new">
+                {% if section.settings.title_2 != blank %}
+                  <div class="Index_site_details_box_title_new">{{ section.settings.title_2 }}</div>
+                {% endif %}
+                {% if section.settings.information_2 != blank %}
+                  <div class="Index_site_details_box_information_new">{{ section.settings.information_2 }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+            {% if section.settings.title_3 != blank %}
+              <div class="Index_site_details_box_new">
+                {% if section.settings.title_3 != blank %}
+                  <div class="Index_site_details_box_title_new">{{ section.settings.title_3 }}</div>
+                {% endif %}
+                {% if section.settings.information_3 != blank %}
+                  <div class="Index_site_details_box_information_new">{{ section.settings.information_3 }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    <div class="Index_tab_collection_list_inner_new">
+      <div class="Index_tab_collection_list_block_new Tabs_common_main_new">
+        {%- if section.blocks.size > 0 -%}
+          <div class="Index_tab_collection_list_block_mainlists_new">
+            <div class="page-width">
+              {%- if section.blocks.size > 1 -%}
+                <div class="Index_tab_collection_list_block_innerlists_new">
+                  <div class="tab common_tab_new">
+                    {%- for block in section.blocks -%}
+                       <h2 class="hidden">{{ block.settings.title }}</h2>
+                      {%- if block.settings.title != blank -%}
+                        <button class="tablinks Tabs_common_inner_new{% if forloop.first %} active{% endif %}" tab_id="tab_{{ block.id | replace: '-', '_' }}_{{ forloop.index0 }}">
+                          {{ block.settings.title }}
+                        </button>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="Index_tab_collection_list_block_mainloops_new">
+            <div class="page-width">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.main_collection_list != blank -%}
+                  <div class="tabcontent tab_{{ block.id | replace: '-', '_' }}_{{ forloop.index0 }}_open"{% if forloop.first %} style="display:block;"{% endif %}>
+                    <div class="Index_tab_collection_list_block_innerloops_mainboxs_new">
+                      <div class="Index_tab_collection_list_block_innerloops_innerboxs_new">
+                        {%- if block.settings.main_collection_list != blank -%}
+                          <div class="Index_tab_collection_list_block_innerloops_innerboxs_maincolumn_new">
+                            <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_new">
+                              {%- for main_collection_list in block.settings.main_collection_list -%}
+                                {%- if main_collection_list.image != blank or main_collection_list.title != blank -%}
+                                  <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_mainlists_new">
+                                    <a href="{{ main_collection_list.url }}">
+                                      <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_innerlists_new">
+                                        {%- if main_collection_list.metafields.custom.collection_custom_featured_image.value != blank -%}
+                                          {%- if main_collection_list.metafields.custom.collection_custom_featured_image.value contains "files" -%}
+                                            <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_innerlists_mainstatic_new">
+                                              <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_innerlists_innerstatic_new">
+                                                {{
+                                                  main_collection_list.metafields.custom.collection_custom_featured_image.value | 
+                                                  image_url: width: img.width | 
+                                                  image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                                  fetchpriority: 'high', 
+                                                  class:'Custom_image_new'
+                                                }}
+                                              </div>
+                                            </div>
+                                          {%- endif -%}
+                                        {%- elsif main_collection_list.image != blank -%}
+                                          <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_innerlists_mainstatic_new">
+                                            <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_innerlists_innerstatic_new">
+                                              {{
+                                                main_collection_list.image | 
+                                                image_url: width: img.width | 
+                                                image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                                                fetchpriority: 'high', 
+                                                class:'Custom_image_new'
+                                              }}
+                                            </div>
+                                          </div>
+                                        {%- endif -%}
+                                        {%- if main_collection_list.title != blank -%}
+                                          <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_innerlists_mainoverlay_new">
+                                            <div class="Index_tab_collection_list_block_innerloops_innerboxs_innercolumn_innerlists_inneroverlay_new">
+                                              {% comment %} {{ main_collection_list.title }} {% endcomment %}
+                                              <h3>{{ main_collection_list.title }}</h3>
+                                            </div>
+                                          </div>
+                                        {%- endif -%}
+                                      </div>
+                                    </a>
+                                  </div>  
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </div>
+                          </div>
+                        {%- endif -%}
+                        {%- if block.settings.main_tab_button_text != blank and block.settings.main_tab_button_link != blank -%}
+                          <div class="Index_tab_collection_list_block_innerloops_innerboxs_mainbutton_new">
+                            <div class="Index_tab_collection_list_block_innerloops_innerboxs_innerbutton_new">
+                              <a href="{{ block.settings.main_tab_button_link }}" class="{{ block.settings.main_tab_button_style }}">
+                                {{ block.settings.main_tab_button_text }}
+                              </a>
+                            </div>
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                {%- endif -%}  
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Tab Collection Info",
+    "class": "Index_tab_collection_info_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "text",
+        "id": "title_1",
+        "label": "Add Title 1",
+        "default": "300K+"
+      },
+      {
+        "type": "text",
+        "id": "information_1",
+        "label": "Add Information 1",
+        "default": "Happy Customers"
+      },
+      {
+        "type": "text",
+        "id": "title_2",
+        "label": "Add Title 2",
+        "default": "5000+"
+      },
+      {
+        "type": "text",
+        "id": "information_2",
+        "label": "Add Information 2",
+        "default": "5 Star Reviews"
+      },
+      {
+        "type": "text",
+        "id": "title_3",
+        "label": "Add Title 3",
+        "default": "14 Day"
+      },
+      {
+        "type": "text",
+        "id": "information_3",
+        "label": "Add Information 3",
+        "default": "Happiness Guarantee"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+          {
+            "type": "textarea",
+            "id": "title",
+            "label": "Add Main Tab Heading Text",
+            "default": "Heading"
+          },
+          {
+            "type": "collection_list",
+            "id": "main_collection_list",
+            "label": "Add Main Collection List"
+          },
+          {
+            "type": "text",
+            "id": "main_tab_button_text",
+            "label": "Add Main Tab Button Text",
+            "default": "Shop All"
+          },
+          {
+            "type": "url",
+            "id": "main_tab_button_link",
+            "label": "Add Main Tab Button Link",
+            "default": "/"
+          },
+          {
+            "type": "select",
+            "id": "main_tab_button_style",
+            "label": "Add Main Tab Button Style",
+            "default": "button common_button_new",
+            "options": [
+              {
+                "label": "Yellow Button",
+                "value": "button common_button_new"
+              },
+              {
+                "label": "Pink Button",
+                "value": "button common_button_new button_pink_new"
+              },
+              {
+                "label": "White Button",
+                "value": "button common_button_new button_white_new"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Tab Collection Info",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

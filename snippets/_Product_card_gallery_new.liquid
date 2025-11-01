@@ -1,0 +1,72 @@
+{% capture children %}
+  {% unless closest.product == blank %}
+    {% render 'product-card-badges', product: closest.product %}
+    <quick-size-selector class="quick-size-container">
+      {%- assign size_index = -1 -%}
+      {%- for opt in product.options_with_values -%}
+        {%- if opt.name  == 'Size' -%}
+          {%- assign size_index = forloop.index0 -%}
+          {%- assign size_values = opt.values -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      <ul class="quick-size-list hidden">
+        {%- if size_index > -1 and size_values -%}
+          {%- for val in size_values -%}
+            {%- assign is_available = false -%}
+            {%- assign first_available_vid = '' -%}
+            {%- for v in product.variants -%}
+              {%- if v.options[size_index] == val -%}
+                {%- if v.available and is_available == false -%}
+                  {%- assign is_available = true -%}
+                  {%- assign first_available_vid = v.id -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <li>
+              <button
+                type="button"
+                class="size-btn"
+                data-size="{{ val | escape }}"
+                data-variant-id="{{ first_available_vid }}"
+                {% unless is_available %}disabled aria-disabled="true"{% endunless %}
+              >
+                {{ val }}
+              </button>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      <button class="quick-add-size-btn">
+        <div class="">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.125" y="1.125" width="27.75" height="27.75" rx="13.875" fill="white"/>
+          <rect x="1.125" y="1.125" width="27.75" height="27.75" rx="13.875" stroke="black" stroke-width="2.25"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M16.0182 9V21H13.9805V9H16.0182Z" fill="black"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M9 13.9797H21V16.0191H9V13.9797Z" fill="black"/>
+          </svg>
+          </div>
+      </button>
+    </quick-size-selector>
+    {%  if settings.quick_add or settings.mobile_quick_add %}
+      {% render 'quick-add', product: closest.product, section_id: section.id %}
+    {% endif %}
+  {% endunless %}
+{% endcapture %}
+
+{% render 'card-gallery', children: children %}
+
+{% # Title and price for the zoomed out grid view %}
+<div class="product-grid-view-zoom-out--details">
+  {% if closest.product == blank %}
+    <h3 class="h4">{{ 'content.product_card_placeholder' | t }}</h3>
+  {% else %}
+    <h3 class="h4">{{ closest.product.title }}</h3>
+    <div class="h6">
+      <product-price data-product-id="{{ closest.product.id }}">
+        {% render 'price', product_resource: closest.product, show_unit_price: false %}
+      </product-price>
+    </div>
+  {% endif %}
+</div>

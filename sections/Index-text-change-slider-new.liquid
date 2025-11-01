@@ -1,0 +1,128 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="Index_text_change_slider_main_new" style="background: {{ section.settings.main_back_color }}; color: {{ section.settings.main_text_color }};">
+    <div class="page-width">
+        <div class="Index_text_change_slider_inner_new">
+            <div class="Index_text_change_slider_loops_new">
+                {% if section.settings.left_title != blank %}
+                    {% comment %} <span class="Index_text_change_slider_loops_left_new">{{ section.settings.left_title }}</span> {% endcomment %}
+                    <{{ section.settings.main_heading_size }} class="Index_text_change_slider_loops_left_new">
+                      {{ section.settings.left_title }}
+                    </{{ section.settings.main_heading_size }}>
+                {% endif %}
+                <span class="Index_text_change_slider_loops_right_new">
+                    <div class="swiper Index_text_change_slider">
+                        <div class="swiper-wrapper">
+                            {%- for block in section.blocks -%}
+                                {%- if block.settings.title != blank -%}
+                                    <div class="swiper-slide Index_text_change_slider_loops_mainboxs_new">
+                                        <div class="Index_text_change_slider_loops_innerboxs_infos_new">
+                                            {{ block.settings.title }}
+                                        </div>
+                                    </div>  
+                                {%- endif -%}
+                            {%- endfor -%}
+                        </div>
+                    </div>
+                </span>
+            </div>
+        </div>
+    </div>
+  </div>
+{%- endif -%}  
+
+{% schema %}
+  {
+    "name": "Index Text Change Slider",
+    "class": "Index_text_change_slider_new",
+    "settings": [
+      {
+      "type": "select",
+      "id": "main_heading_size",
+      "label": "Select Main Heading Size",
+      "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "P",
+            "value": "p"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      },
+      {
+        "type": "color",
+        "id": "main_back_color",
+        "label": "Add Main Background Color",
+        "default": "#FDF2E9"
+      },
+      {
+        "type": "color",
+        "id": "main_text_color",
+        "label": "Add Main Information Color",
+        "default": "#000000"
+      },
+      {
+        "type": "textarea",
+        "id": "left_title",
+        "label": "Add Left Text",
+        "default": "Undies that are"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+          {
+            "type": "textarea",
+            "id": "title",
+            "label": "Add Main Information Text",
+            "default": "Lorem Ipsum is simply dummy text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Text Change Slider",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

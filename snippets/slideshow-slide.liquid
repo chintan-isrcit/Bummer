@@ -1,0 +1,45 @@
+{%- liquid
+  assign class = class | strip | strip_newlines
+  assign style = style | strip | strip_newlines
+-%}
+
+<slideshow-slide
+  ref="slides[]"
+  aria-hidden="{% if index == 1 %}false{% else %}true{% endif %}"
+  style="view-timeline-name: --slide-{{ index }}; --product-media-fit: {{ media_fit | default: 'cover' }};"
+  {% if class != blank %}
+    class="{{ class }}"
+  {% endif %}
+  {{ attributes }}
+  {% if style != blank %}
+    style="{{ style }}"
+  {% endif %}
+  {% if slide_id != blank %}
+    slide-id="{{ slide_id }}"
+  {% endif %}
+  {% if hidden == true %}
+    hidden
+  {% endif %}
+  {{ attributes }}
+>
+  {% if index == 1 %}
+    {% if product.metafields.custom.product_grid_custom_badge_image != blank %}
+      <div class="product-badges__badge Product_template_badge_new Product_template_badges_image_new">
+        {{
+          product.metafields.custom.product_grid_custom_badge_image | 
+          image_url: width: img.width | 
+          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+          fetchpriority: 'high', 
+          class:'Custom_image_new'
+        }}
+      </div>
+    {% comment %}
+    {% elsif product.metafields.custom.product_grid_custom_badge_text != blank %}
+      <div class="product-badges__badge product_badges_new Product_template_badge_new">
+        {{ product.metafields.custom.product_grid_custom_badge_text }}
+      </div>
+      {% endcomment %}
+    {% endif %}
+  {% endif %}
+  {{ children }}
+</slideshow-slide>

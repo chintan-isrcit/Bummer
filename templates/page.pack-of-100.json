@@ -1,0 +1,487 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "century_pack_banner_nHUxiV": {
+      "type": "century-pack-banner",
+      "name": "Century Pack Banner",
+      "settings": {
+        "bg_image": "shopify://shop_images/Rectangle_3253_2.png",
+        "bg_image_mobile": "shopify://shop_images/Rectangle_3273_1.png",
+        "big_number": "100",
+        "heading": "<h1>THE <br/><strong>CENTURY </strong><br/>PACK</h1>",
+        "tagline": "100 Undies. 1 Epic Innings. Zero Run Outs."
+      }
+    },
+    "section_VLUcRw": {
+      "type": "section",
+      "blocks": {
+        "text_NDE94T": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<h2>Kohli has a few. <br/>Sachin has many. <br/>Now you can score a century too !  </h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_NDE94T"
+      ],
+      "name": "pack-of-100-text-section",
+      "settings": {
+        "custom_class": "pack-of-100-text-section",
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 35,
+        "padding-block-end": 45
+      }
+    },
+    "index_information_marquee_new_AHX8LQ": {
+      "type": "Index-information-marquee-new",
+      "blocks": {
+        "information_M6zWDk": {
+          "type": "information",
+          "settings": {
+            "title": "<p>THE BUMMER CENTURY PACK IS LIVE</p>",
+            "main_icon_color": "#f3c500"
+          }
+        },
+        "information_DzYThq": {
+          "type": "information",
+          "settings": {
+            "title": "<p>THE BUMMER CENTURY PACK IS LIVE</p>",
+            "main_icon_color": "#f3c500"
+          }
+        },
+        "information_TPrCLa": {
+          "type": "information",
+          "settings": {
+            "title": "<p>THE BUMMER CENTURY PACK IS LIVE</p>",
+            "main_icon_color": "#f3c500"
+          }
+        },
+        "information_NAfXtR": {
+          "type": "information",
+          "settings": {
+            "title": "<p>THE BUMMER CENTURY PACK IS LIVE</p>",
+            "main_icon_color": "#f3c500"
+          }
+        },
+        "information_44p7Ld": {
+          "type": "information",
+          "settings": {
+            "title": "<p>THE BUMMER CENTURY PACK IS LIVE</p>",
+            "main_icon_color": "#f3c500"
+          }
+        }
+      },
+      "block_order": [
+        "information_M6zWDk",
+        "information_DzYThq",
+        "information_TPrCLa",
+        "information_NAfXtR",
+        "information_44p7Ld"
+      ],
+      "name": "Index Information Marquee",
+      "settings": {
+        "custom_class": "pack-of-100-marquee-section",
+        "main_back_color": "#fdf2e9",
+        "main_text_color": "#000000"
+      }
+    },
+    "cricket_century_section_with_popup_rUVB48": {
+      "type": "cricket-century-section-with-popup",
+      "name": "Cricket Popup Block",
+      "settings": {
+        "heading": "Inspired by cricket's greatest milestone, this pack lets you raise your bat with confidence. Because no one ever hit a hundred wearing tight, scratchy undies.",
+        "heading_size": "h2",
+        "button_label": "BUILD YOUR CENTURY NOW",
+        "popup_title": "YOU ARE SPECIAL",
+        "popup_text": "<p>If you’d like us to help you curate this personalized bundle of 100, please reach out to</p>",
+        "whatsapp_label": "Continue with WhatsApp",
+        "whatsapp_icon": "shopify://shop_images/Vector_1.svg",
+        "whatsapp_link": "https://api.whatsapp.com/send/?phone=919313987846&text=Hey%21+I+would+like+to+know+more+about+Men&type=phone_number&app_absent=0",
+        "email_label": "Continue with Email",
+        "email_icon": "shopify://shop_images/Vector.svg",
+        "email_link": "mailto:milan@bummer.in",
+        "subtext": "Not ready to hit a century yet?"
+      }
+    },
+    "bundle_offer_section_zVQa9x": {
+      "type": "bundle-offer-section",
+      "name": "Bundle Offer Section",
+      "settings": {
+        "background_color": "#96c8e7",
+        "heading": "<h2>Start small with a pack of <em>3 or 5</em> and still <br/><strong>score big on savings!</strong></h2>",
+        "option1_text": "<p>Buy <strong>3</strong> at <em><br/>₹1,099</em></p>",
+        "option1_link": "#",
+        "option2_text": "<p>Buy <strong>5</strong> at <br/><em>₹1,499</em></p>",
+        "option2_link": "#"
+      }
+    },
+    "pack_of_100_testimonial_rMtzpz": {
+      "type": "pack-of-100-testimonial",
+      "blocks": {
+        "testimonial_CyQeBL": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "“After I bought the Century Pack, I stopped checking my horoscope. I already know my future: clean, supported, and comfortable”",
+            "author": "- Ravindra, left-arm spinner & CA from Indore, Madhya Pradesh.",
+            "image": "shopify://shop_images/Rectangle_3278.png"
+          }
+        },
+        "testimonial_jfKrfV": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "“When I walk into a room, people can tell I own 100 pairs of underwear. That’s aura. That’s confidence. That’s elasticity.”",
+            "author": "- Shreyas, batsman & graphic designer from Chennai, Tamil Nadu. ",
+            "image": "shopify://shop_images/Rectangle_3272.png"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_CyQeBL",
+        "testimonial_jfKrfV"
+      ],
+      "name": "Pack Of 100 Testimonial",
+      "settings": {
+        "heading": "<h2>What people (probably) said after buying 100 pairs...</h2>"
+      }
+    },
+    "section_aYLm4M": {
+      "type": "section",
+      "blocks": {
+        "image_fweJbm": {
+          "type": "image",
+          "name": "t:names.image",
+          "settings": {
+            "image": "shopify://shop_images/Group_1000005456.svg",
+            "link": "",
+            "image_ratio": "adapt",
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_e7drWN": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>Frequently Asked Questions <strong>?</strong></h2>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_jPb6gA": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": true,
+            "type_preset": "h5",
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_dJjKk7": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What if I don’t have enough drawer space?",
+                "open_by_default": true,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_PwCjAX": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Stack them. Hang them. Build a throne. Convert to a minimalist lifestyle where underwear is your furniture. Be better.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_PwCjAX"
+              ]
+            },
+            "accordion_row_qrehXK": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Will this make me better at cricket?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_xMKtm8": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We are unable to accept returns on certain items. These will be carefully marked before purchase.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xMKtm8"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_dJjKk7",
+            "accordion_row_qrehXK"
+          ]
+        }
+      },
+      "block_order": [
+        "image_fweJbm",
+        "text_e7drWN",
+        "accordion_jPb6gA"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "custom_class": "pack-of-100-faq-secton",
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 59,
+        "padding-block-end": 53
+      }
+    },
+    "index_shop_logo_text_list_new_AawJdC": {
+      "type": "Index-shop-logo-text-list-new",
+      "blocks": {
+        "information_ECNw4L": {
+          "type": "information",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/Amazon_logo_1.png",
+            "main_redirect_text": "Shop On Amazon",
+            "main_redirect_link": "/"
+          }
+        },
+        "information_ayp94M": {
+          "type": "information",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/Flipkart-Logo_1.png",
+            "main_redirect_text": "Shop On Flipkart",
+            "main_redirect_link": "/"
+          }
+        },
+        "information_n9XQFG": {
+          "type": "information",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/Myntra-Logo_1.png",
+            "main_redirect_text": "Shop On Myntra",
+            "main_redirect_link": "/"
+          }
+        }
+      },
+      "block_order": [
+        "information_ECNw4L",
+        "information_ayp94M",
+        "information_n9XQFG"
+      ],
+      "name": "Index Shop Logo Text List",
+      "settings": {
+        "main_background_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "century_pack_banner_nHUxiV",
+    "section_VLUcRw",
+    "index_information_marquee_new_AHX8LQ",
+    "cricket_century_section_with_popup_rUVB48",
+    "bundle_offer_section_zVQa9x",
+    "pack_of_100_testimonial_rMtzpz",
+    "section_aYLm4M",
+    "index_shop_logo_text_list_new_AawJdC"
+  ]
+}

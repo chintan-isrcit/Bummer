@@ -1,0 +1,623 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "index_top_banner_blocks_new_tyQMp9": {
+      "type": "Index-top-banner-blocks-new",
+      "name": "Index Top Banner Blocks",
+      "settings": {
+        "main_full_background_color": "#efefef",
+        "main_left_desktop_image": "shopify://shop_images/Bundle_Builder_Banner_Homepage.png",
+        "main_left_button_text": "Build A Pack",
+        "main_left_button_link": "shopify://pages/bundle-builder-start",
+        "main_left_button_style": "button common_button_new button_white_new",
+        "main_right_desktop_image": "shopify://shop_images/Matching_pair_02_80ff401e-b0ca-4074-8599-2a8d9df89e40.png",
+        "main_right_button_text": "Matching Pair",
+        "main_right_button_link": "shopify://pages/matching-pair",
+        "main_right_button_style": "button common_button_new button_white_new",
+        "main_common_mobile_image": "shopify://shop_images/Hero_Banner_GIF.gif",
+        "main_common_button_text": "New Arrivals",
+        "main_common_button_link": "shopify://collections/new-arrivals",
+        "main_common_button_style": "button common_button_new button_white_new",
+        "main_common_review_text": ""
+      }
+    },
+    "index_text_change_slider_new_LqG4Xg": {
+      "type": "Index-text-change-slider-new",
+      "blocks": {
+        "information_q97373": {
+          "type": "information",
+          "settings": {
+            "title": "a perfect fit"
+          }
+        },
+        "information_pyPJk8": {
+          "type": "information",
+          "settings": {
+            "title": "your personality"
+          }
+        },
+        "information_BGBipr": {
+          "type": "information",
+          "settings": {
+            "title": "bold"
+          }
+        }
+      },
+      "block_order": [
+        "information_q97373",
+        "information_pyPJk8",
+        "information_BGBipr"
+      ],
+      "name": "Index Text Change Slider",
+      "settings": {
+        "main_heading_size": "h2",
+        "main_back_color": "#fdf2e9",
+        "main_text_color": "#000000",
+        "left_title": "Undies that are"
+      }
+    },
+    "index_tab_collection_info_new_wUfCM8": {
+      "type": "Index-tab-collection-info-new",
+      "blocks": {
+        "information_JWb8M3": {
+          "type": "information",
+          "settings": {
+            "title": "Men",
+            "main_collection_list": [
+              "brief",
+              "trunks",
+              "boxers",
+              "purebreeze-t-shirts-men",
+              "purebreeze-shorts-men",
+              "socks-pack-of-2",
+              "multi-pack",
+              "perks"
+            ],
+            "main_tab_button_text": "Shop All Men",
+            "main_tab_button_link": "shopify://collections/men",
+            "main_tab_button_style": "button common_button_new"
+          }
+        },
+        "information_TDaE7y": {
+          "type": "information",
+          "settings": {
+            "title": "Women",
+            "main_collection_list": [
+              "bikini",
+              "hipster",
+              "boy-shorts",
+              "purebreeze-t-shirts-women",
+              "purebreeze-shorts-women",
+              "bralette",
+              "socks-pack-of-2",
+              "multi-pack",
+              "perks"
+            ],
+            "main_tab_button_text": "Shop All Women",
+            "main_tab_button_link": "shopify://collections/women",
+            "main_tab_button_style": "button common_button_new"
+          }
+        }
+      },
+      "block_order": [
+        "information_JWb8M3",
+        "information_TDaE7y"
+      ],
+      "name": "Index Tab Collection Info",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "title_1": "300K+",
+        "information_1": "Happy Customers",
+        "title_2": "5000+",
+        "information_2": "5 Star Reviews",
+        "title_3": "14 Day",
+        "information_3": "Happiness Guarantee"
+      }
+    },
+    "index_information_marquee_new_X8Ebk9": {
+      "type": "Index-information-marquee-new",
+      "blocks": {
+        "information_VXzcM8": {
+          "type": "information",
+          "settings": {
+            "title": "<p>New Deals Every Week</p>",
+            "main_icon_color": "#3384f1"
+          }
+        },
+        "information_YAqQq4": {
+          "type": "information",
+          "settings": {
+            "title": "<p>Prompt Support</p>",
+            "main_icon_color": "#f280bf"
+          }
+        },
+        "information_fB63zR": {
+          "type": "information",
+          "settings": {
+            "title": "<p>Free Shipping & Cod On All Orders</p>",
+            "main_icon_color": "#f3c500"
+          }
+        },
+        "information_AELNhH": {
+          "type": "information",
+          "settings": {
+            "title": "<p>14 Day Easy Exchanges</p>",
+            "main_icon_color": "#23c060"
+          }
+        }
+      },
+      "block_order": [
+        "information_VXzcM8",
+        "information_YAqQq4",
+        "information_fB63zR",
+        "information_AELNhH"
+      ],
+      "disabled": true,
+      "name": "Index Information Marquee",
+      "settings": {
+        "custom_class": "",
+        "main_back_color": "#fdf2e9",
+        "main_text_color": "#000000"
+      }
+    },
+    "index_tab_collection_list_new_PbNJUU": {
+      "type": "Index-tab-collection-list-new",
+      "blocks": {
+        "information_JWb8M3": {
+          "type": "information",
+          "settings": {
+            "title": "Men",
+            "main_collection_list": [
+              "bikini",
+              "hipster",
+              "boy-shorts",
+              "brief",
+              "trunks",
+              "boxers",
+              "test-collection",
+              "packs",
+              "new-collection",
+              "boxer-brief"
+            ],
+            "main_tab_button_text": "Shop All Men",
+            "main_tab_button_link": "shopify://collections/brief",
+            "main_tab_button_style": "button common_button_new"
+          }
+        },
+        "information_TDaE7y": {
+          "type": "information",
+          "settings": {
+            "title": "Women",
+            "main_collection_list": [
+              "bikini",
+              "hipster",
+              "boy-shorts",
+              "brief",
+              "boxers",
+              "trunks",
+              "test-collection",
+              "packs",
+              "new-collection",
+              "boxer-brief"
+            ],
+            "main_tab_button_text": "Shop All Women",
+            "main_tab_button_link": "shopify://collections/hipster",
+            "main_tab_button_style": "button common_button_new"
+          }
+        }
+      },
+      "block_order": [
+        "information_JWb8M3",
+        "information_TDaE7y"
+      ],
+      "disabled": true,
+      "name": "Index Tab Collection List",
+      "settings": {
+        "main_background_color": "#ffffff"
+      }
+    },
+    "index_logos_marquee_lists_new_HKEmMt": {
+      "type": "Index-logos-marquee-lists-new",
+      "blocks": {
+        "information_aa78zg": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-1.svg"
+          }
+        },
+        "information_tnhyAW": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-2.svg"
+          }
+        },
+        "information_MnnQbB": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-3.png"
+          }
+        },
+        "information_anyCPw": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-4.svg"
+          }
+        },
+        "information_gqBeqe": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-5.png"
+          }
+        },
+        "information_9qm8EE": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-6.svg"
+          }
+        },
+        "information_QfFwyJ": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-7.png"
+          }
+        },
+        "information_mfmqAY": {
+          "type": "information",
+          "settings": {
+            "main_logo_image": "shopify://shop_images/LOGO-MARQUEE-NEW-8.png"
+          }
+        }
+      },
+      "block_order": [
+        "information_aa78zg",
+        "information_tnhyAW",
+        "information_MnnQbB",
+        "information_anyCPw",
+        "information_gqBeqe",
+        "information_9qm8EE",
+        "information_QfFwyJ",
+        "information_mfmqAY"
+      ],
+      "name": "Index Logos Marquee Lists",
+      "settings": {
+        "main_back_color": "#fdf2e9",
+        "main_heading_size": "h2",
+        "main_heading_text": "Featured on"
+      }
+    },
+    "index_custom_column_lists_new_naRDNH": {
+      "type": "Index-custom-column-lists-new",
+      "blocks": {
+        "information_baEayX": {
+          "type": "information",
+          "settings": {
+            "main_heading_size": "h2",
+            "main_desktop_image": "shopify://shop_images/Bundle_Builder_Banner_Homepage.png",
+            "main_mobile_image": "shopify://shop_images/Bundle_Builder_Banner_Homepage.png",
+            "title": "Bundle Up & Save!",
+            "main_details_text": "<p>Bundles starting from as low as ₹259 per undie!</p>",
+            "main_button_text": "Build A Pack",
+            "main_button_link": "shopify://pages/bundle-builder",
+            "main_button_style": "button common_button_new"
+          }
+        },
+        "information_YjGnEh": {
+          "type": "information",
+          "settings": {
+            "main_heading_size": "h2",
+            "main_desktop_image": "shopify://shop_images/3-_Matching_Pair.jpg",
+            "main_mobile_image": "shopify://shop_images/3-_Matching_Pair.jpg",
+            "title": "Matching Couple Sets",
+            "main_details_text": "<p>Cause couples that match together, stay together!</p>",
+            "main_button_text": "Shop Matching Pairs",
+            "main_button_link": "shopify://pages/matching-pair",
+            "main_button_style": "button common_button_new"
+          }
+        },
+        "information_QtiF8G": {
+          "type": "information",
+          "settings": {
+            "main_heading_size": "h2",
+            "main_desktop_image": "shopify://shop_images/Clearance_Sale.png",
+            "main_mobile_image": "shopify://shop_images/Clearance_Sale.png",
+            "title": "Clearance Sale",
+            "main_details_text": "<p>Big on comfort. Bigger on deals.</p>",
+            "main_button_text": "Shop Now",
+            "main_button_link": "shopify://collections/perks",
+            "main_button_style": "button common_button_new"
+          }
+        }
+      },
+      "block_order": [
+        "information_baEayX",
+        "information_YjGnEh",
+        "information_QtiF8G"
+      ],
+      "name": "Index Custom Column Lists",
+      "settings": {
+        "main_background_color": "#ffffff"
+      }
+    },
+    "index_image_with_text_new_zCQBjX": {
+      "type": "Index-image-with-text-new",
+      "disabled": true,
+      "name": "Index Image With Text New",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_desktop_image": "shopify://shop_images/Bundle_Builder_Banner_2880_x_2748_px_1.png",
+        "main_mobile_image": "shopify://shop_images/Bundle_Builder_Banner_2880_x_2748_px_1.png",
+        "main_heading_size": "h2",
+        "main_heading_text": "Build Your <br>Summer Pack",
+        "main_details_text": "<ul><li>Pick Your Faves: Any style, any print!</li><li>Buy <strong>3 at 1,099/-</strong></li><li>Buy <strong>5 at 1,499/-</strong></li></ul>",
+        "main_button_text_1": "Shop Women’s Pack",
+        "main_button_link_1": "/",
+        "main_button_style_1": "button common_button_new button_pink_new",
+        "main_button_text_2": "Shop Men’s Pack",
+        "main_button_link_2": "/",
+        "main_button_style_2": "button common_button_new"
+      }
+    },
+    "index_banner_overlay_text_new_pH8N4R": {
+      "type": "Index-banner-overlay-text-new",
+      "disabled": true,
+      "name": "Index Banner Overlay Text",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_desktop_image": "shopify://shop_images/Matching_Pair_1200_x_628_px_1.png",
+        "main_mobile_image": "shopify://shop_images/Content.jpg",
+        "main_heading_size": "h2",
+        "main_heading_text": "Matching <br>Couple Sets",
+        "main_details_text": "<p>Experience comfort together while you match.</p>",
+        "main_button_text": "Shop Matching Pairs",
+        "main_button_link": "/",
+        "main_button_style": "button common_button_new button_white_new"
+      }
+    },
+    "index_video_new_LfApBz": {
+      "type": "Index-video-new",
+      "name": "Index Video",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_desktop_video": "shopify://files/videos/Homepage Video Desktop.mp4",
+        "main_mobile_video": "shopify://files/videos/Homepage Video Mobile.mp4"
+      }
+    },
+    "index_icons_texts_images_new_yX6btq": {
+      "type": "Index-icons-texts-images-new",
+      "blocks": {
+        "custom_image_block_cat9X6": {
+          "type": "Custom_image_block",
+          "settings": {
+            "main_desktop_image": "shopify://shop_images/BEDROOM-1587_1.png",
+            "main_mobile_image": "shopify://shop_images/BEDROOM-1587_1.png",
+            "main_icons_image": "shopify://shop_images/Rectangle_2.png"
+          }
+        },
+        "custom_image_block_AM3Qcn": {
+          "type": "Custom_image_block",
+          "settings": {
+            "main_desktop_image": "shopify://shop_images/DSC00900-Edit_1.png",
+            "main_mobile_image": "shopify://shop_images/DSC00900-Edit_1.png"
+          }
+        },
+        "custom_image_block_Ed4xJd": {
+          "type": "Custom_image_block",
+          "settings": {
+            "main_desktop_image": "shopify://shop_images/DSC01003-Edit_1.png",
+            "main_mobile_image": "shopify://shop_images/DSC01003-Edit_1.png"
+          }
+        },
+        "icon_with_text_block_TPTxL3": {
+          "type": "Icon_with_text_block",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/feather_8debecf8-a44d-4e7b-9f76-f4abc596a1b6_720x_1.png",
+            "title": "3x Softer"
+          }
+        },
+        "icon_with_text_block_zgUMC4": {
+          "type": "Icon_with_text_block",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/breathable_300x_2242f528-a5c6-4382-97fb-17d99251d91b.png",
+            "title": "SWEATPROOF"
+          }
+        },
+        "icon_with_text_block_9kjb4H": {
+          "type": "Icon_with_text_block",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/smiley_300x_158d78e8-f17d-4ed2-94d0-73b74282a925.png",
+            "title": "EXPRESSIVE"
+          }
+        },
+        "icon_with_text_block_AhP3rz": {
+          "type": "Icon_with_text_block",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/breathable_26fd572d-8780-4125-bf26-3bc3cb6a8246_300x_1.png",
+            "title": "Anti-ODOR"
+          }
+        }
+      },
+      "block_order": [
+        "custom_image_block_cat9X6",
+        "custom_image_block_AM3Qcn",
+        "custom_image_block_Ed4xJd",
+        "icon_with_text_block_TPTxL3",
+        "icon_with_text_block_zgUMC4",
+        "icon_with_text_block_9kjb4H",
+        "icon_with_text_block_AhP3rz"
+      ],
+      "disabled": true,
+      "name": "Index Icons Texts Images",
+      "settings": {
+        "main_background_color": "#fdf2e9",
+        "main_heading_size": "h2",
+        "main_heading_text": "A great day starts with a great pair of (fun) undies.",
+        "main_details_text": "<p>At Bummer, we design products that match your personality & keep you feelin' like a million bucks 24/7.</p>"
+      }
+    },
+    "index_featured_collection_new_8Pawbf": {
+      "type": "Index-featured-collection-new",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 0,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Index Featured Collection",
+      "settings": {
+        "main_heading_size": "h2",
+        "main_heading_text": "Bestsellers",
+        "main_details_text": "",
+        "collection": "trunks",
+        "max_products": 10
+      }
+    },
+    "index_object_author_lists_new_WddzNU": {
+      "type": "Index-object-author-lists-new",
+      "name": "Index Object Author Lists",
+      "settings": {
+        "main_background_color": "#fdf2e9",
+        "main_heading_size": "h2"
+      }
+    },
+    "index_better_look_columns_new_yDhnPY": {
+      "type": "Index-better-look-columns-new",
+      "blocks": {
+        "information_xbrPzx": {
+          "type": "information",
+          "settings": {
+            "main_desktop_image": "shopify://shop_images/Our_Story_Option_1.png",
+            "main_mobile_image": "shopify://shop_images/Our_Story_Option_1.png",
+            "title": "Our Story",
+            "main_redirect_link": "shopify://pages/our-story"
+          }
+        },
+        "information_MT8dNz": {
+          "type": "information",
+          "settings": {
+            "main_desktop_image": "shopify://shop_images/Sustainability.png",
+            "main_mobile_image": "shopify://shop_images/Sustainability.png",
+            "title": "Sustainability",
+            "main_redirect_link": "shopify://pages/sustainability"
+          }
+        },
+        "information_KzFMgq": {
+          "type": "information",
+          "settings": {
+            "main_desktop_image": "shopify://shop_images/Work_at_Bummer.png",
+            "main_mobile_image": "shopify://shop_images/Work_at_Bummer.png",
+            "title": "Work At Bummer",
+            "main_redirect_link": "https://forms.gle/vqqtAGscWjXWVzqj6"
+          }
+        },
+        "information_9r7XxD": {
+          "type": "information",
+          "settings": {
+            "main_desktop_image": "shopify://shop_images/Vending_Machine.jpg",
+            "main_mobile_image": "shopify://shop_images/Vending_Machine.jpg",
+            "title": "Partner With Us",
+            "main_redirect_link": "https://forms.gle/Q4aArnjgQC5JexhPA"
+          }
+        }
+      },
+      "block_order": [
+        "information_xbrPzx",
+        "information_MT8dNz",
+        "information_KzFMgq",
+        "information_9r7XxD"
+      ],
+      "name": "Index Better Look Columns",
+      "settings": {
+        "main_background_color": "#ffffff",
+        "main_heading_size": "h2",
+        "main_heading_text": "Get to know us better",
+        "main_details_text": "<p>A closer look at who we are.</p>"
+      }
+    },
+    "index_object_testimonials_new_YLTwWb": {
+      "type": "Index-object-testimonials-new",
+      "name": "Index Object Testimonials",
+      "settings": {
+        "main_background_color": "#23c060",
+        "main_heading_size": "h2"
+      }
+    },
+    "index_shop_logo_text_list_new_jX97wH": {
+      "type": "Index-shop-logo-text-list-new",
+      "blocks": {
+        "information_QGrwTE": {
+          "type": "information",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/image_2.png",
+            "main_redirect_text": "Shop On Flipkart",
+            "main_redirect_link": "https://www.flipkart.com/search?q=bummer&otracker=search&otracker1=search&marketplace=FLIPKART&as-show=on&as=off&as-pos=1&as-type=HISTORY"
+          }
+        },
+        "information_LcRVpA": {
+          "type": "information",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/image_1.png",
+            "main_redirect_text": "Shop On Amazon",
+            "main_redirect_link": "https://www.amazon.in/stores/Bummer/page/B96BA779-A2B4-4303-8DD1-B428561FBACB?is_byline_deeplink=true&deeplink=4DB6B401-79D5-4E07-8CE5-9E11EDDC272B&redirect_store_id=B96BA779-A2B4-4303-8DD1-B428561FBACB&lp_asin=B0B6J43S5B&ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto"
+          }
+        },
+        "information_yBdrQU": {
+          "type": "information",
+          "settings": {
+            "main_custom_image": "shopify://shop_images/image_3.png",
+            "main_redirect_text": "Shop On Myntra",
+            "main_redirect_link": "https://www.myntra.com/bummer?rawQuery=bummer"
+          }
+        }
+      },
+      "block_order": [
+        "information_QGrwTE",
+        "information_LcRVpA",
+        "information_yBdrQU"
+      ],
+      "name": "Index Shop Logo Text List",
+      "settings": {
+        "main_background_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "index_top_banner_blocks_new_tyQMp9",
+    "index_text_change_slider_new_LqG4Xg",
+    "index_tab_collection_info_new_wUfCM8",
+    "index_information_marquee_new_X8Ebk9",
+    "index_tab_collection_list_new_PbNJUU",
+    "index_logos_marquee_lists_new_HKEmMt",
+    "index_custom_column_lists_new_naRDNH",
+    "index_image_with_text_new_zCQBjX",
+    "index_banner_overlay_text_new_pH8N4R",
+    "index_video_new_LfApBz",
+    "index_icons_texts_images_new_yX6btq",
+    "index_featured_collection_new_8Pawbf",
+    "index_object_author_lists_new_WddzNU",
+    "index_better_look_columns_new_yDhnPY",
+    "index_object_testimonials_new_YLTwWb",
+    "index_shop_logo_text_list_new_jX97wH"
+  ]
+}

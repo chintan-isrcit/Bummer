@@ -1,0 +1,260 @@
+<!doctype html>
+<html
+  class="no-js{% if request.design_mode %} shopify-design-mode{% endif %}"
+  lang="{{ request.locale.iso_code }}"
+>
+  <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    {%- render 'stylesheets' -%}
+
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {% comment %} This a way to wait for main content to load when navigating to a new page so that the view transitions can work consistently {% endcomment %}
+    <link
+      rel="expect"
+      href="#MainContent"
+      blocking="render"
+      id="view-transition-render-blocker"
+    >
+
+    <link rel="stylesheet" href="https://use.typekit.net/rbb8pfr.css" />
+
+    {%- render 'meta-tags' -%}
+    {%- render 'fonts' -%}
+    {%- render 'scripts' -%}
+    {%- render 'theme-styles-variables' -%}
+    {%- render 'color-schemes' -%}
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {{ content_for_header }}
+
+    
+    
+    <script type="module" src="{{ 'quick-size-selector.js' | asset_url }}"></script>
+    {{ 'quick-size-selector.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      window.currencySymbol = "{{ cart.currency.symbol }}";
+    </script>
+
+    <script async src="https://cdn.rebuyengine.com/onsite/js/rebuy.js?shop={{ shop.permanent_domain }}"></script>
+
+    <!-- custom -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    {{ 'custom.css' | asset_url | stylesheet_tag }}
+    {{ 'custom2.css' | asset_url | stylesheet_tag }}
+    {{ 'custom3.css' | asset_url | stylesheet_tag }}
+    {{ 'our-story.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+
+    <!-- Google Tag Manager -->
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-TX84GV7');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "8uw3gw64tw");
+    </script>
+
+    {% if template contains 'product' and product.metafields.seo.hidden == true %}
+  <meta name="robots" content="noindex, nofollow">
+{% elsif template contains 'collection' and collection.metafields.seo.hidden == true %}
+  <meta name="robots" content="noindex, nofollow">
+{% elsif template contains 'page' and page.metafields.seo.hidden == true %}
+  <meta name="robots" content="noindex, nofollow">
+{% endif %}
+
+  <style>
+  .whatsapp-powered-by {
+    all: initial !important;
+    text-align: center !important;
+    padding: 8px 20px !important;
+    font-size: 10px !important;
+    color: #666 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    width: 100% !important;
+  }
+
+  .whatsapp-powered-by a {
+    all: initial !important;
+    color: #666 !important;
+    text-decoration: none !important;
+    padding-bottom: 2px !important;
+    font-weight: 500 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    cursor: pointer !important;
+    background: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  .whatsapp-powered-by a:hover {
+    color: #333 !important;
+    transform: translateY(-1px) !important;
+    text-decoration: none !important;
+  }
+
+  .whatsapp-powered-by img {
+    all: initial !important;
+    height: 14px !important;
+    width: auto !important;
+    margin-left: 4px !important;
+    margin-top: 2px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    border: none !important;
+    background: transparent !important;
+    object-fit: contain !important;
+  }
+</style>
+
+    <script defer src="https://app.sagepilot.ai/whatsapp-widget.js"></script>
+
+
+    <script type="module" src="{{ 'bundle-builder.js' | asset_url }}"></script>
+    {{ 'bundle-builder.css' | asset_url | stylesheet_tag }}
+
+    {% comment %}
+  SEO Hidden logic: Adds <meta name="robots" content="noindex"> 
+  when the metafield `seo.hidden` is set to true.
+{% endcomment %}
+
+{% if template contains 'product' and product.metafields.seo.hidden == true %}
+  <meta name="robots" content="noindex, nofollow">
+{% elsif template contains 'collection' and collection.metafields.seo.hidden == true %}
+  <meta name="robots" content="noindex, nofollow">
+{% elsif template contains 'page' and page.metafields.seo.hidden == true %}
+  <meta name="robots" content="noindex, nofollow">
+{% endif %}
+
+    <script defer src="https://app.sagepilot.ai/whatsapp-widget.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    WhatsAppWidget.init({
+      phoneNumber: '916357461992',
+      position: 'right', 
+      themeColor: '#F9D231',         
+      welcomeMessage: 'Hi there 👋 How can we help you?',
+      responseTime: 'Typically replies in few minutes',
+      bottomPadding: 20,          
+    });
+  });
+</script>
+
+    {% render 'sr-checkout' %}  
+<script>
+  function getUserTimezone() {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  }
+  function renderButton(showShiprocketCheckout) {
+    let modifiedCSS = "";
+    if (showShiprocketCheckout) {
+      modifiedCSS = `
+        button[name="checkout"]{display:none !important;}
+        .shopify-payment-button__button.shopify-payment-button__button--unbranded{display:none !important;}
+      `;
+    } else {
+      modifiedCSS = `
+        .shiprocket-headless{display:none !important;}
+      `;
+    }
+    const styleElement = document.createElement("style");
+    styleElement.textContent = modifiedCSS;
+    document.head.appendChild(styleElement);
+  }
+  function checkAndSetButtonVisibility() {
+    const indiaTimezones = ["Asia/Kolkata", "Asia/Calcutta"];
+    const userTimezone = getUserTimezone();
+    const isIndia = indiaTimezones.includes(userTimezone);
+    renderButton(isIndia);
+  }
+  checkAndSetButtonVisibility();
+</script>
+  </head>
+
+  <body class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }} template-{{ template.suffix }} page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+    <div id="header-group">
+      {% sections 'header-group' %}
+    </div>
+
+    <main
+      id="MainContent"
+      class="content-for-layout"
+      role="main"
+      data-page-transition-enabled="{{ settings.page_transition_enabled }}"
+      data-product-transition="{{ settings.transition_to_main_product }}"
+      data-template="{{ template }}"
+    >
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% render 'search-modal' %}
+
+    {% # theme-check-disable ParserBlockingScript %}
+    <script src="{{ 'critical.js' | asset_url }}"></script>
+    {% # theme-check-enable ParserBlockingScript %}
+
+    {% if settings.quick_add or settings.mobile_quick_add %}
+      {% render 'quick-add-modal' %}
+    {% endif %}
+
+    {% if template.suffix == 'free-product' %}
+      <script>
+        window.location.href = "/";
+      </script>
+    {% endif %}
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TX84GV7"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+
+    {% if settings.rebuy_widget_id != blank %}
+      {% render "rebuy-upsell" %}
+    {% endif %}
+  </body>
+</html>

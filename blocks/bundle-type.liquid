@@ -1,0 +1,207 @@
+
+<div class="bundle-builder-main hidden" >
+<div class="page-width">
+    <bundle-builder class="bundle-builder-container">
+        <div bundle-categories class="bundle-categories {% if bundle_type == "socks" %}bundle-type-socks{% endif %}">
+            <div class="header-container">
+                {% if block.settings.heading != blank %}
+                    <h3 class="heading">{{ block.settings.heading }}</h3>
+                {% endif %}
+                {% if block.settings.sub_heading  != blank %}
+                    <h5 class="sub_heading">{{ block.settings.sub_heading }}</h5>
+                {% endif %}
+              
+            </div>
+
+            <div class="bundle-options-mobile">
+                {% if block.settings.mobile_heading  != blank %}
+                    <h3 class="mobile-heading">{{ block.settings.mobile_heading }}</h3>
+                {% endif %}
+                <div class="bundle-options">
+                    <div class="bundle-option-inner">
+                        <button class="bundle-option" data-bundle-price="{{ block.settings.bundle_price_3 }}" data-slots="{{ block.settings.bundle_option_3 }}">Buy 3
+                            {% if block.settings.bundle_price_3 > 0 %}
+                                <span class="bundle-price">
+                                    {{ block.settings.bundle_price_3 |  times: 100 |  money_without_trailing_zeros }}/-
+                                </span>
+                            {% endif %}
+                        </button>
+                    </div>
+                    <div class="bundle-option-inner">
+                        <button class="bundle-option" data-bundle-price="{{ block.settings.bundle_price_5 }}" data-slots="{{ block.settings.bundle_option_5 }}">Buy 5
+                            {% if block.settings.bundle_price_5 > 0 %}
+                                <span class="bundle-price">
+                                    {{ block.settings.bundle_price_5 |  times: 100 |  money_without_trailing_zeros }}/-
+                                </span>
+                            {% endif %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {% assign collection_heading = block.settings.collection_headings | split:"," %}
+
+            <div class="collection-categories">
+                <div class="collection-category collection-main-title">
+                    Choose your category  
+                </div>
+                <div class="collection-headings">
+                    {% content_for "block", type: "bundle-collection-headings", id: "bundle-collection-headings" %}
+                </div>
+            </div>
+            {% content_for "block", type: "bundle-collection-lists", id: "bundle-collection-lists", bundle_type:bundle_type %}
+        </div>
+
+        <div class="bundle-main-box">
+            <div class="main-box-container">
+                <h3 class="title">Your Bundle</h3>
+                <div class="bundle-box">
+                    <div class="bundle-options bundle-options-desktop">
+                        <div class="bundle-option-inner">
+                            <button class="bundle-option" data-bundle-price="{{ block.settings.bundle_price_3 }}" data-slots="{{ block.settings.bundle_option_3 }}">Buy {{ block.settings.bundle_option_3 }}
+                                {% if block.settings.bundle_price_3 > 0 %}
+                                    <span class="bundle-price">
+                                        {{ block.settings.bundle_price_3 |  times: 100 |  money_without_trailing_zeros }}/-
+                                    </span>
+                                {% endif %}
+                            </button>
+                        </div>
+                        <div class="bundle-option-inner">
+                            <button class="bundle-option" data-bundle-price="{{ block.settings.bundle_price_5 }}" data-slots="{{ block.settings.bundle_option_5 }}">Buy {{ block.settings.bundle_option_5 }}
+                                {% if block.settings.bundle_price_5 > 0 %}
+                                    <span class="bundle-price">
+                                        {{ block.settings.bundle_price_5 |  times: 100 |  money_without_trailing_zeros }}/-
+                                    </span>
+                                {% endif %}
+                            </button>
+                        </div>
+                        
+                    </div>
+                    <div class="bundle-slots" data-role="bundle-slots">
+                        <!-- JS will fill slots here -->
+                    </div>
+                </div>
+                <div class="bundle-box-bottom">
+                    <div class="bundle-summary">
+                        <div class="subtotal">Subtotal: <span data-role="subtotal">--</span></div>
+                        <div class="savings">Savings: <span data-role="savings">--</span></div>
+                    </div>
+
+                    <button class="bundle-checkout" disabled>
+                        <span data-role="progress">0</span>/3 SELECTED • SELECT A PRODUCT
+                    </button>
+                </div>
+            </div>
+
+            <div class="offer-text-container">
+                {% content_for "block", type: "offer-texts", id: "offer-texts" %}
+            </div>
+        </div>
+
+        <div class="bundle-toggle-bar">
+            <button class="bundle-toggle-btn">
+                <span data-role="progress">0</span>/3 SELECTED • VIEW BUNDLE
+                <span class="chevron">
+                    <svg width="15" height="10" viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 9L7.5 2L14 9" stroke="black" stroke-width="2"></path>
+                    </svg>
+                </span>
+            </button>
+            
+            <div class="bundle-main-box-mobile bundle-main-box">
+                <div class="main-box-container mobile">
+                    <div class="mobile-bundle-heading">
+                        <h3 class="title toggle-header">
+                            Your Bundle 
+                            <span class="chevron">
+                                <svg width="15" height="10" viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 9L7.5 2L14 9" stroke="black" stroke-width="2"></path>
+                                </svg>
+                            </span>
+                        </h3>
+                    </div>
+                    <div class="bundle-box">
+                        
+                        <div class="bundle-slots" data-role="bundle-slots">
+                        </div>
+                    </div>
+                    <div class="bundle-box-bottom">
+                        <div class="bundle-summary">
+                            <div class="subtotal">Subtotal: <span data-role="subtotal">--</span></div>
+                            <div class="savings">Savings: <span data-role="savings">--</span></div>
+                        </div>
+    
+                        <button class="bundle-checkout" disabled>
+                            <span data-role="progress">0</span>/3 SELECTED • SELECT A PRODUCT
+                        </button>
+
+                        <div class="offer-text-container">
+                            {% content_for "block", type: "offer-texts", id: "offer-texts" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </bundle-builder>
+</div>
+</div> 
+
+{% schema %}
+    { 
+      "name": "Bundle Type",
+      "tag": null,
+      "settings": [
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"  
+        },
+        {
+            "type": "text",
+            "id": "sub_heading",
+            "label": "Sub Heading"
+        },
+        {
+            "type": "text",
+            "id":"mobile_heading",
+            "label":"Mobile Heading"
+        },
+        {
+        "type": "number",
+        "id": "bundle_option_3",
+        "label": "Bundle Option 3"
+       },
+       {
+        "type": "number",
+        "id": "bundle_price_3",
+        "label": "Bundle Price 3"
+       },
+       {
+        "type": "number",
+        "id": "bundle_option_5",
+        "label": "Bundle Option 5"
+       },
+       {
+        "type": "number",
+        "id": "bundle_price_5",
+        "label": "Bundle Price 5"
+       }
+    ],
+     "blocks": [
+        {
+            "type": "bundle-collection-lists"
+        },
+        {
+            "type": "bundle-collection-headings"
+        },
+        {
+            "type": "offer-texts"
+        }
+    ],
+      "presets": [
+        {
+          "name": "Bundle Type"
+        }
+      ]
+    }
+{% endschema %}

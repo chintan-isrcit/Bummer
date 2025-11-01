@@ -1,0 +1,85 @@
+{%- if page.metafields.custom.index_testimonial_item_selections.value != blank -%}
+  {%- assign index_testimonial_item_selections = page.metafields.custom.index_testimonial_item_selections.value -%}
+  {%- if index_testimonial_item_selections.main_home_page_section.value == false -%}
+    {%- include 'Index-object-testimonials-new' -%}
+  {%- endif -%}
+{%- elsif product.metafields.custom.index_testimonial_item_selections.value != blank -%}
+  {%- assign index_testimonial_item_selections = product.metafields.custom.index_testimonial_item_selections.value -%}
+  {%- if index_testimonial_item_selections.main_home_page_section.value == false -%}
+    {%- include 'Index-object-testimonials-new' -%}
+  {%- endif -%}
+{%- elsif collection.metafields.custom.index_testimonial_item_selections.value != blank -%}
+  {%- assign index_testimonial_item_selections = collection.metafields.custom.index_testimonial_item_selections.value -%}
+  {%- if index_testimonial_item_selections.main_home_page_section.value == false -%}
+    {%- include 'Index-object-testimonials-new' -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign index_testimonial_item_selections = shop.metaobjects.index_testimonial_item_selections -%}
+  {%- paginate shop.metaobjects.index_testimonial_item_selections.values by 1000 -%}
+    {%- for index_testimonial_item_selections in index_testimonial_item_selections.values -%}
+      {%- if index_testimonial_item_selections.main_home_page_section.value == true -%}
+        {%- include 'Index-object-testimonials-new' -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endpaginate -%}  
+{%- endif -%} 
+
+{% schema %}
+  {
+    "name": "Index Object Testimonials",
+    "class": "Index_object_testimonials_new testimonials_custom",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#23C060"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "P",
+            "value": "p"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Object Testimonials"
+      }
+    ]
+  }
+{% endschema %}

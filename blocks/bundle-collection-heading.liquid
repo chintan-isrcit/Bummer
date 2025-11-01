@@ -1,0 +1,22 @@
+<h3 class="collection-category-item">
+    {{ block.settings.colelction_heading }}
+</h3>
+{% schema %}
+    {
+        "name": "Bundle Heading",
+        "tag": null,
+        "settings": [
+            {
+                "type": "text",
+                "id": "colelction_heading",
+                "label": "Colelction Heading",
+                "info": "The collection heading and the collection list must be in same order"
+            }
+        ],
+        "presets": [
+            {
+                "name": "Bundle Heading"
+            }
+        ]
+    }
+    {% endschema %}

@@ -1,0 +1,24 @@
+{% if bundle_type == "socks" %}
+  {% content_for "block", type: "bundle-collection-list", id: "bundle-collection-list", bundle_type:bundle_type %}
+{% else %}
+  {% content_for "blocks"  %}
+{% endif %}
+
+{% schema %}
+    { 
+      "name": "Bundle Collection Lists",
+      "tag":null,
+      "settings": [
+      ],
+      "blocks": [
+        {
+          "type": "bundle-collection-list"
+        }
+      ],
+      "presets": [
+        {
+          "name": "Bundle Collection Lists"
+        }
+      ]
+    }
+{% endschema %}

@@ -1,0 +1,112 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="Index_information_marquee_main_new {{ section.settings.custom_class }}" style="background: {{ section.settings.main_back_color }}; color: {{ section.settings.main_text_color }};">
+    <div class="Index_information_marquee_inner_new">
+      <div class="Index_information_marquee_loops_new">
+        <div class="Index_information_marquee">
+          <span>
+            {%- for block in section.blocks -%}
+              {%- if block.settings.title != blank -%}
+                <div class="Index_information_marquee_loops_mainboxs_new">
+                  <div class="Index_information_marquee_loops_innerboxs_new">
+                    <div class="Index_information_marquee_loops_innerboxs_icons_new">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+                        <path d="M11.4744 1C12.1 1.03293 12.4227 1.94172 12.64 2.48172C13.0944 3.60783 13.5291 4.74711 14.1283 5.80078C15.103 7.51958 16.6901 8.55349 18.4813 9.29106C18.962 9.48862 19.4494 9.65326 19.9367 9.83107C20.4701 10.022 21.5106 10.4172 21.5435 10.9967C21.5699 11.5499 20.5096 11.9779 19.8906 12.1755C18.422 12.6496 17.0325 13.2752 15.8076 14.2499C14.3786 15.3892 13.5949 16.9433 12.9561 18.5963C12.8442 18.8926 12.7388 19.1956 12.6334 19.4985C12.449 20.0187 12.0342 20.9934 11.4744 21C10.8949 21.0065 10.5656 20.0582 10.3417 19.5117C9.92025 18.4777 9.54487 17.4241 9.01145 16.4494C7.92486 14.454 6.12703 13.3082 4.05921 12.5245C3.70359 12.3928 3.33481 12.2874 2.98578 12.1491C2.46553 11.9384 1.37894 11.6025 1.41186 11.0033C1.44479 10.4303 2.47212 10.0484 3.03188 9.83765C3.98018 9.48204 4.93507 9.10667 5.83727 8.64569C7.859 7.61178 9.07072 5.86005 9.8939 3.8054C10.0651 3.37734 10.1771 2.93612 10.3483 2.50806C10.5524 1.97464 10.9607 1.01976 11.481 1.00659L11.4744 1Z" fill="{{ block.settings.main_icon_color }}" stroke="black" stroke-width="1.5" stroke-miterlimit="10"></path>
+                      </svg>
+                    </div>
+                    <div class="Index_information_marquee_loops_innerboxs_infos_new">
+                      {{ block.settings.title }}
+                    </div>
+                  </div>
+                </div>  
+              {%- endif -%}
+            {%- endfor -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.title != blank -%}
+                <div class="Index_information_marquee_loops_mainboxs_new">
+                  <div class="Index_information_marquee_loops_innerboxs_new">
+                    <div class="Index_information_marquee_loops_innerboxs_icons_new">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+                        <path d="M11.4744 1C12.1 1.03293 12.4227 1.94172 12.64 2.48172C13.0944 3.60783 13.5291 4.74711 14.1283 5.80078C15.103 7.51958 16.6901 8.55349 18.4813 9.29106C18.962 9.48862 19.4494 9.65326 19.9367 9.83107C20.4701 10.022 21.5106 10.4172 21.5435 10.9967C21.5699 11.5499 20.5096 11.9779 19.8906 12.1755C18.422 12.6496 17.0325 13.2752 15.8076 14.2499C14.3786 15.3892 13.5949 16.9433 12.9561 18.5963C12.8442 18.8926 12.7388 19.1956 12.6334 19.4985C12.449 20.0187 12.0342 20.9934 11.4744 21C10.8949 21.0065 10.5656 20.0582 10.3417 19.5117C9.92025 18.4777 9.54487 17.4241 9.01145 16.4494C7.92486 14.454 6.12703 13.3082 4.05921 12.5245C3.70359 12.3928 3.33481 12.2874 2.98578 12.1491C2.46553 11.9384 1.37894 11.6025 1.41186 11.0033C1.44479 10.4303 2.47212 10.0484 3.03188 9.83765C3.98018 9.48204 4.93507 9.10667 5.83727 8.64569C7.859 7.61178 9.07072 5.86005 9.8939 3.8054C10.0651 3.37734 10.1771 2.93612 10.3483 2.50806C10.5524 1.97464 10.9607 1.01976 11.481 1.00659L11.4744 1Z" fill="{{ block.settings.main_icon_color }}" stroke="black" stroke-width="1.5" stroke-miterlimit="10"></path>
+                      </svg>
+                    </div>
+                    <div class="Index_information_marquee_loops_innerboxs_infos_new">
+                      {{ block.settings.title }}
+                    </div>
+                  </div>
+                </div>  
+              {%- endif -%}
+            {%- endfor -%}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}  
+
+{% schema %}
+  {
+    "name": "Index Information Marquee",
+    "class": "Index_information_marquee_new",
+    "settings": [
+      {
+        "type": "text",
+        "id":"custom_class",
+        "label": "Custom Class"
+      },
+      {
+        "type": "color",
+        "id": "main_back_color",
+        "label": "Add Main Background Color",
+        "default": "#FDF2E9"
+      },
+      {
+        "type": "color",
+        "id": "main_text_color",
+        "label": "Add Main Information Color",
+        "default": "#000000"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+          {
+            "type": "richtext",
+            "id": "title",
+            "label": "Add Main Information Text",
+            "default": "<p>Lorem Ipsum is simply dummy text</p>"
+          },
+          {
+            "type": "color",
+            "id": "main_icon_color",
+            "label": "Add Main Icon Image Color",
+            "default": "#3384F1"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Information Marquee",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

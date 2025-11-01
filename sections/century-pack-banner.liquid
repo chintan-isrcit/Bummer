@@ -1,0 +1,81 @@
+{{ 'century-pack-banner.css' | asset_url | stylesheet_tag }}
+<section class="century-pack-banner">
+  <div class="century-pack__wrapper">
+    {% if section.settings.bg_image != blank %}
+    <div class="century-pack__bg-image">
+        {% if section.settings.bg_image != blank %}
+            <img src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="Banner background" class="century-pack__bg desktop">
+        {% endif %}
+        {% if section.settings.bg_image_mobile != blank %}
+            <img src="{{ section.settings.bg_image_mobile | image_url: width: 2000 }}" alt="Banner background" class="century-pack__bg mobile">
+        {% else %}
+            <img src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="Banner background" class="century-pack__bg mobile">
+        {% endif %}
+        {% if section.settings.big_number != blank %}
+            <span class="century-pack__number">{{ section.settings.big_number }}</span>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+    <div class="century-pack__overlay">
+        {% if section.settings.heading != blank %}
+        <div class="century-pack__heading">{{ section.settings.heading }}</div>
+        {% endif %}
+        {% if section.settings.tagline != blank %}
+        <p class="century-pack__tagline">{{ section.settings.tagline }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+    :root{
+      --text-background-image:url({{ section.settings.bg_image | image_url: width: 2000 }}) #fff 50% / cover no-repeat;
+    }
+    @media(min-width:0px) and (max-width:749px){
+      :root{
+      --text-background-image:url({% if section.settings.bg_image_mobile != blank %}{{ section.settings.bg_image_mobile | image_url: width: 2000 }}{% else %} {{ section.settings.bg_image | image_url: width: 2000 }} {% endif %}) #fff 50% / cover no-repeat;
+      }
+    }
+</style>
+
+{% schema %}
+{
+  "name": "Century Pack Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background image Mobile"
+    },
+    {
+      "type": "text",
+      "id": "big_number",
+      "label": "Big Number",
+      "default": "100"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "100 Undies. 1 Epic Innings. Zero Run Outs."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Century Pack Banner"
+    }
+  ]
+}
+{% endschema %}

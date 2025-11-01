@@ -1,0 +1,241 @@
+{%- if section.settings.main_common_video != blank or section.settings.main_desktop_image != blank or section.settings.main_mobile_image != blank or section.settings.main_heading_text != blank or section.settings.main_details_text != blank or section.settings.main_button_link_1 != blank or section.settings.main_button_link_2 != blank -%}
+  <div class="Index_image_with_text_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Index_image_with_text_inner_new">
+        <div class="Index_image_with_text_sides_new">
+          {%- if section.settings.main_common_video != blank or section.settings.main_desktop_image != blank or section.settings.main_mobile_image != blank -%}
+            <div class="Index_image_with_text_sides_mainleft_new">
+              <div class="Index_image_with_text_sides_innerleft_new">
+                {%- if section.settings.main_common_video != blank -%}
+                  <div class="Index_image_with_text_sides_innerleft_videoimage_new">
+                    {{ section.settings.main_common_video | video_tag: class:'Common_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                  </div>
+                {%- else -%}  
+                  {%- if section.settings.main_desktop_image != blank and section.settings.main_mobile_image != blank -%}
+                    <div class="Index_image_with_text_sides_innerleft_videoimage_new">
+                      {%- if section.settings.main_desktop_image != blank -%}
+                        {{
+                          section.settings.main_desktop_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Desktop_image_new'
+                        }}
+                      {%- endif -%}
+                      {%- if section.settings.main_mobile_image != blank -%}
+                        {{
+                          section.settings.main_mobile_image | 
+                          image_url: width: img.width | 
+                          image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                          fetchpriority: 'high', 
+                          class:'Mobile_image_new'
+                        }}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank or section.settings.main_button_link_1 != blank or section.settings.main_button_link_2 != blank -%}
+            <div class="Index_image_with_text_sides_mainright_new">
+              <div class="Index_image_with_text_sides_innerright_new">
+                {%- if section.settings.main_heading_text != blank -%}
+                  <div class="Index_image_with_text_sides_innerright_maintitle_new">
+                    <div class="Common_large_title_new Index_image_with_text_sides_innerright_innertitle_new">
+                      <{{ section.settings.main_heading_size }}>
+                         {{ section.settings.main_heading_text }}
+                      </{{ section.settings.main_heading_size }}>
+                    </div>
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.main_details_text != blank -%}
+                  <div class="Index_image_with_text_sides_innerright_maininfos_new">
+                    <div class="Index_image_with_text_sides_innerright_innerinfos_new">
+                      {{ section.settings.main_details_text }}
+                    </div>
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.main_button_link_1 != blank or section.settings.main_button_link_2 != blank -%}
+                  <div class="Index_image_with_text_sides_innerright_mainboths_new">
+                    <div class="Index_image_with_text_sides_innerright_innerboths_new">
+                      {%- if section.settings.main_button_text_1 != blank and section.settings.main_button_link_1 != blank -%}
+                        <div class="Index_image_with_text_sides_innerright_innerboths_mainbutton_new">
+                          <div class="Index_image_with_text_sides_innerright_innerboths_innerbutton_new">
+                            <a href="{{ section.settings.main_button_link_1 }}" class="{{ section.settings.main_button_style_1 }}">
+                              {{ section.settings.main_button_text_1 }}
+                            </a>
+                          </div>
+                        </div>
+                      {%- endif -%}
+                      {%- if section.settings.main_button_text_2 != blank and section.settings.main_button_link_2 != blank -%}
+                        <div class="Index_image_with_text_sides_innerright_innerboths_mainbutton_new">
+                          <div class="Index_image_with_text_sides_innerright_innerboths_innerbutton_new">
+                            <a href="{{ section.settings.main_button_link_2 }}" class="{{ section.settings.main_button_style_2 }}">
+                              {{ section.settings.main_button_text_2 }}
+                            </a>
+                          </div>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Index Image With Text New",
+    "class": "Index_image_with_text_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_background_color",
+        "label": "Add Main Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "video",
+        "id": "main_common_video",
+        "label": "Add Main Common Video"
+      },
+      {
+        "type": "image_picker",
+        "id": "main_desktop_image",
+        "label": "Add Main Desktop Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "main_mobile_image",
+        "label": "Add Main Mobile Image"
+      },
+      {
+        "type": "select",
+        "id": "main_heading_size",
+        "label": "Select Main Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "H1",
+            "value": "h1"
+          },
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "H3",
+            "value": "h3"
+          },
+          {
+            "label": "H4",
+            "value": "h4"
+          },
+          {
+            "label": "H5",
+            "value": "h5"
+          },
+          {
+            "label": "H6",
+            "value": "h6"
+          },
+          {
+            "label": "P",
+            "value": "p"
+          },
+          {
+            "label": "Span",
+            "value": "span"
+          }
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "main_heading_text",
+        "label": "Add Main Heading Text",
+        "default": "Build Your Summer Pack"
+      },
+      {
+        "type": "richtext",
+        "id": "main_details_text",
+        "label": "Add Main Details Text",
+        "default": "<ul><li>Pick Your Faves: Any style, any print!</li><li>Buy <strong>3 at 1,099/-</strong></li><li>Buy <strong>5 at 1,499/-</strong></li></ul>"
+      },
+      {
+        "type": "text",
+        "id": "main_button_text_1",
+        "label": "Add Main Button Text-1",
+        "default": "Shop Women’s Pack"
+      },
+      {
+        "type": "url",
+        "id": "main_button_link_1",
+        "label": "Add Main Button Link-1",
+        "default": "/"
+      },
+      {
+        "type": "select",
+        "id": "main_button_style_1",
+        "label": "Add Main Button Style-1",
+        "default": "button common_button_new button_pink_new",
+        "options": [
+          {
+            "label": "Yellow Button",
+            "value": "button common_button_new"
+          },
+          {
+            "label": "Pink Button",
+            "value": "button common_button_new button_pink_new"
+          },
+          {
+            "label": "White Button",
+            "value": "button common_button_new button_white_new"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "main_button_text_2",
+        "label": "Add Main Button Text-2",
+        "default": "Shop Men’s Pack"
+      },
+      {
+        "type": "url",
+        "id": "main_button_link_2",
+        "label": "Add Main Button Link-2",
+        "default": "/"
+      },
+      {
+        "type": "select",
+        "id": "main_button_style_2",
+        "label": "Add Main Button Style-2",
+        "default": "button common_button_new",
+        "options": [
+          {
+            "label": "Yellow Button",
+            "value": "button common_button_new"
+          },
+          {
+            "label": "Pink Button",
+            "value": "button common_button_new button_pink_new"
+          },
+          {
+            "label": "White Button",
+            "value": "button common_button_new button_white_new"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Index Image With Text New"
+      }
+    ]
+  }
+{% endschema %}

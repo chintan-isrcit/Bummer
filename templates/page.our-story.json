@@ -1,0 +1,694 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "custom_class": "",
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "section_c3NyFN": {
+      "type": "section",
+      "blocks": {
+        "group_VidPHq": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "custom_class": "our-story-top-img-text-image",
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fill",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_QBFwXg": {
+              "type": "image",
+              "settings": {
+                "custom_class": "",
+                "image": "shopify://shop_images/black_tshirt_6-0519_copy_1.jpg",
+                "link": "",
+                "image_ratio": "square",
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_QBFwXg"
+          ]
+        },
+        "group_zyLHU7": {
+          "type": "group",
+          "settings": {
+            "custom_class": "our-story-top-img-text-info",
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 0,
+            "width": "custom",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 100,
+            "padding-block-end": 100,
+            "padding-inline-start": 70,
+            "padding-inline-end": 50
+          },
+          "blocks": {
+            "text_RXYUrN": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "custom_class": "our-story-top-img-text-title",
+                "text": "<h1>The Urge To Change</h1>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_e33xbe": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "custom_class": "our-story-top-img-text-subtitle",
+                "text": "<h2>We believe comfort changes EVERYTHING!</h2>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_fd9FCN": {
+              "type": "text",
+              "settings": {
+                "custom_class": "our-story-top-img-text-text",
+                "text": "<p>About 4 years ago, we set out on a mission to change the way you feel about your underwear. The way they fit, feel and most importantly your mood when you put them on. To think of it, underwear is the first thing you put on in the morning (unless you’re Superman) and we believe a great day starts with a great pair of undies. It changes everything around you to be saved from the glaring mishap of constantly adjusting your privates in public places.</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_RXYUrN",
+            "text_e33xbe",
+            "text_fd9FCN"
+          ]
+        }
+      },
+      "block_order": [
+        "group_VidPHq",
+        "group_zyLHU7"
+      ],
+      "name": "t:names.image_with_text",
+      "settings": {
+        "custom_class": "our-story-top-img-text-sec",
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "full-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": true,
+        "overlay_color": "#fdf2e9",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "section_T69PDz": {
+      "type": "section",
+      "blocks": {
+        "group_6AJ3ag": {
+          "type": "group",
+          "settings": {
+            "custom_class": "max_width_900",
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "custom",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_EKmHHW": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "custom_class": "Common_large_title_new",
+                "text": "<h2><strong>So we dreamed a big dream!</strong></h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_jxtrUK": {
+              "type": "text",
+              "settings": {
+                "custom_class": "Common_large_info",
+                "text": "<p>After spending close to 1 year on R&D, our team at Bummer developed the Softest, Most Sustainable Fabric known to mankind. Cut & Stitch into ultra-lightweight undies (each pair weights less than 60 grams, seriously!) and shipped straight to your pants. With each backing, our dreams only grow and the journey to a truly comfortable inside inches closer.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "center",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_EKmHHW",
+            "text_jxtrUK"
+          ]
+        }
+      },
+      "block_order": [
+        "group_6AJ3ag"
+      ],
+      "name": "Text Banner",
+      "settings": {
+        "custom_class": "sustainability_text_banner our_story_text_banner",
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-1",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "section_b3c4Mr": {
+      "type": "section",
+      "blocks": {
+        "group_9hfHYA": {
+          "type": "group",
+          "settings": {
+            "custom_class": "our-story_text-img-info",
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_LTMG9B": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "custom_class": "our-story_text-img-info-title",
+                "text": "<h2><strong>Adding fun to a ‘white’ industry</strong></h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_NHrwNY": {
+              "type": "text",
+              "settings": {
+                "custom_class": "our-story_text-img-info-text",
+                "text": "<p>At the core of our brand ethos, is the ability to not take underwear too seriously. It’s underwear after all. We wanted to get in your pants and so we did in the most fashionable manner. Bold colors & fun prints are at the center of everything we do. For an industry that has been plagued by whites & greys we wanted to make sure you felt good on the inside as much as you did on the outside.</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_LTMG9B",
+            "text_NHrwNY"
+          ]
+        },
+        "group_dwKkbB": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "custom_class": "our-story_text-img-img",
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_iXDXkt": {
+              "type": "image",
+              "settings": {
+                "custom_class": "",
+                "image": "shopify://shop_images/Rectangle_3106_9745a6a8-3ecc-4158-ab97-97cdccab4058.png",
+                "link": "",
+                "image_ratio": "square",
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_iXDXkt"
+          ]
+        }
+      },
+      "block_order": [
+        "group_9hfHYA",
+        "group_dwKkbB"
+      ],
+      "name": "t:names.image_with_text",
+      "settings": {
+        "custom_class": "our-story_text-img-sec",
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 96
+      }
+    },
+    "commitment_section_49QqH8": {
+      "type": "commitment-section",
+      "blocks": {
+        "info_kz3TQM": {
+          "type": "info",
+          "settings": {
+            "icon": "shopify://shop_images/feather_720x_1_e29613c5-13f8-4734-81fe-dae8f56a33b6.png",
+            "icon_size": 56,
+            "info_text": "3x SOFTER"
+          }
+        },
+        "info_WRpRK8": {
+          "type": "info",
+          "settings": {
+            "icon": "shopify://shop_images/breathable_300x_bc77ba33-a76d-415f-ac84-283c91a08294.png",
+            "icon_size": 56,
+            "info_text": "SWEATPROOF"
+          }
+        },
+        "info_XEFJX7": {
+          "type": "info",
+          "settings": {
+            "icon": "shopify://shop_images/smiley_300x_36cea19e-798d-4da1-8239-3c577c890cca.png",
+            "icon_size": 56,
+            "info_text": "EXPRESSIVE"
+          }
+        },
+        "info_rCANPQ": {
+          "type": "info",
+          "settings": {
+            "icon": "shopify://shop_images/breathable_26fd572d-8780-4125-bf26-3bc3cb6a8246_300x-1.png",
+            "icon_size": 56,
+            "info_text": "ANTI-ODOR"
+          }
+        }
+      },
+      "block_order": [
+        "info_kz3TQM",
+        "info_WRpRK8",
+        "info_XEFJX7",
+        "info_rCANPQ"
+      ],
+      "name": "Commitment Section",
+      "settings": {
+        "class-name": "our-image-text-space",
+        "section_style": "secondary_style",
+        "left_image": "shopify://shop_images/BEACH-11039_1_400X_6ca6802a-326e-4e88-875d-32b0580167c1.jpg",
+        "overlay": "shopify://shop_images/Rectangle_150X_a1497161-fa40-4b03-ad70-cd93bb8a859d.png",
+        "title": "Comfort for everybooty",
+        "text": "We are changing every day, thanks to all the 3L+ bums we have helped cover so far and all your appreciation but more importantly the critical inputs we have received that constantly keep us pushing to our limits to do better, for you, for the planet and of course for our butts. The journey to making better things in a better way is a long one, and we’re just getting started.",
+        "top_image": "shopify://shop_images/GRADIENT-11369_350X_c46e3c7e-2025-46d4-a72e-27df251de49e.jpg",
+        "bottom_image": "shopify://shop_images/o3_400X_d77b2d97-2193-4022-a2f8-57f1c33e6b5a.png"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_c3NyFN",
+    "section_T69PDz",
+    "section_b3c4Mr",
+    "commitment_section_49QqH8"
+  ]
+}

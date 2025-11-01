@@ -1,0 +1,120 @@
+<script id="rebuy-widget-{{ settings.rebuy_widget_id }}" type="text/template">
+<div class="cart-upsell"
+    v-cloak
+    v-on:click="stopPropagation($event)"
+    v-bind:id="'rebuy-widget-' + id">
+
+    <div
+        class="cart-upsell__wrapper"
+        v-cloak
+        v-bind:class="['widget-display-' + config.display_type, visible ? 'is-visible' : 'is-hidden' ]"
+        v-on:click.self="hide()">
+
+        <div class="rebuy-widget-content">
+            <div class="rebuy-timer" v-if="hasTimer()">
+                <p class="rebuy-timer-title" v-if="config.language.timer_title">
+                    <span v-html="config.language.timer_title"></span> <span class="rebuy-timer-minutes" v-html="config.timer.duration_minutes"></span>:<span class="rebuy-timer-seconds" v-html="config.timer.duration_seconds"></span>
+                </p>
+            </div>
+
+            <h3 class="super-title" v-if="config.language.super_title != ''" v-html="config.language.super_title"></h3>
+
+            <h4 class="cart-upsell__title" v-if="config.language.title != ''" v-html="config.language.title"></h4>
+
+            <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+            <div class="cart-upsell__row swiper-container" js-cart-upsell-slider tabindex="0" role="list">
+                <div class="cart-upsell__list swiper-wrapper">
+                    <cart-product-card
+                        v-for="(product, product_index) in products"
+                        aria-label="product"
+                        class="cart-upsell__item swiper-slide"
+                        role="listitem"
+                    >
+    
+                        <div class="cart-upsell__detail">
+                            <div class="cart-upsell__image">
+                                <img v-bind:loading="product_index > 1 ? 'lazy' : 'eager'" v-bind:src="itemImage(product, product.selected_variant, '400x400')" v-bind:alt="itemImageAlt(product, product.selected_variant)">
+                            </div>
+                            <div class="cart-upsell__content">
+                                <div class="cart-upsell__left">
+                                    <p class="cart-upsell__sub--title" v-html="product.title"></p>
+                                    <div class="cart-upsell__option" js-card-product-variant-label v-html="product.selected_variant.title.split(' / ').at(0)"></div>
+                                    <div class="cart-upsell__price--wrap">
+                                        <div class="cart-upsell__original--price" js-card-product-price v-html="formatMoney(variantPrice(product, product.selected_variant))"></div>
+                                    </div>
+                                </div>
+                                <div class="cart-upsell__right">
+                                    <product-form-component
+                                    data-section-id="cart-drawer"
+                                    :data-product-id="product.id"
+                                    :data-product-url="product.url"
+                                    on:submit="/handleSubmit"
+                                    >
+                                        <div
+                                            class="visually-hidden"
+                                            aria-live="assertive"
+                                            role="status"
+                                            aria-atomic="true"
+                                            ref="liveRegion"
+                                            js-live-region
+                                        ></div>
+                                        <form action="/cart/add" method="post" :id="'product-form-' + product.id" data-type="add-to-cart-form" novalidate="novalidate">
+                                            <input
+                                                type="hidden"
+                                                name="id"
+                                                ref="variantId"
+                                                :value="product.selected_variant.id"
+                                                js-card-product-variant-id
+                                            >
+                                            <div
+                                            class="product-form-buttons spacing-style"
+                                            >
+
+                                            <add-to-cart-component
+                                                ref="addToCartButtonContainer"
+                                            >
+                                                <button
+                                                id="{{ id }}"
+                                                type="submit"
+                                                name="add"
+                                                ref="addToCartButton"
+                                                on:click="/handleClick"
+                                                class="button"
+                                                js-upsell-atc-btn
+                                                >
+                                                <span
+                                                    class="add-to-cart-text"
+                                                >
+                                                    <span class="add-to-cart-text__content">
+                                                        Add
+                                                    </span>
+                                                </span>
+                                                </button>
+                                            </add-to-cart-component>
+                                            </div>
+                                        </form>
+                                    </product-form-component>
+                                </div>
+                            </div>
+                        </div>
+                        <details class="cart-gift-product__variants" v-if="showVariantSelect(product)">
+                            <summary class="variant-option-header">
+                                <span class="selected-option" js-selected-variant-label v-html="product.selected_variant.title.split(' / ').at(0)"></span>
+                                <span class="right-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M12.5 6.5L8 11L3.5 6.5" stroke="black" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </summary>
+                            <ul class="variant-option-list">
+                                <li v-for="variant in product.variants" v-if="variant.inventory_quantity > 0" class="variant-option{% if index == 0 %} is-selected{% endif %}" :on:click="`/updateMasterId/${variant.id}-${variant.title.split(' / ').at(0)}-${formatMoney(variant.price)}`" js-option-value v-html="variant.title.split(' / ').at(0)"></li>
+                            </ul>
+                        </details>
+                    </cart-product-card>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</script>

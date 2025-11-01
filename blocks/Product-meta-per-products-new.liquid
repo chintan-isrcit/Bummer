@@ -1,0 +1,56 @@
+{% assign product = block.settings.product %}
+{%- if product.metafields.custom.product_buy_per_product_item_selections.value != blank -%}
+  <div class="Product_meta_per_products_main_new">
+    <div class="Product_meta_per_products_inner_new">
+      <div class="Product_meta_per_products_loops_new">
+        {%- for product_buy_per_product_item_selections in product.metafields.custom.product_buy_per_product_item_selections.value -%}
+          {%- if product_buy_per_product_item_selections.main_buy_count_number_text.value != blank or product_buy_per_product_item_selections.main_count_total_price_text.value != blank or product_buy_per_product_item_selections.main_per_product_price_text.value != blank -%}
+            <div class="Product_meta_per_products_loops_mainboxs_new">
+              <div class="Product_meta_per_products_loops_innerboxs_new">
+                {%- if product_buy_per_product_item_selections.main_buy_count_number_text.value != blank -%}
+                  <div class="Product_meta_per_products_loops_innerboxs_texts_new">
+                    {{ product_buy_per_product_item_selections.main_buy_count_number_text.value }}
+                  </div>
+                {%- endif -%}
+                {%- if product_buy_per_product_item_selections.main_count_total_price_text.value != blank -%}
+                  <div class="Product_meta_per_products_loops_innerboxs_title_new">
+                    {{ product_buy_per_product_item_selections.main_count_total_price_text.value }}
+                  </div>
+                {%- endif -%}
+                {%- if product_buy_per_product_item_selections.main_per_product_price_text.value != blank -%}
+                  <div class="Product_meta_per_products_loops_innerboxs_infos_new">
+                    {{ product_buy_per_product_item_selections.main_per_product_price_text | metafield_tag }}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Meta Per Products",
+  "class": "Product_meta_per_products_new",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Meta Per Products",
+      "category": "t:categories.product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,190 @@
+{%- doc -%}
+  Renders the cart drawer, a slide-out panel that displays the contents of the cart. It includes the cart icon that acts as a trigger.
+
+  @param {object} [settings] - An object containing theme settings.
+
+  @param {boolean} [settings.auto_open_cart_drawer] - If `true`, the cart drawer opens automatically after an item is
+  added.
+  @param {string} [settings.drawer_color_scheme] - The color scheme for the drawer.
+{%- enddoc -%}
+
+{{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
+<script
+  src="{{ 'cart-drawer.js' | asset_url }}"
+  type="module"
+></script>
+
+<cart-drawer-component
+  class="cart-drawer main-cart-drawer"
+  {{ block.shopify_attributes }}
+  {% if settings.auto_open_cart_drawer %}
+    auto-open
+  {% endif %}
+>
+  <div class="drawer__overlay" js-drawer-overlay></div>
+  <button
+    class="button header-actions__action button-unstyled"
+    on:click="/open"
+    aria-label="{{ 'accessibility.open_cart_drawer' | t }} {{ 'accessibility.cart_count' | t}}: {{ cart.item_count }}"
+  >
+    {% render 'cart-icon-component' %}
+  </button>
+
+  <dialog
+    ref="dialog"
+    class="cart-drawer__dialog dialog-modal dialog-drawer color-{{ settings.drawer_color_scheme }}{% if cart.empty? %} cart-drawer--empty{%endif%}"
+    scroll-lock
+  >
+    <div class="cart-drawer__inner">
+      <cart-items-component
+        class="cart-items-component"
+        data-section-id="{{ section.id }}"
+      >
+        <div
+          class="cart-drawer__header"
+          id="cart-drawer-header"
+        >
+          <span class="cart-drawer__heading h3">
+            Your bag
+          </span>
+
+          <button
+            ref="closeButton"
+            on:click="cart-drawer-component/close"
+            class="button cart-drawer__close-button button-unstyled"
+            aria-label="{{ 'actions.close_dialog' | t }}"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+              <g clip-path="url(#clip0_324_6931)">
+              <path d="M19.0703 5.42896L4.92818 19.5711" stroke="black" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+              <path d="M19.0718 19.5711L4.92969 5.42896" stroke="black" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+              </g>
+              <defs>
+              <clipPath id="clip0_324_6931">
+              <rect width="24" height="24" fill="white" transform="translate(0 0.5)"/>
+              </clipPath>
+              </defs>
+            </svg>
+          </button>
+        </div>
+        {% if settings.announcement_bar_text != blank %}
+          {% if settings.announcement_bar_text contains "[delivery date]" and settings.delivery_date > 0 %}
+            {% assign delivery_within_date = 86400 | times: settings.delivery_date %}
+            {% assign delivery_date = 'now' | date: "%s" | plus: 259200 | date: "%B %e" %}
+
+            {% assign base_timestamp = 'now' | date: "%s" | plus: delivery_within_date %}
+            {%- assign weekday = base_timestamp | date: "%w" -%} 
+
+            {%- if weekday == '0' -%}
+              {%- assign base_timestamp = base_timestamp | plus: 86400 -%} 
+            {%- endif -%}
+            {% assign delivery_date = base_timestamp | date: "%B %e" %}
+
+            <div class="drawer-announcement-bar">
+              <p class="drawer-announcement-text">{{ settings.announcement_bar_text | replace: "[delivery date]", delivery_date }}</p>
+            </div>
+          {% else %}
+            <div class="drawer-announcement-bar">
+              <p class="drawer-announcement-text">{{ settings.announcement_bar_text }}</p>
+            </div>
+          {% endif %}
+        {% endif %}
+        {% render 'cart-progress-bar', sectionId: section.id %}
+        {%- if cart.empty? -%}
+
+          <div
+            class="cart-drawer__content motion-reduce"
+            aria-label="{{ 'accessibility.cart' | t }}"
+          >
+
+            <div class="cart-drawer__items">
+              {% render 'cart-products' %}
+              {% render 'cart-upsell' %}
+            </div>
+          </div>
+        {%- else -%}
+
+          <div
+            class="cart-drawer__content motion-reduce"
+            aria-label="{{ 'accessibility.cart' | t }}"
+            style="--header-height: 60px;"
+          >
+            <scroll-hint
+              class="cart-drawer__items"
+            >
+              {% render 'cart-product-gift', section_id : section.id %}
+              {% render 'cart-products' %}
+              {% render 'cart-upsell' %}
+            </scroll-hint>
+
+            <div
+              class="cart-drawer__summary"
+            >
+              {% render 'cart-summary' %}
+            </div>
+          </div>
+        {%- endif -%}
+      </cart-items-component>
+    </div>
+  </dialog>
+</cart-drawer-component>
+
+{% stylesheet %}
+  .cart-items-component {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-drawer__heading .cart-bubble {
+    width: fit-content;
+    border-radius: var(--style-border-radius-buttons-primary);
+    aspect-ratio: auto;
+    padding: var(--cart-padding);
+  }
+
+  .cart-drawer__heading .cart-bubble[data-maintain-ratio] {
+    aspect-ratio: 1;
+    min-width: 26px;
+  }
+
+  .cart-drawer__header {
+    background-color: var(--color-background);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--cart-drawer-padding);
+    border-bottom: var(--style-border-width) solid none;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    @media screen and (min-width: 750px) {
+      padding: var(--cart-drawer-padding-desktop);
+    }
+  }
+
+  .cart-drawer__dialog {
+    overflow: hidden;
+  }
+
+  .cart-drawer__inner {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .cart-drawer__content {
+    height: calc(100% - var(--header-height));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-drawer__summary {
+    background-color: var(--color-background);
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+{% endstylesheet %}

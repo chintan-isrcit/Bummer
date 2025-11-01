@@ -1,0 +1,99 @@
+{%- if product_faq_accordion_item_selections.main_common_custom_heading_text.value != blank or product_faq_accordion_item_selections.main_faq_accordion_select_lists.value != blank or product_faq_accordion_item_selections.main_desktop_image_or_video_block.value != blank or product_faq_accordion_item_selections.main_mobile_image_or_video_block.value != blank -%}
+  <div class="Product_object_accordions_main_new" style="background: {{ section.settings.main_background_color }};">
+    <div class="page-width">
+      <div class="Product_object_accordions_inner_new">
+        <div class="Product_object_accordions_detail_new">
+          {%- if product_faq_accordion_item_selections.main_common_custom_heading_text.value != blank or product_faq_accordion_item_selections.main_faq_accordion_select_lists.value != blank -%}
+            <div class="Product_object_accordions_detail_leftside_new">
+              {%- if product_faq_accordion_item_selections.main_common_custom_heading_text.value != blank -%}
+                <div class="Common_large_title_new Product_object_accordions_detail_leftside_title_new">
+                  <{{ section.settings.main_heading_size }}>
+                     {{ product_faq_accordion_item_selections.main_common_custom_heading_text.value }}
+                  </{{ section.settings.main_heading_size }}>
+                </div>
+              {%- endif -%}
+              {%- if product_faq_accordion_item_selections.main_faq_accordion_select_lists.value != blank -%}
+                <div class="Product_object_accordions_detail_leftside_loops_new">
+                  <div class="accordion">
+                    <ul class="list-unstyled">
+                      {%- for main_faq_accordion_select_lists in product_faq_accordion_item_selections.main_faq_accordion_select_lists.value -%}
+                        {%- if main_faq_accordion_select_lists.main_question_text.value != blank and main_faq_accordion_select_lists.main_answer_text.value != blank -%}
+                          <li{% if forloop.first %} class="open"{% endif %}>
+                            {%- if main_faq_accordion_select_lists.main_question_text.value != blank -%}
+                              <div class="question">
+                                {% comment %} {{ main_faq_accordion_select_lists.main_question_text.value }} {% endcomment %}
+                                <h3>{{ main_faq_accordion_select_lists.main_question_text.value }}</h3>
+                              </div>
+                            {%- endif -%}
+                            {%- if main_faq_accordion_select_lists.main_answer_text.value != blank -%}
+                              <div class="answer"{% if forloop.first %} style="display: block;"{% endif %}>
+                                {{ main_faq_accordion_select_lists.main_answer_text | metafield_tag }}
+                              </div>
+                            {%- endif -%}
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if product_faq_accordion_item_selections.main_desktop_image_or_video_block.value != blank and product_faq_accordion_item_selections.main_mobile_image_or_video_block.value != blank -%}
+            <div class="Product_object_accordions_detail_rightside_new">
+              {%- if product_faq_accordion_item_selections.main_desktop_image_or_video_block.value != blank and product_faq_accordion_item_selections.main_mobile_image_or_video_block.value != blank -%}
+                {%- if product_faq_accordion_item_selections.main_desktop_image_or_video_block.value != blank -%}
+                  {%- if product_faq_accordion_item_selections.main_desktop_image_or_video_block.value contains "files" -%}
+                    <div class="Product_object_accordions_detail_rightside_media_new Desktop_only_new">
+                      {{
+                        product_faq_accordion_item_selections.main_desktop_image_or_video_block.value | 
+                        image_url: width: img.width | 
+                        image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                        fetchpriority: 'low', 
+                        class: 'Static_image_new'
+                      }}
+                    </div>
+                  {%- else -%}
+                    <div class="Product_object_accordions_detail_rightside_media_new Desktop_only_new">
+                      {{ product_faq_accordion_item_selections.main_desktop_image_or_video_block.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+                {%- if product_faq_accordion_item_selections.main_mobile_image_or_video_block.value != blank -%}
+                  {%- if product_faq_accordion_item_selections.main_mobile_image_or_video_block.value contains "files" -%}
+                    <div class="Product_object_accordions_detail_rightside_media_new Mobile_only_new">
+                      {{
+                        product_faq_accordion_item_selections.main_mobile_image_or_video_block.value | 
+                        image_url: width: img.width | 
+                        image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                        fetchpriority: 'low', 
+                        class: 'Static_image_new'
+                      }}
+                    </div>
+                  {%- else -%}
+                    <div class="Product_object_accordions_detail_rightside_media_new Mobile_only_new">
+                      {{ product_faq_accordion_item_selections.main_mobile_image_or_video_block.value | video_tag: class:'Static_video_new', image_size: 'master', controls: false, autoplay: true, loop: true }}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+              {%- if product_faq_accordion_item_selections.main_common_custom_icon_image.value != blank -%}
+                {%- if product_faq_accordion_item_selections.main_common_custom_icon_image.value contains "files" -%}
+                  <div class="Product_object_accordions_detail_rightside_image_new">
+                    {{
+                      product_faq_accordion_item_selections.main_common_custom_icon_image.value | 
+                      image_url: width: img.width | 
+                      image_tag: widths: '750, 900, 1080, 1296, 1512, 1728, 1944, 2048', 
+                      fetchpriority: 'auto', 
+                      class:'Static_image_new'
+                    }}
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

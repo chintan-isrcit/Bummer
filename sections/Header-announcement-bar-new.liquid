@@ -1,0 +1,95 @@
+{%- if section.blocks.size > 0 -%}
+  <style>
+    @media(min-width:0px) and (max-width:989px){
+      .menu-drawer{ height: calc(var(--drawer-height) - 95px); top: 95px; }
+      .menu-drawer__backdrop{ top: 95px; }
+      [data-scroll-direction="up"] .menu-drawer{ height: calc(var(--drawer-height) - 61px); top: 61px; }
+      [data-scroll-direction="up"] .menu-drawer__backdrop{ top: 61px; }
+    }
+  </style>
+  <div class="Header_announcement_bar_main_new" style="background: {{ section.settings.main_back_color }}; color: {{ section.settings.main_text_color }};">
+    <div class="Header_announcement_bar_inner_new">
+      <div class="Header_announcement_bar_loops_new">
+        <div class="swiper{% if section.blocks.size > 1 %} Header_announcement_bar_slider{% endif %}">
+          <div class="swiper-wrapper">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.title != blank -%}
+                <div class="swiper-slide Header_announcement_bar_loops_mainboxs_new">
+                  {%- if block.settings.links != blank -%}
+                    <a href="{{ block.settings.links }}">
+                  {%- endif -%}
+                      <div class="Header_announcement_bar_loops_innerboxs_new">
+                        <span>{{ block.settings.title }}</span>{% if block.settings.arrow == true %}<svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.22729 7.77273C0.825633 7.77273 0.500022 8.09834 0.500022 8.5C0.500022 8.90166 0.825633 9.22727 1.22729 9.22727V7.77273ZM16.287 9.01426C16.571 8.73024 16.571 8.26976 16.287 7.98574L11.6587 3.35741C11.3747 3.07339 10.9142 3.07339 10.6302 3.35741C10.3461 3.64142 10.3461 4.10191 10.6302 4.38592L14.7442 8.5L10.6302 12.6141C10.3461 12.8981 10.3461 13.3586 10.6302 13.6426C10.9142 13.9266 11.3747 13.9266 11.6587 13.6426L16.287 9.01426ZM1.22729 8.5V9.22727H15.7728V8.5V7.77273H1.22729V8.5Z" fill="{{ section.settings.main_text_color }}"/></svg>{% endif %}
+                      </div>
+                  {%- if block.settings.links != blank -%}
+                    </a>
+                  {%- endif -%}
+                </div>  
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}  
+
+{% schema %}
+  {
+    "name": "Header Announcement Bar",
+    "class": "Header_announcement_bar_new",
+    "settings": [
+      {
+        "type": "color",
+        "id": "main_back_color",
+        "label": "Add Main Background Color",
+        "default": "#F3C500"
+      },
+      {
+        "type": "color",
+        "id": "main_text_color",
+        "label": "Add Main Text Color",
+        "default": "#000000"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "information",
+        "name": "Information",
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "arrow",
+            "label": "Add Main Arrow Icon Display",
+            "default": false
+          },
+          {
+            "type": "textarea",
+            "id": "title",
+            "label": "Add Main Redirect Text",
+            "default": "₹400 off orders above ₹1799 with code <strong>NEW400</strong>",
+            "info": "For EX: ₹400 off orders above ₹1799 with code <strong>NEW400</strong> ETC..."
+          },
+          {
+            "type": "url",
+            "id": "links",
+            "label": "Add Main Redirect Link"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Header Announcement Bar",
+        "blocks": [
+          {
+            "type": "information"
+          },
+          {
+            "type": "information"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,74 @@
+{% assign product = block.settings.product %}
+<div class="Product_top_custom_title_main_new">
+  <div class="Product_top_custom_title_inner_new">
+    <div class="Product_top_custom_title_texts_new">
+      <{{ block.settings.main_heading_size }}>
+        {{ product.title }}
+      </{{ block.settings.main_heading_size }}>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Top Custom Title",
+  "class": "Product_top_custom_title_new",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "select",
+      "id": "main_heading_size",
+      "label": "Select Main Heading Size",
+      "default": "h1",
+      "options": [
+        {
+          "label": "H1",
+          "value": "h1"
+        },
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        },
+        {
+          "label": "H5",
+          "value": "h5"
+        },
+        {
+          "label": "H6",
+          "value": "h6"
+        },
+        {
+          "label": "P",
+          "value": "p"
+        },
+        {
+          "label": "Span",
+          "value": "span"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Top Custom Title",
+      "category": "t:categories.product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
+    }
+  ]
+}
+{% endschema %}

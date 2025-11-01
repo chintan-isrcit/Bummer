@@ -1,0 +1,179 @@
+{% liquid
+  assign max_items = section.settings.max_products
+
+  if section.settings.collection != blank and shop.products_count != 0
+    assign section_products = section.settings.collection.products
+    assign max_items = section_products.size | at_most: section.settings.max_products
+  endif
+%}
+<div class="Index_featured_collection_main_new">
+  <div class="Index_featured_collection_inner_new">    
+    {%- if section.settings.main_heading_text != blank or section.settings.main_details_text != blank -%}
+      <div class="Index_featured_collection_mainboths_new">
+        <div class="page-width">
+          <div class="Index_featured_collection_innerboths_new">
+            {%- if section.settings.main_heading_text != blank -%}
+              <div class="Index_featured_collection_innerboths_maintitle_new">
+                <div class="Common_small_title_new Index_featured_collection_innerboths_innertitle_new">
+                  <{{ section.settings.main_heading_size }}>
+                     {{ section.settings.main_heading_text }}
+                  </{{ section.settings.main_heading_size }}>
+                </div>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.main_details_text != blank -%}
+              <div class="Index_featured_collection_innerboths_maininfos_new">
+                <div class="Index_featured_collection_innerboths_innerinfos_new">
+                  {{ section.settings.main_details_text }}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {% capture list_items %}
+      {% for i in (1..max_items) %}
+        {% if section_products.size > 0 %}
+          {% assign index = forloop.index0 %}
+          {% assign product = section_products[index] %}
+        {% else %}
+          {% assign product = null %}
+        {% endif %}
+        <div
+          class="resource-list__item swiper-slide Product_grid_item_main_new"
+        >
+          {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product %}
+        </div>
+  
+        {% unless forloop.last %}
+          <!--@list/split-->
+        {% endunless %}
+  
+      {% endfor %}
+    {% endcapture %}
+
+    {% liquid
+      # Create an array from the list items to be used for different layout types
+      assign list_items_array = list_items | strip | split: '<!--@list/split-->'
+    %}
+    
+    <div
+      class="resource-list resource-list--{{ section.id }} {{ classes }} Index_featured_collection_loops_new page-width"
+      style="{{ styles }}"
+    >
+      <div class="swiper Index_featured_collection_slider">
+        <div class="swiper-wrapper">
+          {{ list_items_array }}
+        </div>
+        <div class="swiper-button-prev"><svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 12.7744C20 13.1541 19.7178 13.4678 19.3518 13.5175L19.25 13.5244L6.066 13.5238L10.829 18.2673C11.1225 18.5595 11.1235 19.0344 10.8313 19.3279C10.5656 19.5948 10.149 19.6199 9.85489 19.4027L9.77061 19.3302L3.72061 13.3062C3.68192 13.2677 3.64832 13.226 3.61979 13.182C3.61174 13.1687 3.60354 13.1552 3.59576 13.1413C3.58861 13.1295 3.58215 13.1172 3.57606 13.1047C3.56759 13.0866 3.55932 13.0679 3.55181 13.0488C3.5457 13.0341 3.54061 13.0198 3.53596 13.0053C3.53043 12.9875 3.52506 12.9684 3.52045 12.949C3.51701 12.9355 3.51429 12.9225 3.51192 12.9094C3.50859 12.89 3.50575 12.8699 3.50372 12.8496C3.50197 12.834 3.50092 12.8187 3.50034 12.8033C3.50019 12.7939 3.5 12.7842 3.5 12.7744L3.50038 12.7453C3.50095 12.7306 3.50196 12.7159 3.50339 12.7012L3.5 12.7744C3.5 12.727 3.50438 12.6807 3.51277 12.6358C3.51471 12.6251 3.51703 12.6141 3.51959 12.6031C3.52492 12.5806 3.53108 12.5588 3.53817 12.5375C3.54165 12.5269 3.5457 12.5156 3.55003 12.5044C3.5588 12.4818 3.56833 12.4603 3.5788 12.4393C3.58367 12.4295 3.58912 12.4192 3.59484 12.4089C3.60421 12.3923 3.61386 12.3765 3.62407 12.361C3.63128 12.3501 3.63925 12.3387 3.64758 12.3276L3.65407 12.3189C3.67428 12.2925 3.6962 12.2675 3.71967 12.244L3.72057 12.2433L9.77057 6.21833C10.0641 5.92604 10.5389 5.92703 10.8312 6.22052C11.0969 6.48734 11.1203 6.90406 10.9018 7.19721L10.829 7.28118L6.068 12.0238L19.25 12.0244C19.6642 12.0244 20 12.3601 20 12.7744Z" fill="black"/></svg></div>
+        <div class="swiper-button-next"><svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.7744C4 13.1541 4.28215 13.4678 4.64823 13.5175L4.75 13.5244L17.934 13.5238L13.171 18.2673C12.8775 18.5595 12.8765 19.0344 13.1687 19.3279C13.4344 19.5948 13.851 19.6199 14.1451 19.4027L14.2294 19.3302L20.2794 13.3062C20.3181 13.2677 20.3517 13.226 20.3802 13.182C20.3883 13.1687 20.3965 13.1552 20.4042 13.1413C20.4114 13.1295 20.4178 13.1172 20.4239 13.1047C20.4324 13.0866 20.4407 13.0679 20.4482 13.0488C20.4543 13.0341 20.4594 13.0198 20.464 13.0053C20.4696 12.9875 20.4749 12.9684 20.4796 12.949C20.483 12.9355 20.4857 12.9225 20.4881 12.9094C20.4914 12.89 20.4943 12.8699 20.4963 12.8496C20.498 12.834 20.4991 12.8187 20.4997 12.8033C20.4998 12.7939 20.5 12.7842 20.5 12.7744L20.4996 12.7453C20.4991 12.7306 20.498 12.7159 20.4966 12.7012L20.5 12.7744C20.5 12.727 20.4956 12.6807 20.4872 12.6358C20.4853 12.6251 20.483 12.6141 20.4804 12.6031C20.4751 12.5806 20.4689 12.5588 20.4618 12.5375C20.4584 12.5269 20.4543 12.5156 20.45 12.5044C20.4412 12.4818 20.4317 12.4603 20.4212 12.4393C20.4163 12.4295 20.4109 12.4192 20.4052 12.4089C20.3958 12.3923 20.3861 12.3765 20.3759 12.361C20.3687 12.3501 20.3607 12.3387 20.3524 12.3276L20.3459 12.3189C20.3257 12.2925 20.3038 12.2675 20.2803 12.244L20.2794 12.2433L14.2294 6.21833C13.9359 5.92604 13.4611 5.92703 13.1688 6.22052C12.9031 6.48734 12.8797 6.90406 13.0982 7.19721L13.171 7.28118L17.932 12.0238L4.75 12.0244C4.33579 12.0244 4 12.3601 4 12.7744Z" fill="black"/></svg></div>
+      </div>    
+    </div>
+    <div
+      class="section-resource-list__content"
+      style="--horizontal-alignment: {{ section.settings.horizontal_alignment }};"
+    >
+      {%- content_for 'blocks' -%}
+    </div>          
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Index Featured Collection",
+  "class": "ui-test-product-list Index_featured_collection_new",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_divider"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "main_heading_size",
+      "label": "Select Main Heading Size",
+      "default": "h2",
+      "options": [
+        {
+          "label": "H1",
+          "value": "h1"
+        },
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        },
+        {
+          "label": "H5",
+          "value": "h5"
+        },
+        {
+          "label": "H6",
+          "value": "h6"
+        },
+        {
+          "label": "P",
+          "value": "p"
+        },
+        {
+          "label": "Span",
+          "value": "span"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "main_heading_text",
+      "label": "Add Main Heading Text",
+      "default": "PureBreeze™ Black Essentials"
+    },
+    {
+      "type": "richtext",
+      "id": "main_details_text",
+      "label": "Add Main Details Text",
+      "default": "<p>Pack of 2 starting ₹749</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:settings.collection"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "t:settings.product_count",
+      "min": 1,
+      "max": 16,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Index Featured Collection",
+      "settings": {
+        "collection": "",
+        "max_products": 8
+      }
+    }
+  ]
+}
+{% endschema %}

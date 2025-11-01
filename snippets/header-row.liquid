@@ -1,0 +1,89 @@
+{%- liquid
+  assign order = order | split: ','
+  assign left = ''
+  assign center = ''
+  assign right = ''
+
+  if first != blank
+    assign left = 'first '
+  endif
+
+  for item in order
+    assign column_key = item | append: '_position'
+    assign row_key = item | append: '_row'
+    assign item_row = settings[row_key] | default: 'top'
+    assign item_column = settings[column_key] | default: 'left'
+
+    case item
+      when 'actions':
+        assign item_column = 'right'
+    endcase
+
+    if item_row == row
+      case item_column
+        when 'left'
+          assign left = left | append: item | append: ' '
+        when 'center'
+          assign center = center | append: item | append: ' '
+        else
+          assign right = right | append: item | append: ' '
+      endcase
+    endif
+  endfor
+
+  assign columns = 'left,center,right' | split: ','
+-%}
+
+{%- for column in columns -%}
+  {%- capture items_for_column -%}
+    {% case column %}
+      {% when 'left' %}
+        {{ left }}
+      {% when 'center' %}
+        {{ center }}
+      {% else %}
+        {{ right }}
+    {% endcase %}
+  {%- endcapture -%}
+
+  {%- assign items_array = items_for_column | strip | split: ' ' | compact -%}
+
+  {%- if items_array.size > 0 -%}
+    <div
+      class="header__column header__column--{{ column }}"
+      data-testid="header-{{ row }}-{{ column }}"
+    >
+      {% for key in items_array %}
+        {% unless key == blank %}
+          {% case key %}
+            {% when 'first' %}
+              {{ first }}
+            {% when 'logo' %}
+              {{ logo }}
+            {% when 'menu' %}
+              {{ menu }}
+            {% when 'right_menu' %}
+              {{ right_menu }}
+            {% when 'localization' %}
+              {{ localization }}
+            {% when 'whatsapp' %}
+              {% if section.settings.whatsapp_link != blank %}
+                <a href="{{ section.settings.whatsapp_link }}" class="header-actions__action header__icon--wp" target="_blank">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.0022 1.5C6.2022 1.5 1.5 6.2022 1.5 12.0022C1.5 14.1242 2.13099 16.1036 3.21579 17.7546L1.86304 22.3358L6.62142 21.0176C8.19459 21.9598 10.0357 22.5 12.0022 22.5C17.8021 22.5 22.5043 17.7978 22.5043 11.9978C22.5043 6.2022 17.8021 1.5 12.0022 1.5Z" fill="#00A82D"/>
+                    <path d="M17.7714 14.8846C17.7584 14.7463 17.6763 14.6253 17.551 14.5691C16.7039 14.1802 15.8525 13.7912 15.0054 13.4022C14.9103 13.359 14.7936 13.3806 14.7245 13.4627L13.5748 14.7593C13.4841 14.863 13.3415 14.8976 13.2161 14.8457C12.6197 14.5994 11.8158 14.1845 11.0033 13.4843C10.0309 12.6502 9.46041 11.7556 9.14059 11.1721C9.3005 11.0641 9.73701 10.7399 9.9315 10.1392C9.9315 10.1349 9.93582 10.1306 9.93582 10.1306C10.0568 9.75888 10.0309 9.35694 9.89692 8.98958C9.66786 8.3802 9.20974 7.20032 9.03255 7.01881C9.00229 6.98855 8.96772 6.9583 8.96772 6.9583C8.83806 6.84161 8.66951 6.77678 8.49231 6.76814C8.43181 6.76381 8.36698 6.76381 8.29783 6.76381C8.09902 6.75949 7.92183 6.75949 7.79217 6.77678C7.42481 6.82864 7.15685 7.07499 6.9883 7.28244C6.78517 7.52879 6.54315 7.89615 6.38324 8.3802C6.37027 8.42342 6.35731 8.46231 6.34434 8.50553C6.16714 9.11924 6.20172 9.77616 6.41349 10.3812C6.6123 10.9474 6.90186 11.6216 7.33837 12.3347C8.07741 13.5492 8.88128 14.3012 9.42584 14.7982C10.0395 15.3644 10.8002 16.0602 12.006 16.6393C13.121 17.1752 14.1324 17.374 14.8109 17.4561C15.0875 17.4821 15.5975 17.4864 16.1809 17.266C16.4489 17.1623 16.6736 17.0369 16.8551 16.9029C17.3349 16.5615 17.672 16.0472 17.7584 15.4681C17.7584 15.4638 17.7584 15.4594 17.7584 15.4551C17.7887 15.2347 17.7843 15.0445 17.7714 14.8846Z" fill="white"/>
+                  </svg>
+                </a>
+              {% endif %}
+            {% when 'search' %}
+              {{ search }}
+            {% when 'mobile_search' %}
+              {{ mobile_search }}
+            {% when 'actions' %}
+              {{ actions }}
+          {% endcase %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+  {%- endif -%}
+{%- endfor -%}

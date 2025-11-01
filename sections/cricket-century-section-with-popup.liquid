@@ -1,0 +1,189 @@
+{{ 'cricket-century-section-with-popup.css' | asset_url | stylesheet_tag }}
+<section class="century-section">
+  <div class="page-width">
+    {% if section.settings.heading != blank %}
+    <{{  section.settings.heading_size}} class="century-heading">{{ section.settings.heading }}</{{ section.settings.heading_size }}>
+    {% endif %}
+    {% if section.settings.button_label != blank %}
+    <button class="century-btn" id="openPopup">{{ section.settings.button_label }}</button>
+    {% endif %}
+    <p class="century-subtext">{{ section.settings.subtext }}</p>
+  </div>
+</section>
+
+<!-- Popup Modal -->
+{% if section.settings.button_label != blank %}
+<div id="popupModal" class="popup-overlay">
+  <div class="popup-content">
+    <span class="popup-close">
+      <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12.5" cy="12.5" r="12.5" fill="#D9D9D9"/>
+        <path d="M13.3888 11.9L18.1988 19H15.9988L12.2188 13.31L8.45883 19H6.38883L11.0988 11.9L6.84883 5.8H9.00883L12.2688 10.57L15.4988 5.8H17.5888L13.3888 11.9Z" fill="white"/>
+      </svg>
+    </span>
+    {% comment %} <h2>{{ section.settings.popup_title }}</h2> {% endcomment %}
+    <p class="popup-title">{{ section.settings.popup_title }}</p>
+    <div class="popup-text">{{ section.settings.popup_text }}</div>
+    <div class="popup-button-bg">
+      {% if section.settings.email_link != blank %}
+        <a href="{{ section.settings.email_link }}" class="popup-btn email-btn" target="_blank">
+        {% if section.settings.email_icon == blank %}
+        {{ section.settings.email_label }}
+        {% else %}
+         <img src="{{ section.settings.email_icon | image_url: width: 2000 }}" alt="" />   
+        {% endif %}
+        </a>
+        {% endif %}
+        {% if section.settings.email_link != blank and section.settings.whatsapp_link != blank %}
+        <div class="popup-or">or</div>
+        {% endif %}
+        {% if section.settings.whatsapp_link != blank %}
+        <a href="{{ section.settings.whatsapp_link }}" class="popup-btn whatsapp-btn" target="_blank">
+            {% if section.settings.whatsapp_icon == blank %}
+                {{ section.settings.whatsapp_label }}
+            {% else %}
+                <img src="{{ section.settings.whatsapp_icon | image_url: width: 2000 }}" alt="" />   
+            {% endif %}
+        </a>
+        {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var popup = document.getElementById("popupModal");
+  var btn = document.getElementById("openPopup");
+  var closeBtn = document.querySelector(".popup-close");
+
+  btn.addEventListener("click", function() {
+    popup.style.display = "flex";
+  });
+
+  closeBtn.addEventListener("click", function() {
+    popup.style.display = "none";
+  });
+
+  window.addEventListener("click", function(e) {
+    if (e.target == popup) {
+      popup.style.display = "none";
+    }
+  });
+});
+</script>
+
+
+{% schema %}
+{
+  "name": "Cricket Popup Block",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Inspired by cricket's greatest milestone, this pack lets you raise your bat with confidence. Because no one ever hit a hundred wearing tight, scratchy undies."
+    },
+    {
+        "type": "select",
+        "id": "heading_size",
+        "label": "Select Heading Size",
+        "default": "h2",
+        "options": [
+          {
+            "label": "h1",
+            "value": "h1"
+          },
+          {
+            "label": "h2",
+            "value": "h2"
+          },
+          {
+            "label": "h3",
+            "value": "h3"
+          },
+          {
+            "label": "h4",
+            "value": "h4"
+          },
+          {
+            "label": "h5",
+            "value": "h5"
+          },
+          {
+            "label": "h6",
+            "value": "h6"
+          },
+          {
+            "label": "p",
+            "value": "p"
+          },
+          {
+            "label": "span",
+            "value": "span"
+          }
+        ]
+      },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Main Button Label",
+      "default": "BUILD YOUR CENTURY NOW"
+    },
+    {
+      "type": "text",
+      "id": "popup_title",
+      "label": "Popup Title",
+      "default": "Choose your option"
+    },
+    {
+      "type": "richtext",
+      "id": "popup_text",
+      "label": "Popup text"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_label",
+      "label": "WhatsApp Button Label",
+      "default": "Continue with WhatsApp"
+    },
+    {
+        "type": "image_picker",
+        "id": "whatsapp_icon",
+        "label": "Whatsapp Icon",
+    },
+    {
+      "type": "url",
+      "id": "whatsapp_link",
+      "label": "WhatsApp Link",
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email Button Label",
+      "default": "Continue with Email"
+    },
+    {
+        "type": "image_picker",
+        "id": "email_icon",
+        "label": "Email Icon",
+    },
+    {
+      "type": "url",
+      "id": "email_link",
+      "label": "Email Link",
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Bottom Text",
+      "default": "Not ready to hit a century yet?"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cricket Popup Block"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+/* contact page css */
+.mobile-space-richtext .custom-section-content { padding-left: 20px; padding-right: 20px; }
+.mobile-space-richtext .text-block > * {line-height:1.1;}
+.reach_us_2_col_section .custom-section-content { border-left: 0; border-right: 0; }
+.reach_us_2_col_section .section-content-wrapper { align-items: unset; }
+.reach_us_2_col_section .reach_us_image_container { border-left: 0; border-top: 0; border-bottom: 0; }
+.reach_us_2_col_section .reach_us_content_container { max-width: 615px; }
+.reach_us_2_col_section .icon-block { gap: 17px; align-items: start; }
+.reach_us_2_col_section .icon-block a { display: flex; gap: 17px; align-items: start; }
+.reach_us_2_col_section .icon-block a .text-with-icon { text-decoration: underline; color: #0000EE; }
+.reach_us_2_col_section .icon-block img { padding-top: 4px; }
+.reach_us_2_col_section .Common_large_info { text-wrap: unset !Important; }
+.reach_us_2_col_section .Common_large_info * { line-height: 110%; letter-spacing: 0.04rem; }
+.reach_us_2_col_section .custom-section-content.border_width_2 .overlay { left: 0; width: 100%; }
+.contact_form_section .custom-section-content { max-width: 945px; width: 100%; margin: 0 auto; }
+.contact_form_section .Common_info a { text-decoration: none; }
+.contact_form_section .contact-form__form { gap: 8px; }
+.contact_form_section .contact-form__form-row { gap: 20px; }
+.contact_form_section .contact-form__input[type= "tel"], .contact_form_section .contact-form__field:has(.contact-form__input[type= "tel"]) { display: none; }
+.contact_form_section .contact-form__input { padding: 15px; color: #000; font-family: paralucent; font-size: 16px; font-weight: 500; line-height: 140%; border: 2px solid #000; border-radius: 4px; height: 56px; }
+.contact_form_section .contact-form__input::placeholder { opacity: 0; color: #000 !Important; text-transform: uppercase; }
+.contact_form_section .contact-form__input:focus-visible { outline: 0; outline-offset: 0; }
+.contact_form_section .contact-form__input--textarea { min-height: 140px; }
+.contact_form_section .contact-form__field { width: 100%; position: relative; }
+.contact_form_section .contact-form__field label { transition: all ease 0.3s; position: absolute; top: 17px; left: 17px; color: #000; font-family: paralucent; font-size: 16px; font-weight: 500; line-height: 140%; text-transform: uppercase; }
+.contact_form_section .contact-form__field:has(.contact-form__input:focus) label { font-size: 10px; top: 5px; }
+.contact_form_section .contact-form__input:focus, .contact_form_section .contact-form__input:not(:placeholder-shown) { padding-top: 20px; }
+.contact_form_section .contact-form__field:has(.contact-form__input:not(:placeholder-shown)) label { font-size: 10px; top: 5px; }
+
+.template-reviews .shopify-app-block, .template-product .shopify-app-block { width: 100%; }
+.junip-product-review-container { max-width: 1328px !important; padding-left: 0 !important; padding-right: 0 !important; }
+.junip-btn { font-family: var(--font-paragraph--family) !important; letter-spacing: 0px !important; font-size: 16px !important; line-height: 23px !important; padding: 16px 24px !important; min-width: 286px !important; border: 1px solid #000 !important; font-weight: 500 !important; }
+
+.faq_container { max-width: 940px; width: 100%; margin: 0 auto; }
+.faq_container .accordion .details__header { padding: 24px 0; }
+.faq_container .details__header h3 { margin: 0; color: #000; font-family: paralucent; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: 0; padding-right: 20px; max-width: unset; }
+.faq_container .details-content p { font-family: var(--font-paralucent-text-family); color: #000;  font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: 0; margin: 0 0 12px; max-width: 860px; }
+.faq_container .details-content { padding: 0 0 24px; }
+
+.blog-post-content { max-width: 940px; }
+.blog-post-content p, .blog-post-content li { font-family: var(--font-paralucent-text-family); color: #000;  font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+
+.returnprime .text__wrapper .info__text{ font-family: var(--font-paralucent-text-family) !important; }
+
+.page-width-content rte-formatter p, .page-width-content rte-formatter li, .shopify-policy__body p, .shopify-policy__body li { font-family: var(--font-paralucent-text-family); }
+
+@media (max-width: 1280px){
+
+  /* contact page css */
+  .reach_us_2_col_section .reach_us_content_container { padding: 20px 40px; }
+  .reach_us_2_col_section .Common_large_info * { font-size: 17px; }
+}
+
+@media (max-width: 989px){
+
+  /* contact page css */
+  .reach_us_2_col_section .reach_us_content_container { padding: 20px 18px 20px 20px; }
+  .reach_us_2_col_section .Common_large_title_new { padding-bottom: 0; }
+  .reach_us_2_col_section .Common_large_info * { font-size: 14px; }
+  .reach_us_2_col_section .Common_large_info .layout-panel-flex--column { gap: 15px; }
+  .reach_us_2_col_section .icon-block, .reach_us_2_col_section .icon-block a { gap: 11px; }
+  .reach_us_2_col_section .icon-block img { padding-top: 2px; width: 13px !Important; min-width: 13px !Important; }
+  .reach_us_2_col_section rte-formatter.Common_large_info { padding-left: 25px; }
+
+  .faq_title_container .section-content-wrapper { padding-top: 56px; }
+  .faq_container_last .section-content-wrapper { padding-bottom: 56px; }
+
+}
+
+@media (max-width: 749px){
+
+  /* contact page css */
+  .mobile-space-richtext .section-content-wrapper { padding: 40px 0; gap: 12px; }
+  .mobile-space-richtext .Common_large_title_new * { font-size: 24px; }
+  .reach_us_2_col_section .reach_us_image_container { border-right: 0; border-bottom: solid; }
+  .reach_us_2_col_section .reach_us_content_container { padding: 32px 20px 42px; }
+  .reach_us_2_col_section .Common_large_title_new { padding-bottom: 0; }
+  .reach_us_2_col_section .Common_large_title_new * { font-size: 24px; }
+  .reach_us_2_col_section .icon-block, .reach_us_2_col_section .icon-block a { gap: 14px; }
+  .reach_us_2_col_section .icon-block img { padding-top: 0px; width: 22px !Important; min-width: 22px !Important; }
+  .reach_us_2_col_section rte-formatter.Common_large_info { padding-left: 34px; text-wrap: unset; } 
+  .contact_form_section .section-content-wrapper { padding: 40px 0; gap: 12px; }
+  .contact_form_section .Common_large_title_new { padding-bottom: 8px; }
+  .contact_form_section .Common_large_title_new * { font-size: 24px; }
+  .contact_form_section .contact-form__form-row { gap: 8px; }
+
+  .faq_title_container .section-content-wrapper { padding-top: 40px; }
+  .faq_container_last .section-content-wrapper { padding-bottom: 40px; }
+  .faq_title_container .Common_large_title_new { padding-bottom: 32px; }
+  .faq_title_container .Common_large_title_new * { font-size: 24px; }
+  .faq_container .section-content-wrapper { gap: 24px; }
+  .faq_container .text-block.custom * { font-size: 20px; }
+  .faq_container .accordion .details__header { padding: 20px 0; }
+  .faq_container .accordion .svg-wrapper { width: 20px; min-width: 20px; height: 20px; }
+  .faq_container .details__header h3 { font-size: 18px; max-width: 275px; }
+  .faq_container .details-content p { font-size: 14px; }
+
+  .blog-post-content h2 { font-size: 24px; }
+  .blog-post-content p, .blog-post-content li { font-size: 14px; }
+}

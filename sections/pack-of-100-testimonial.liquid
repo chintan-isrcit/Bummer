@@ -1,0 +1,77 @@
+{{ 'pack-of-100-testimonial.css' | asset_url | stylesheet_tag }}
+<section class="funny-testimonials">
+  <div class="container">
+    {% if section.settings.heading != blank %}
+    <div class="testimonials-heading">{{ section.settings.heading }}</div>
+    {% endif %}
+    <div class="testimonials-list">
+      {% for block in section.blocks %}
+        <div class="testimonial-item {% cycle 'left', 'right' %}">
+          <div class="testimonial-box">
+            {% if block.settings.image != blank %}
+              <div class="testimonial-image">
+                <img src="{{ block.settings.image | img_url: '400x400' }}" alt="testimonial image">
+              </div>
+            {% endif %}
+            <div class="testimonial-text">
+            {% if block.settings.quote != blank %}
+              <p class="quote">{{ block.settings.quote }}</p>
+            {% endif %}
+            {% if block.settings.author != blank %}
+              <p class="author">{{ block.settings.author }}</p>
+            {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Pack Of 100 Testimonial",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "“After I bought the Century Pack, I stopped checking my horoscope. I already know my future: clean, supported, and comfortable”"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "- Ravindra, left-arm spinner & CA from Indore, Madhya Pradesh."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Person Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pack Of 100 Testimonial",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

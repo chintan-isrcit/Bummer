@@ -1,0 +1,44 @@
+<div class="offer-text">
+    {% if block.settings.icon != blank %}
+        {{ block.settings.icon | image_url: width: 50 | image_tag }}
+    {% endif %}
+    {% if block.settings.text != blank %}
+        <div>
+          {{ block.settings.text }} 
+          {% if block.settings.show_date %}
+            {%- assign future_date = 'now' | date: "%s" | plus: 259200 -%} 
+            <!-- 259200 seconds = 3 days -->
+            <strong>{{ future_date | date: "%b %d" }}</strong>
+          {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% schema %}
+    { 
+      "name": "Offer Text",
+      "tag": null,
+      "settings": [
+      {
+        "type": "image_picker",
+        "id": "icon",
+        "label": "Icon"
+      },
+      {
+        "type": "html",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show Date (+T3)",
+      "default": false
+    }
+      ],
+      "presets": [
+        {
+          "name": "Offer Text"
+        }
+      ]
+    }
+{% endschema %}

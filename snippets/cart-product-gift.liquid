@@ -1,0 +1,14 @@
+{% assign cartTotal = cart.total_price %}
+{% assign gift1Threshold = settings.threshold_1 | times: 100 %}
+{% assign gift2Threshold = settings.threshold_2 | times: 100 %}
+{% assign gift3Threshold = settings.threshold_3 | times: 100 %}
+{% assign gift1Products = settings.gift_product_1 %}
+{% assign gift2Products = settings.gift_product_2 %}
+
+{% if cartTotal > gift1Threshold and cartTotal >= gift2Threshold and cartTotal < gift3Threshold %}
+  {% render 'free-gift-product', free_gift_products: gift1Products, section_id: section_id, line: 1 %}
+{% endif %}
+
+{% if cartTotal > gift2Threshold and cartTotal >= gift3Threshold %}
+    {% render 'free-gift-product', free_gift_products: gift2Products, section_id: section_id, line: 2 %}
+{% endif %}
